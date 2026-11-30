@@ -6,12 +6,14 @@
   <title>ADMIN // ALEXCTEXEIRA</title>
   <link rel="stylesheet" href="style.css?v=2" />
   <style>
-    .admin-wrap { max-width: 860px; margin: 40px auto; padding: 0 20px 80px; }
+    .admin-wrap { max-width: 920px; margin: 40px auto; padding: 0 20px 80px; }
     .card { background: #111; border: 1px solid #2c3b1e; border-radius: 14px; padding: 24px; margin-bottom: 28px; }
     .card h2 { font-size: 1.3rem; color: var(--olive-text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .card h3 { font-size: 1rem; color: #fce300; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); border-bottom: 1px solid #262626; padding-bottom: 6px; }
     label { display: block; font-family: var(--font-mono); font-size: 0.82rem; color: #bbb; margin: 12px 0 6px; }
-    input, textarea { width: 100%; background: #070707; border: 1px solid #333; color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--font-display); font-size: 0.95rem; }
-    textarea { min-height: 130px; resize: vertical; font-family: var(--font-mono); font-size: 0.86rem; }
+    input, textarea, select { width: 100%; background: #070707; border: 1px solid #333; color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--font-display); font-size: 0.95rem; box-sizing: border-box; }
+    textarea { min-height: 110px; resize: vertical; font-family: var(--font-mono); font-size: 0.86rem; }
+    select { font-family: var(--font-mono); font-size: 0.86rem; }
     button { background: var(--olive-mid); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 14px; }
     button:hover { background: #617d44; }
     .btn-edit { background: #2c4c7c; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; }
@@ -39,6 +41,17 @@
     .admin-pane.active { display: block; }
     .msg { font-family: var(--font-mono); font-size: 0.85rem; color: #8be08b; margin-top: 10px; }
     .err { color: #ff6b6b; }
+
+    /* Estilos específicos del editor Vøldsøy */
+    .v-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .v-subcard { background: #171717; border: 1px solid #2e2e2e; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .v-subcard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; }
+    .v-subcard-title { font-family: var(--font-mono); font-size: 0.85rem; color: #fce300; font-weight: 700; }
+    .v-btn-add { background: #1f2e12; border: 1px dashed #617d44; color: #d8f3b8; font-family: var(--font-mono); font-size: 0.8rem; padding: 8px 14px; margin-top: 4px; }
+    .v-btn-add:hover { background: #2d441b; }
+    .v-save-bar { position: sticky; bottom: 14px; background: rgba(12,12,12,0.95); border: 1px solid #fce300; border-radius: 12px; padding: 14px 18px; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; backdrop-filter: blur(8px); }
+    .v-save-bar button { margin-top: 0; background: #fce300; color: #0a0a0a; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; }
+    .v-save-bar button:hover { background: #ffe94d; }
   </style>
 </head>
 <body>
@@ -61,7 +74,8 @@
         <h1 style="font-size: 1.5rem;">PANEL // ALEXCTEXEIRA</h1>
         <div>
           <a href="index.html" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-family: var(--font-mono);">Index ↗</a>
-          <a href="sobre-mi.html" target="_blank" style="margin-right: 16px; color: var(--olive-text); font-family: var(--font-mono);">Sobre Mí ↗</a>
+          <a href="sobre-mi.html" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-family: var(--font-mono);">Sobre Mí ↗</a>
+          <a href="voldsoy_servidor_minecraft.html" target="_blank" style="margin-right: 16px; color: #fce300; font-family: var(--font-mono);">Vøldsøy ↗</a>
           <button id="btn-logout" class="btn-danger">Salir</button>
         </div>
       </div>
@@ -72,6 +86,7 @@
         <button type="button" class="admin-nav-tab" data-tab="proyectos">2. Proyectos</button>
         <button type="button" class="admin-nav-tab" data-tab="manifiesto">3. Manifiesto</button>
         <button type="button" class="admin-nav-tab" data-tab="sobremi">4. Sobre Mí (CV)</button>
+        <button type="button" class="admin-nav-tab" data-tab="voldsoy">5. Vøldsøy (MC)</button>
       </div>
 
       <!-- 1. BLOG -->
@@ -172,6 +187,66 @@
         <button id="btn-save-sm">Guardar Sobre Mí</button>
         <p id="sm-msg" class="msg"></p>
       </section>
+
+      <!-- 5. VØLDSØY (SERVIDOR MINECRAFT) -->
+      <section class="card admin-pane" id="pane-voldsoy">
+        <h2>5. Gestor Total // Vøldsøy (Minecraft)</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 12px;">
+          Edita aquí cualquier dato, precio, link de Clip, facción, zona o regla. Al guardar, la página de Vøldsøy se actualiza en vivo automáticamente.
+        </p>
+
+        <h3>A. Conexión, Portada y Enlaces</h3>
+        <div class="v-grid-2">
+          <div>
+            <label>Etiqueta superior (Estado)</label>
+            <input type="text" id="v-badge-status" placeholder="TRANSMISIÓN ACTIVA // JAVA & BEDROCK" />
+          </div>
+          <div>
+            <label>IP del Servidor</label>
+            <input type="text" id="v-server-ip" placeholder="minecraft.alexctexeira.com.mx" />
+          </div>
+          <div>
+            <label>Puerto Bedrock</label>
+            <input type="text" id="v-bedrock-port" placeholder="19132 (o por confirmar)" />
+          </div>
+          <div>
+            <label>Link de Invitación Discord</label>
+            <input type="url" id="v-discord-url" placeholder="https://discord.gg/..." />
+          </div>
+        </div>
+        <label>Subtítulo de Portada (Hero)</label>
+        <input type="text" id="v-hero-subtitle" placeholder="Escapa de Dema. Sobrevive en Trench. Conquista la isla de Vøldsøy." />
+        <label>Nota al pie de la Tienda VIP</label>
+        <input type="text" id="v-shop-note" />
+
+        <h3>B. Zonas del Mundo</h3>
+        <div id="v-zones-container"></div>
+        <button type="button" id="btn-add-zone" class="v-btn-add">+ Agregar Zona</button>
+
+        <h3>C. Facciones</h3>
+        <label>Descripción general de Facciones</label>
+        <textarea id="v-factions-intro" style="min-height: 70px;"></textarea>
+        <div id="v-factions-container" style="margin-top: 12px;"></div>
+        <button type="button" id="btn-add-faction" class="v-btn-add">+ Agregar Facción</button>
+
+        <h3>D. Tienda de Rangos VIP (Precios, Links Clip y Beneficios)</h3>
+        <label>Descripción general de la Tienda VIP</label>
+        <textarea id="v-shop-intro" style="min-height: 70px;"></textarea>
+        <div id="v-vips-container" style="margin-top: 12px;"></div>
+        <button type="button" id="btn-add-vip" class="v-btn-add">+ Agregar Rango VIP</button>
+
+        <h3>E. Reglas del Servidor</h3>
+        <label>1 regla por línea con formato: Código // Título | Descripción</label>
+        <textarea id="v-rules" style="min-height: 150px;"></textarea>
+
+        <div class="v-save-bar">
+          <span id="v-msg" class="msg" style="margin-top: 0;">Listo para guardar cambios en Vøldsøy.</span>
+          <div>
+            <button type="button" id="btn-reset-v-defaults" class="btn-cancel" style="background:#333; color:#ddd; margin-right:8px;">Restaurar Base</button>
+            <button type="button" id="btn-save-voldsoy">Guardar Todo Vøldsøy</button>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -259,6 +334,330 @@
         { palabra: "Microsoft Office", detalle: "Dominio de Word, Excel y PowerPoint para informes y presentaciones ejecutivas." }
       ]
     };
+
+    const defaultVoldsoy = {
+      badgeStatus: "TRANSMISIÓN ACTIVA // JAVA & BEDROCK",
+      heroSubtitle: "Escapa de Dema. Sobrevive en Trench. Conquista la isla de Vøldsøy.",
+      serverIP: "minecraft.alexctexeira.com.mx",
+      bedrockPort: "(por confirmar en Azure)",
+      discordUrl: "",
+      shopNote: "Los pagos se procesan de forma segura a través de Clip. El rango Permanente aplica mientras el servidor Voldsoy permanezca activo. No afiliado a Mojang AB ni a Twenty One Pilots.",
+      factionsIntro: "Al llegar al spawn, elige tu bando en los carteles oficiales. Recibirás tu etiqueta de facción, un bono de bienvenida único de $500 (justo para tu primera protección 10x10 en Trench) y acceso a tu kit semanal.",
+      shopIntro: "Tu apoyo mantiene VOLDSOY en línea 24/7 sin lag. Todos los rangos incluyen bono de bienvenida en dinero del juego, kit semanal y comandos exclusivos balanceados para no romper el PvP de Vøldsøy.",
+      zones: [
+        {
+          code: "SEC-01",
+          badge: "ZONA PACÍFICA / SPAWN",
+          name: "DEMA",
+          color: "clancy",
+          description: "Ciudad amurallada con PvP desactivado y refugio seguro. Aquí eliges tu facción, encuentras la Tienda Bélica (/warp dema), vendes tu farmeo y puedes buscar la Tienda Secreta de contrabando.",
+          tags: ["PvP: OFF", "Tienda Bélica", "Mercado Negro"]
+        },
+        {
+          code: "SEC-02",
+          badge: "SUPERVIVENCIA ABIERTA",
+          name: "TRENCH",
+          color: "bandito",
+          description: "Más allá de los muros. Mundo survival abierto donde compras protecciones con /ps shop (desde $500), visitas el Bandito Camp (/warp bandito) y formas tu clan con amigos.",
+          tags: ["Protecciones /ps shop", "Bandito Camp", "Clanes"]
+        },
+        {
+          code: "SEC-03",
+          badge: "ZONA HARDCORE / PVP",
+          name: "VØLDSØY",
+          color: "ned",
+          description: "Isla bajo noche y lluvia eterna. PvP activo en todo momento, sin protecciones de terreno y sin ventajas de vuelo ni curación VIP (/fly y /heal bloqueados). Solo habilidad pura.",
+          tags: ["PvP: ON", "Noche Eterna", "Sin /fly ni /heal"]
+        }
+      ],
+      factions: [
+        {
+          label: "FACCIÓN 01 // [Bandito]",
+          bonusBadge: "+$500 BIENVENIDA",
+          name: "BANDITOS",
+          subtitle: "Rebeldes de Trench",
+          color: "bandito",
+          description: "Guían a los escapados con antorchas y cinta amarilla. Dominan el campamento de supervivencia (/warp bandito) y cuentan con el kit semanal /kit bandito (armadura amarillo/olivo, arco encantado, flechas, pico de hierro, filetes y antorchas)."
+        },
+        {
+          label: "FACCIÓN 02 // [Vialista]",
+          bonusBadge: "+$500 BIENVENIDA",
+          name: "VIALISTAS",
+          subtitle: "Leales a los Obispos de Dema",
+          color: "clancy",
+          description: "Fieles al orden y al poder bélico de la ciudad. Operan cerca de la Tienda Bélica (/warp dema) y cuentan con el kit semanal /kit vialista (armadura rojo/negro, espada de hierro encantada, escudo, filetes y manzana dorada)."
+        }
+      ],
+      vips: [
+        {
+          tag: "[Torchbearer]",
+          tier: "VIP I",
+          highlight: "",
+          color: "torch",
+          priceMonthly: "$40",
+          urlMonthly: "https://pago.clip.mx/v3/df758009-612b-4c73-9c69-98d0362efc60",
+          pricePermanent: "$220",
+          urlPermanent: "https://pago.clip.mx/v3/b72bb627-1057-442e-84d4-84775ff74242",
+          perks: [
+            "+$2,500 bono de bienvenida (1 vez)",
+            "Hasta 3 /sethome simultáneos",
+            "Comandos /workbench y /hat",
+            "Carteles a color en tus construcciones",
+            "Kit semanal /kit torchbearer (Hierro encantado + Manzana dorada)"
+          ]
+        },
+        {
+          tag: "[Clancy]",
+          tier: "VIP II",
+          highlight: "MÁS POPULAR",
+          color: "clancy",
+          priceMonthly: "$80",
+          urlMonthly: "https://pago.clip.mx/v3/721ef0e2-7809-450c-b60d-86d39183ac26",
+          pricePermanent: "$450",
+          urlPermanent: "https://pago.clip.mx/v3/3a0aa045-54e5-4e14-8e50-fa110226503c",
+          perks: [
+            "Todo lo de [Torchbearer]",
+            "+$6,000 bono de bienvenida (1 vez)",
+            "Hasta 5 /sethome simultáneos",
+            "/enderchest, /nick y /back (en Trench/Dema)",
+            "Kit semanal /kit clancy (Diamante + Pico Toque de Seda + 3 Manzanas)"
+          ]
+        },
+        {
+          tag: "[Bishop]",
+          tier: "VIP III",
+          highlight: "",
+          color: "bishop",
+          priceMonthly: "$150",
+          urlMonthly: "https://pago.clip.mx/v3/38421138-e752-4f8d-91b0-1fd61d6a62c6",
+          pricePermanent: "$800",
+          urlPermanent: "https://pago.clip.mx/v3/efb2daa7-36be-4015-831e-f6b1dba03761",
+          perks: [
+            "Todo lo de [Clancy]",
+            "+$15,000 bono de bienvenida (1 vez)",
+            "Hasta 8 /sethome simultáneos",
+            "/anvil, /feed, /repair y /near",
+            "Kit semanal /kit bishop (Diamante Prot III + Arco Poder II + 5 Manzanas)"
+          ]
+        },
+        {
+          tag: "[NED]",
+          tier: "VIP IV",
+          highlight: "RANGO SUPREMO",
+          color: "ned",
+          priceMonthly: "$250",
+          urlMonthly: "",
+          pricePermanent: "$1,300",
+          urlPermanent: "",
+          perks: [
+            "Todo lo de [Bishop]",
+            "+$40,000 bono de bienvenida (1 vez)",
+            "Hasta 15 /sethome simultáneos",
+            "/fly y /heal (exclusivo en Dema y Trench)",
+            "/repair all, /condense, /ptime y chat a color",
+            "Kit semanal /kit ned (Netherita Prot IV + Tótem + Manzana Notch)"
+          ]
+        }
+      ],
+      rules: [
+        { code: "01 // JUEGO LIMPIO", text: "Cero hacks, clientes modificados, X-Ray o macros de ventaja injusta." },
+        { code: "02 // RESPETA BASES", text: "Prohibido grifear zonas protegidas con CakeProtect en Trench o hacer trampas en bordes." },
+        { code: "03 // BUEN AMBIENTE", text: "Respeto en el chat: nada de spam, toxicidad extrema ni acoso a otros jugadores." },
+        { code: "04 // SIN EXPLOITS", text: "No aproveches bugs ni duplicación de ítems; repórtalos al staff para recompensa." },
+        { code: "05 // VIVE EL LORE", text: "Elige ser Bandito o Vialista, arma tu clan, comercia y sobrevive en Vøldsøy." }
+      ]
+    };
+
+    // ===== HELPERS DE EDITOR DINÁMICO VØLDSØY =====
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function colorOptions(selected) {
+      const opts = [
+        ["bandito", "Amarillo Bandito"],
+        ["clancy", "Rojo Clancy"],
+        ["torch", "Naranja Torchbearer"],
+        ["bishop", "Rojo Oscuro Bishop"],
+        ["ned", "Azul Hielo NED"]
+      ];
+      return opts.map(([v, l]) => `<option value="${v}" ${selected === v ? "selected" : ""}>${l}</option>`).join("");
+    }
+
+    function addZoneCard(z = {}) {
+      const wrap = document.getElementById("v-zones-container");
+      const div = document.createElement("div");
+      div.className = "v-subcard v-zone-item";
+      div.innerHTML = `
+        <div class="v-subcard-head">
+          <span class="v-subcard-title">ZONA</span>
+          <button type="button" class="btn-danger" onclick="this.closest('.v-zone-item').remove()">Eliminar</button>
+        </div>
+        <div class="v-grid-2">
+          <div><label>Nombre</label><input type="text" class="vz-name" value="${esc(z.name || "")}" placeholder="DEMA" /></div>
+          <div><label>Código</label><input type="text" class="vz-code" value="${esc(z.code || "")}" placeholder="SEC-01" /></div>
+          <div><label>Etiqueta</label><input type="text" class="vz-badge" value="${esc(z.badge || "")}" placeholder="ZONA PACÍFICA / SPAWN" /></div>
+          <div><label>Color</label><select class="vz-color">${colorOptions(z.color || "bandito")}</select></div>
+        </div>
+        <label>Descripción</label>
+        <textarea class="vz-desc" style="min-height:70px;">${esc(z.description || "")}</textarea>
+        <label>Etiquetas inferiores (separadas por coma)</label>
+        <input type="text" class="vz-tags" value="${esc(Array.isArray(z.tags) ? z.tags.join(", ") : (z.tags || ""))}" placeholder="PvP: OFF, Tienda Bélica, Mercado Negro" />
+      `;
+      wrap.appendChild(div);
+    }
+
+    function addFactionCard(f = {}) {
+      const wrap = document.getElementById("v-factions-container");
+      const div = document.createElement("div");
+      div.className = "v-subcard v-faction-item";
+      div.innerHTML = `
+        <div class="v-subcard-head">
+          <span class="v-subcard-title">FACCIÓN</span>
+          <button type="button" class="btn-danger" onclick="this.closest('.v-faction-item').remove()">Eliminar</button>
+        </div>
+        <div class="v-grid-2">
+          <div><label>Nombre</label><input type="text" class="vf-name" value="${esc(f.name || "")}" placeholder="BANDITOS" /></div>
+          <div><label>Subtítulo</label><input type="text" class="vf-sub" value="${esc(f.subtitle || "")}" placeholder="Rebeldes de Trench" /></div>
+          <div><label>Etiqueta superior</label><input type="text" class="vf-label" value="${esc(f.label || "")}" placeholder="FACCIÓN 01 // [Bandito]" /></div>
+          <div><label>Insignia de bono</label><input type="text" class="vf-bonus" value="${esc(f.bonusBadge || "")}" placeholder="+$500 BIENVENIDA" /></div>
+          <div><label>Color</label><select class="vf-color">${colorOptions(f.color || "bandito")}</select></div>
+        </div>
+        <label>Descripción</label>
+        <textarea class="vf-desc" style="min-height:75px;">${esc(f.description || "")}</textarea>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function addVipCard(v = {}) {
+      const wrap = document.getElementById("v-vips-container");
+      const div = document.createElement("div");
+      div.className = "v-subcard v-vip-item";
+      div.innerHTML = `
+        <div class="v-subcard-head">
+          <span class="v-subcard-title">RANGO VIP</span>
+          <button type="button" class="btn-danger" onclick="this.closest('.v-vip-item').remove()">Eliminar</button>
+        </div>
+        <div class="v-grid-2">
+          <div><label>Tag del Rango</label><input type="text" class="vv-tag" value="${esc(v.tag || "")}" placeholder="[Torchbearer]" /></div>
+          <div><label>Nivel</label><input type="text" class="vv-tier" value="${esc(v.tier || "")}" placeholder="VIP I" /></div>
+          <div><label>Cinta destacada (opcional)</label><input type="text" class="vv-highlight" value="${esc(v.highlight || "")}" placeholder="MÁS POPULAR / RANGO SUPREMO" /></div>
+          <div><label>Color</label><select class="vv-color">${colorOptions(v.color || "torch")}</select></div>
+          <div><label>Precio Mensual</label><input type="text" class="vv-pm" value="${esc(v.priceMonthly || "")}" placeholder="$40" /></div>
+          <div><label>Link Clip Mensual</label><input type="url" class="vv-um" value="${esc(v.urlMonthly || "")}" placeholder="https://pago.clip.mx/..." /></div>
+          <div><label>Precio Permanente</label><input type="text" class="vv-pp" value="${esc(v.pricePermanent || "")}" placeholder="$220" /></div>
+          <div><label>Link Clip Permanente</label><input type="url" class="vv-up" value="${esc(v.urlPermanent || "")}" placeholder="https://pago.clip.mx/..." /></div>
+        </div>
+        <label>Beneficios (1 por línea)</label>
+        <textarea class="vv-perks" style="min-height:110px;">${esc(Array.isArray(v.perks) ? v.perks.join("\n") : (v.perks || ""))}</textarea>
+      `;
+      wrap.appendChild(div);
+    }
+
+    document.getElementById("btn-add-zone").addEventListener("click", () => addZoneCard());
+    document.getElementById("btn-add-faction").addEventListener("click", () => addFactionCard());
+    document.getElementById("btn-add-vip").addEventListener("click", () => addVipCard());
+
+    function populateVoldsoyAdmin(data) {
+      const v = { ...defaultVoldsoy, ...data };
+      document.getElementById("v-badge-status").value = v.badgeStatus || "";
+      document.getElementById("v-hero-subtitle").value = v.heroSubtitle || "";
+      document.getElementById("v-server-ip").value = v.serverIP || "";
+      document.getElementById("v-bedrock-port").value = v.bedrockPort || "";
+      document.getElementById("v-discord-url").value = v.discordUrl || "";
+      document.getElementById("v-shop-note").value = v.shopNote || "";
+      document.getElementById("v-factions-intro").value = v.factionsIntro || "";
+      document.getElementById("v-shop-intro").value = v.shopIntro || "";
+
+      document.getElementById("v-zones-container").innerHTML = "";
+      (v.zones || []).forEach(addZoneCard);
+
+      document.getElementById("v-factions-container").innerHTML = "";
+      (v.factions || []).forEach(addFactionCard);
+
+      document.getElementById("v-vips-container").innerHTML = "";
+      (v.vips || []).forEach(addVipCard);
+
+      document.getElementById("v-rules").value = (v.rules || []).map(r => `${r.code || ""} | ${r.text || ""}`).join("\n");
+    }
+
+    async function loadVoldsoyAdmin() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "voldsoy"));
+        if (snap.exists()) populateVoldsoyAdmin(snap.data());
+        else populateVoldsoyAdmin(defaultVoldsoy);
+      } catch (err) {
+        populateVoldsoyAdmin(defaultVoldsoy);
+      }
+    }
+
+    document.getElementById("btn-reset-v-defaults").addEventListener("click", () => {
+      if (!confirm("¿Cargar los textos base de Vøldsøy en el formulario? (No se guardará hasta que pulses Guardar)")) return;
+      populateVoldsoyAdmin(defaultVoldsoy);
+      document.getElementById("v-msg").textContent = "Base cargada. Pulsa Guardar Todo Vøldsøy para aplicar.";
+    });
+
+    document.getElementById("btn-save-voldsoy").addEventListener("click", async () => {
+      const msg = document.getElementById("v-msg");
+      msg.classList.remove("err");
+      msg.textContent = "Guardando cambios...";
+
+      const zones = Array.from(document.querySelectorAll(".v-zone-item")).map(el => ({
+        name: el.querySelector(".vz-name").value.trim(),
+        code: el.querySelector(".vz-code").value.trim(),
+        badge: el.querySelector(".vz-badge").value.trim(),
+        color: el.querySelector(".vz-color").value,
+        description: el.querySelector(".vz-desc").value.trim(),
+        tags: el.querySelector(".vz-tags").value.split(",").map(t => t.trim()).filter(Boolean)
+      })).filter(z => z.name);
+
+      const factions = Array.from(document.querySelectorAll(".v-faction-item")).map(el => ({
+        name: el.querySelector(".vf-name").value.trim(),
+        subtitle: el.querySelector(".vf-sub").value.trim(),
+        label: el.querySelector(".vf-label").value.trim(),
+        bonusBadge: el.querySelector(".vf-bonus").value.trim(),
+        color: el.querySelector(".vf-color").value,
+        description: el.querySelector(".vf-desc").value.trim()
+      })).filter(f => f.name);
+
+      const vips = Array.from(document.querySelectorAll(".v-vip-item")).map(el => ({
+        tag: el.querySelector(".vv-tag").value.trim(),
+        tier: el.querySelector(".vv-tier").value.trim(),
+        highlight: el.querySelector(".vv-highlight").value.trim(),
+        color: el.querySelector(".vv-color").value,
+        priceMonthly: el.querySelector(".vv-pm").value.trim(),
+        urlMonthly: el.querySelector(".vv-um").value.trim(),
+        pricePermanent: el.querySelector(".vv-pp").value.trim(),
+        urlPermanent: el.querySelector(".vv-up").value.trim(),
+        perks: el.querySelector(".vv-perks").value.split("\n").map(p => p.trim()).filter(Boolean)
+      })).filter(v => v.tag);
+
+      const rules = parseLines(document.getElementById("v-rules").value, ["code", "text"]);
+
+      const payload = {
+        badgeStatus: document.getElementById("v-badge-status").value.trim(),
+        heroSubtitle: document.getElementById("v-hero-subtitle").value.trim(),
+        serverIP: document.getElementById("v-server-ip").value.trim(),
+        bedrockPort: document.getElementById("v-bedrock-port").value.trim(),
+        discordUrl: document.getElementById("v-discord-url").value.trim(),
+        shopNote: document.getElementById("v-shop-note").value.trim(),
+        factionsIntro: document.getElementById("v-factions-intro").value.trim(),
+        shopIntro: document.getElementById("v-shop-intro").value.trim(),
+        zones,
+        factions,
+        vips,
+        rules,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "settings", "voldsoy"), payload);
+        msg.textContent = "✅ ¡Vøldsøy actualizado en vivo! Ya puedes refrescar la página.";
+      } catch (err) {
+        msg.classList.add("err");
+        msg.textContent = "Error al guardar Vøldsøy: " + err.message;
+      }
+    });
 
     // IMÁGENES BLOG Y PROYECTOS
     function renderCoverPreviews() {
@@ -610,6 +1009,7 @@
       loadLists();
       loadManifestoAdmin();
       loadSobreMiAdmin();
+      loadVoldsoyAdmin();
     }
   </script>
 </body>
