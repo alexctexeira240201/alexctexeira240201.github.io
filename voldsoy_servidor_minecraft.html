@@ -1,927 +1,710 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOLDSOY | Servidor Minecraft Java + Bedrock</title>
+  <title>VOLDSOY // Servidor Minecraft Java & Bedrock</title>
+  <meta name="description" content="Escapa de Dema. Sobrevive en Trench. Conquista la isla. Servidor público de Minecraft Java y Bedrock inspirado en el universo de Twenty One Pilots." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            carbon: '#121212',
+            industrial: '#262626',
+            bandito: '#FCE300',
+            clancy: '#E1251B',
+            torch: '#FF6B00',
+            ned: '#7DD3FC',
+            bone: '#F0EFE9',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0b0b0c;
-      --bg-card: #131316;
-      --bg-card-hover: #1a1a1f;
-      --yellow: #FCE300;
-      --red: #E1251B;
-      --orange: #FF6B1A;
-      --cyan: #5CE1E6;
-      --text: #ECECEC;
-      --muted: #9A9AA3;
-      --border: #26262c;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Space Mono', monospace;
-      line-height: 1.6;
+      background-color: #0A0A0A;
+      color: #F0EFE9;
       overflow-x: hidden;
+    }
+    .bandito-tape {
+      background-image: repeating-linear-gradient(-45deg, #FCE300, #FCE300 14px, #0A0A0A 14px, #0A0A0A 28px);
+    }
+    .clancy-tape {
+      background-image: repeating-linear-gradient(-45deg, #E1251B, #E1251B 12px, #0A0A0A 12px, #0A0A0A 24px);
+    }
+    .scanlines {
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.22));
+      background-size: 100% 4px;
+    }
+    .tactical-grid {
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(225, 37, 27, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(252, 227, 0, 0.08), transparent 35%);
-    }
-
-    /* Cinta decorativa estilo Trench */
-    .tape-strip {
-      height: 8px;
-      width: 100%;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--yellow),
-        var(--yellow) 14px,
-        #111 14px,
-        #111 28px
-      );
-    }
-
-    /* Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 11, 12, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem;
-    }
-
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 0.18em;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .brand span {
-      color: var(--red);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--yellow);
-    }
-
-    .btn-discord-nav {
-      background: var(--red);
-      color: #fff !important;
-      padding: 0.45rem 0.95rem;
-      font-weight: 700;
-      border-radius: 3px;
-      transition: transform 0.15s, background 0.2s !important;
-    }
-
-    .btn-discord-nav:hover {
-      background: #ff3126;
-      transform: translateY(-1px);
-    }
-
-    /* Contenedor general */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 5.5rem 1.5rem 4.5rem;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      background: rgba(252, 227, 0, 0.1);
-      border: 1px solid var(--yellow);
-      color: var(--yellow);
-      padding: 0.4rem 1rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--yellow);
-      box-shadow: 0 0 10px var(--yellow);
-      animation: pulse 1.6s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
-    }
-
-    .hero h1 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(3.5rem, 10vw, 6.5rem);
-      letter-spacing: 0.14em;
-      line-height: 1;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-    }
-
-    .hero h1 .accent {
-      color: var(--red);
-    }
-
-    .hero-sub {
-      max-width: 680px;
-      margin: 0 auto 2.2rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .hero-sub strong {
-      color: var(--text);
-    }
-
-    /* Caja IP */
-    .ip-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.65rem 0.55rem 1.2rem;
-      border-radius: 4px;
-      margin-bottom: 0.8rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .ip-text {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--yellow);
-      letter-spacing: 0.04em;
-    }
-
-    .btn-copy {
-      background: var(--yellow);
-      color: #0b0b0c;
-      border: none;
-      padding: 0.55rem 1.1rem;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 3px;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn-copy:hover {
-      background: #ffe933;
-    }
-
-    .btn-copy:active {
-      transform: scale(0.97);
-    }
-
-    .ip-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary, .btn-outline {
-      display: inline-block;
-      padding: 0.85rem 1.6rem;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 3px;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--red);
-      color: #fff;
-      border: 1px solid var(--red);
-    }
-
-    .btn-primary:hover {
-      background: #ff3126;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--yellow);
-      color: var(--yellow);
-      transform: translateY(-2px);
-    }
-
-    /* Títulos de sección */
-    .section-header {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-tag {
-      color: var(--red);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .section-header h2 {
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.4rem;
-      max-width: 700px;
-    }
-
-    /* Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 1.75rem;
-      border-radius: 4px;
-      transition: border-color 0.2s, transform 0.2s;
-      position: relative;
-    }
-
-    .card:hover {
-      border-color: #3f3f4a;
-      transform: translateY(-3px);
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 2px;
-      margin-bottom: 0.9rem;
-      letter-spacing: 0.08em;
-    }
-
-    .badge-dema { background: rgba(225, 37, 27, 0.15); color: var(--red); border: 1px solid var(--red); }
-    .badge-trench { background: rgba(252, 227, 0, 0.15); color: var(--yellow); border: 1px solid var(--yellow); }
-    .badge-voldsoy { background: rgba(92, 225, 230, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
-
-    .card h3 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.6rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    /* Tienda VIP */
-    .store-section {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(19, 19, 22, 0.45);
-    }
-
-    .promo-banner {
-      background: rgba(252, 227, 0, 0.1);
-      border-left: 4px solid var(--yellow);
-      padding: 0.9rem 1.2rem;
-      margin-bottom: 2rem;
-      font-size: 0.88rem;
-      color: var(--yellow);
-      font-weight: 700;
-    }
-
-    .promo-banner span {
-      color: var(--text);
-      font-weight: 400;
-      display: block;
-      margin-top: 0.25rem;
-      font-size: 0.82rem;
-    }
-
-    /* Toggle Mensual / Permanente */
-    .billing-toggle {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .toggle-wrap {
-      display: inline-flex;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 0.3rem;
-      border-radius: 4px;
-    }
-
-    .toggle-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 0.65rem 1.3rem;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 3px;
-      transition: all 0.2s;
-    }
-
-    .toggle-btn.active {
-      background: var(--yellow);
-      color: #0b0b0c;
-    }
-
-    /* Tarjetas VIP */
-    .vip-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .vip-card.bandito { border-top: 3px solid var(--yellow); }
-    .vip-card.torchbearer { border-top: 3px solid var(--orange); }
-    .vip-card.bishop { border-top: 3px solid var(--red); }
-
-    .vip-title {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.3rem;
-    }
-
-    .vip-card.bandito .vip-title { color: var(--yellow); }
-    .vip-card.torchbearer .vip-title { color: var(--orange); }
-    .vip-card.bishop .vip-title { color: var(--red); }
-
-    .vip-price {
-      font-family: 'Oswald', sans-serif;
-      font-size: 2.6rem;
-      margin: 0.7rem 0 0.2rem;
-      line-height: 1;
-    }
-
-    .vip-price small {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .vip-period {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 1.3rem;
-      display: block;
-    }
-
-    .vip-perks {
-      list-style: none;
-      margin-bottom: 1.8rem;
-    }
-
-    .vip-perks li {
-      font-size: 0.84rem;
-      color: var(--text);
-      margin-bottom: 0.55rem;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-
-    .vip-perks li::before {
-      content: "›";
-      position: absolute;
-      left: 0;
-      color: var(--yellow);
-      font-weight: 700;
-    }
-
-    .btn-buy {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 0.85rem;
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 3px;
-      transition: transform 0.15s, filter 0.2s;
-    }
-
-    .vip-card.bandito .btn-buy { background: var(--yellow); color: #0b0b0c; }
-    .vip-card.torchbearer .btn-buy { background: var(--orange); color: #0b0b0c; }
-    .vip-card.bishop .btn-buy { background: var(--red); color: #fff; }
-
-    .btn-buy:hover {
-      filter: brightness(1.1);
-      transform: translateY(-2px);
-    }
-
-    /* Caja instrucciones reclamo */
-    .claim-box {
-      margin-top: 2.5rem;
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      padding: 1.5rem;
-      border-radius: 4px;
-    }
-
-    .claim-box h4 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      margin-bottom: 0.6rem;
-    }
-
-    .claim-box ol {
-      padding-left: 1.2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .claim-box li {
-      margin-bottom: 0.4rem;
-    }
-
-    .claim-box a {
-      color: var(--yellow);
-      font-weight: 700;
-    }
-
-    .legal-note {
-      margin-top: 1.2rem;
-      font-size: 0.74rem;
-      color: var(--muted);
-      opacity: 0.85;
-    }
-
-    /* Cómo entrar y reglas */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .step-list {
-      list-style: none;
-      margin-top: 0.8rem;
-    }
-
-    .step-list li {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
-    }
-
-    .step-list strong {
-      color: var(--text);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    footer a {
-      color: var(--yellow);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Toast notificación */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--yellow);
-      color: #0b0b0c;
-      padding: 0.8rem 1.3rem;
-      font-weight: 700;
-      font-size: 0.82rem;
-      border-radius: 3px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        linear-gradient(to right, rgba(252, 227, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(252, 227, 0, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .reveal {
       opacity: 0;
-      transform: translateY(15px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 999;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
     }
-
-    .toast.show {
+    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-
-    @media (max-width: 600px) {
-      .nav-inner { justify-content: center; }
-      .nav-links { justify-content: center; gap: 0.9rem; }
-      .hero { padding: 4rem 1.2rem 3.5rem; }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px #FCE300; }
+      50% { opacity: 0.45; box-shadow: 0 0 2px #FCE300; }
+    }
+    .live-dot {
+      animation: pulseGlow 1.8s infinite ease-in-out;
+    }
+    @keyframes pricePop {
+      0% { opacity: 0.35; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .price-pop {
+      animation: pricePop 0.28s ease-out;
     }
   </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-bandito selection:text-obsidian relative">
 
-  <div class="tape-strip"></div>
+  <div class="pointer-events-none fixed inset-0 z-40 scanlines opacity-20"></div>
 
-  <!-- Navegación -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="brand">VOLD<span>SOY</span></a>
-      <div class="nav-links">
-        <a href="#zonas">Zonas</a>
-        <a href="#facciones">Facciones</a>
-        <a href="#tienda">Tienda VIP</a>
-        <a href="#entrar">Cómo Entrar</a>
-        <a href="https://discord.gg/p9DMadTQH" target="_blank" rel="noopener noreferrer" class="btn-discord-nav">Discord</a>
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-bandito bg-obsidian/95 px-5 py-3.5 shadow-2xl shadow-bandito/20 transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+    <span class="flex h-6 w-6 items-center justify-center rounded-md bg-bandito text-obsidian">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+    <span id="toast-message" class="font-mono text-sm font-bold tracking-wide text-bone">¡IP copiada al portapapeles!</span>
+  </div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-industrial bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="group flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-bandito/60 bg-carbon font-display text-lg font-bold text-bandito transition-colors group-hover:bg-bandito group-hover:text-obsidian">V</div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-xl font-bold tracking-widest text-bone">VOLDSOY</span>
+          <span class="font-mono text-[10px] tracking-widest text-bandito/80">DMAORG // MC</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 md:flex">
+        <a href="#inicio" class="font-mono text-xs font-semibold uppercase tracking-widest text-bone/80 transition-colors hover:text-bandito">Inicio</a>
+        <a href="#zonas" class="font-mono text-xs font-semibold uppercase tracking-widest text-bone/80 transition-colors hover:text-bandito">Zonas</a>
+        <a href="#facciones" class="font-mono text-xs font-semibold uppercase tracking-widest text-bone/80 transition-colors hover:text-bandito">Facciones</a>
+        <a href="#tienda" class="font-mono text-xs font-semibold uppercase tracking-widest text-bandito transition-colors hover:text-white">Tienda VIP</a>
+        <a href="#como-entrar" class="font-mono text-xs font-semibold uppercase tracking-widest text-bone/80 transition-colors hover:text-bandito">Cómo Entrar</a>
+      </nav>
+
+      <div class="hidden md:block">
+        <button type="button" onclick="copyServerIP()" class="rounded-lg border border-bandito bg-bandito/10 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-bandito transition-all hover:bg-bandito hover:text-obsidian active:scale-95">
+          Copiar IP
+        </button>
       </div>
-    </div>
-  </nav>
 
-  <!-- Portada -->
-  <header class="hero">
-    <div class="status-badge">
-      <span class="pulse-dot"></span>
-      PRÓXIMAMENTE — APERTURA EN CONSTRUCCIÓN
-    </div>
-
-    <h1>VOLD<span class="accent">SOY</span></h1>
-    <p class="hero-sub">
-      Servidor Survival <strong>Java + Bedrock</strong> inspirado en el universo de <strong>Dema, Trench y Voldsoy</strong>.
-      Escapa de los muros, elige tu facción y prepárate para la gran apertura.
-    </p>
-
-    <div class="ip-box">
-      <span class="ip-text" id="server-ip">minecraft.alexctexeira.com.mx</span>
-      <button class="btn-copy" onclick="copyIP()">Copiar IP</button>
-    </div>
-    <div class="ip-meta">
-      Java Edition &amp; Bedrock Edition (Cross-Play) · Puerto Bedrock y fecha oficial en nuestro Discord
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="flex h-10 w-10 items-center justify-center rounded-lg border border-industrial bg-carbon text-bone transition-colors hover:border-bandito hover:text-bandito md:hidden">
+        <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </div>
 
-    <div class="hero-actions">
-      <a href="https://discord.gg/p9DMadTQH" target="_blank" rel="noopener noreferrer" class="btn-primary">
-        Unirse al Discord Oficial
-      </a>
-      <a href="#tienda" class="btn-outline">
-        Ver Precios de Pre-Apertura
-      </a>
+    <div id="mobile-menu" class="hidden border-t border-industrial bg-carbon/95 px-4 pb-5 pt-3 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#inicio" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-sm uppercase tracking-wider text-bone/90 hover:bg-industrial hover:text-bandito">Inicio</a>
+        <a href="#zonas" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-sm uppercase tracking-wider text-bone/90 hover:bg-industrial hover:text-bandito">Zonas</a>
+        <a href="#facciones" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-sm uppercase tracking-wider text-bone/90 hover:bg-industrial hover:text-bandito">Facciones</a>
+        <a href="#tienda" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-sm font-bold uppercase tracking-wider text-bandito hover:bg-industrial">Tienda VIP</a>
+        <a href="#como-entrar" class="mobile-link rounded-lg px-3 py-2.5 font-mono text-sm uppercase tracking-wider text-bone/90 hover:bg-industrial hover:text-bandito">Cómo Entrar</a>
+        <button type="button" onclick="copyServerIP()" class="mt-2 w-full rounded-lg bg-bandito px-4 py-3 font-mono text-xs font-bold uppercase tracking-widest text-obsidian active:scale-95">
+          Copiar IP: minecraft.alexctexeira.com.mx
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Zonas -->
-  <section id="zonas" class="container">
-    <div class="section-header">
-      <span class="section-tag">// ARCHIVO 01 — GEOGRAFÍA</span>
-      <h2>Las Zonas del Mundo</h2>
-      <p>Un solo mundo vivo dividido entre la seguridad controlada de la ciudad y el peligro fuera de las murallas.</p>
-    </div>
+  <main>
+    <!-- ==================== 1. HERO ==================== -->
+    <section id="inicio" class="relative flex min-h-screen items-center justify-center overflow-hidden pt-24 pb-16 tactical-grid">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-clancy/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-10 right-10 h-72 w-72 rounded-full bg-bandito/10 blur-3xl"></div>
 
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-badge badge-dema">Spawn · Zona Pacífica</span>
-        <h3>Dema</h3>
-        <p>La ciudad amurallada. Zona 100% libre de PvP y monstruos donde encontrarás la tienda oficial, comercio con Viales, reglas y el punto de reunión seguro.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-badge badge-trench">Survival Abierto</span>
-        <h3>Trench</h3>
-        <p>En cuanto cruzas los muros comienza el verdadero survival. Explora, protege tu base con bloques de protección, forma alianzas y sobrevive a la intemperie.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-badge badge-voldsoy">Zona Hardcore</span>
-        <h3>Voldsoy</h3>
-        <p>La isla remota y salvaje. Territorio de alto riesgo con PvP activo, enemigos más duros y recompensas especiales para los que se atrevan a cruzar.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Facciones -->
-  <section id="facciones" class="container" style="padding-top: 1rem;">
-    <div class="section-header">
-      <span class="section-tag">// ARCHIVO 02 — BANDOS</span>
-      <h2>Elige tu Facción</h2>
-      <p>Al abrir el servidor podrás unirte a uno de los tres bandos principales o fundar tu propio clan.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-badge badge-trench">Amarillo / Verde Olivo</span>
-        <h3>Banditos</h3>
-        <p>Los rebeldes de Trench. Especialistas en exploración, bases ocultas fuera de los muros y supervivencia en equipo.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-badge badge-dema">Rojo / Negro</span>
-        <h3>Vialistas</h3>
-        <p>Los ciudadanos leales a Dema. Enocados en el comercio, control de la economía de Viales y grandes construcciones cerca de la ciudad.</p>
-      </div>
-
-      <div class="card">
-        <span class="card-badge badge-voldsoy">Azul Claro / Blanco</span>
-        <h3>Hijos de Voldsoy</h3>
-        <p>Los místicos de la isla. Rollo tranquilo enfocado en pociones, encantamientos, granjas y construcción pacífica.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tienda VIP -->
-  <section id="tienda" class="store-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// ARCHIVO 03 — APOYO AL SERVIDOR</span>
-        <h2>Tienda de Rangos VIP</h2>
-        <p>Cada peso recaudado se va directo a mantener y mejorar el servidor 24/7 para toda la comunidad.</p>
-      </div>
-
-      <div class="promo-banner">
-        ⚡ PRECIOS ESPECIALES DE PRE-APERTURA
-        <span>Aparta tu rango hoy antes de que abra el servidor; estos precios subirán después del lanzamiento oficial. Pagos seguros vía Clip (Tarjetas, OXXO y tiendas participantes).</span>
-      </div>
-
-      <div class="billing-toggle">
-        <div class="toggle-wrap">
-          <button class="toggle-btn active" id="btn-mensual" onclick="setPlan('mensual')">Mensual (30 Días)</button>
-          <button class="toggle-btn" id="btn-permanente" onclick="setPlan('permanente')">Permanente</button>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <!-- Bandito -->
-        <div class="card vip-card bandito">
-          <div>
-            <div class="vip-title">[Bandito]</div>
-            <div class="vip-price" id="price-bandito">$40 <small>MXN</small></div>
-            <span class="vip-period" id="period-bandito">Pase de 30 días · Pre-apertura</span>
-            <ul class="vip-perks">
-              <li>Prefijo amarillo <strong>[Bandito]</strong> en el chat</li>
-              <li>Hasta <strong>2 /sethome</strong> simultáneos</li>
-              <li>2 bloques de protección extra</li>
-              <li>Comando <strong>/hat</strong> (bloques en la cabeza)</li>
-              <li>Kit semanal básico de Bandito</li>
-            </ul>
-          </div>
-          <a id="link-bandito" href="https://pago.clip.mx/v3/df758009-612b-4c73-9c69-98d0362efc60" target="_blank" rel="noopener noreferrer" class="btn-buy">
-            Apartar Bandito
-          </a>
+      <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-bandito/40 bg-carbon/90 px-4 py-1.5 shadow-lg">
+          <span class="h-2.5 w-2.5 rounded-full bg-bandito live-dot"></span>
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-bandito">TRANSMISIÓN ACTIVA // JAVA &amp; BEDROCK</span>
         </div>
 
-        <!-- Torchbearer -->
-        <div class="card vip-card torchbearer">
-          <div>
-            <div class="vip-title">[Torchbearer]</div>
-            <div class="vip-price" id="price-torchbearer">$80 <small>MXN</small></div>
-            <span class="vip-period" id="period-torchbearer">Pase de 30 días · Pre-apertura</span>
-            <ul class="vip-perks">
-              <li>Todo lo del rango <strong>[Bandito]</strong></li>
-              <li>Prefijo naranja fuego <strong>[Torchbearer]</strong></li>
-              <li>Hasta <strong>4 /sethome</strong> simultáneos</li>
-              <li>Mesa de crafteo portátil (<strong>/craft</strong>)</li>
-              <li>Ender Chest donde sea (<strong>/ec</strong>)</li>
-              <li>10% de descuento en la tienda de Viales</li>
-            </ul>
-          </div>
-          <a id="link-torchbearer" href="https://pago.clip.mx/v3/721ef0e2-7809-450c-b60d-86d39183ac26" target="_blank" rel="noopener noreferrer" class="btn-buy">
-            Apartar Torchbearer
-          </a>
+        <h1 class="font-display text-7xl font-bold uppercase tracking-wider text-bone drop-shadow-[0_6px_25px_rgba(225,37,27,0.35)] sm:text-8xl md:text-9xl">
+          VOLDSOY
+        </h1>
+
+        <div class="mx-auto my-5 flex w-44 items-center justify-center gap-2">
+          <span class="h-1.5 flex-1 rounded-full bg-clancy"></span>
+          <span class="h-1.5 w-10 rounded-full bg-bandito"></span>
+          <span class="h-1.5 flex-1 rounded-full bg-clancy"></span>
         </div>
 
-        <!-- Bishop -->
-        <div class="card vip-card bishop">
-          <div>
-            <div class="vip-title">[Bishop]</div>
-            <div class="vip-price" id="price-bishop">$150 <small>MXN</small></div>
-            <span class="vip-period" id="period-bishop">Pase de 30 días · Pre-apertura</span>
-            <ul class="vip-perks">
-              <li>Todo lo de <strong>[Bandito]</strong> y <strong>[Torchbearer]</strong></li>
-              <li>Prefijo rojo oscuro <strong>[Bishop]</strong></li>
-              <li>Hasta <strong>6 /sethome</strong> simultáneos</li>
-              <li>Volar (<strong>/fly</strong>) dentro de la ciudad de Dema</li>
-              <li>Cambia el color de tu nombre (<strong>/nick</strong>)</li>
-              <li>Kit semanal élite + acceso a zonas VIP en Dema</li>
-            </ul>
-          </div>
-          <a id="link-bishop" href="https://pago.clip.mx/v3/38421138-e752-4f8d-91b0-1fd61d6a62c6" target="_blank" rel="noopener noreferrer" class="btn-buy">
-            Apartar Bishop
-          </a>
-        </div>
-      </div>
-
-      <!-- Cómo reclamar -->
-      <div class="claim-box">
-        <h4>¿Cómo recibo mi rango después de pagar?</h4>
-        <ol>
-          <li>Elige tu modalidad (<strong>Mensual</strong> o <strong>Permanente</strong>) y realiza tu pago seguro mediante el botón de <strong>Clip</strong>.</li>
-          <li>Toma captura de pantalla de tu comprobante de pago.</li>
-          <li>Entra a nuestro <a href="https://discord.gg/p9DMadTQH" target="_blank" rel="noopener noreferrer">Discord Oficial</a>, abre un ticket en el canal <strong>#💳-reclamar-vip</strong> y manda tu captura junto con tu usuario exacto de Minecraft (indica si juegas en Java o Bedrock).</li>
-          <li>Tu rango quedará reservado y activado desde el minuto uno de la apertura (los 30 días de los pases mensuales empiezan a contar hasta que abra el servidor).</li>
-        </ol>
-        <p class="legal-note">
-          * Nota: Los pagos son voluntarios para el mantenimiento del servidor y no son reembolsables. La modalidad "Permanente" tiene validez mientras el servidor VOLDSOY permanezca activo.
+        <p class="mx-auto max-w-2xl font-mono text-base leading-relaxed text-bone/85 sm:text-lg md:text-xl">
+          Escapa de <span class="font-bold text-clancy">Dema</span>. Sobrevive en <span class="font-bold text-bandito">Trench</span>. Conquista la isla de <span class="font-bold text-ned">Vøldsøy</span>.
         </p>
+
+        <!-- Caja IP -->
+        <div class="mx-auto mt-10 max-w-2xl rounded-2xl border border-industrial bg-carbon/95 p-5 shadow-2xl sm:p-6">
+          <div class="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-bone/50">
+            <span>EXPEDIENTE DE CONEXIÓN // NODE-MX</span>
+            <span class="text-bandito">CROSSPLAY HABILITADO</span>
+          </div>
+
+          <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <div class="flex flex-1 items-center justify-between rounded-xl border border-industrial bg-obsidian px-4 py-3.5 text-left">
+              <div class="truncate">
+                <span class="block font-mono text-[10px] uppercase tracking-widest text-bone/45">Dirección del Servidor</span>
+                <code id="server-ip-text" class="font-mono text-sm font-bold text-bandito sm:text-base">minecraft.alexctexeira.com.mx</code>
+              </div>
+              <svg class="ml-3 h-5 w-5 shrink-0 text-bone/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+
+            <button type="button" onclick="copyServerIP()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-bandito px-6 py-4 font-mono text-sm font-bold uppercase tracking-wider text-obsidian shadow-lg shadow-bandito/20 transition-all hover:bg-yellow-300 active:scale-95">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              COPIAR IP
+            </button>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-industrial/80 pt-4 text-left font-mono text-xs sm:grid-cols-2">
+            <div class="flex items-center gap-2.5 rounded-lg bg-obsidian/70 px-3 py-2">
+              <span class="h-2 w-2 rounded-full bg-bandito"></span>
+              <span class="text-bone/70"><strong class="text-bone">Java Edition:</strong> Solo pega la IP (sin puerto)</span>
+            </div>
+            <div class="flex items-center gap-2.5 rounded-lg bg-obsidian/70 px-3 py-2">
+              <span class="h-2 w-2 rounded-full bg-clancy"></span>
+              <span class="text-bone/70"><strong class="text-bone">Bedrock:</strong> IP + Puerto <span class="text-bandito/90">(por confirmar en Azure)</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#tienda" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-clancy bg-clancy px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-bone shadow-lg shadow-clancy/25 transition-all hover:bg-red-700 active:scale-95 sm:w-auto">
+            Ir a la Tienda VIP
+          </a>
+          <a href="#zonas" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-industrial bg-carbon px-7 py-3.5 font-mono text-sm font-semibold uppercase tracking-widest text-bone/90 transition-all hover:border-bandito hover:text-bandito sm:w-auto">
+            Explorar Expediente
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-3.5 w-full bandito-tape border-y border-obsidian"></div>
+
+    <!-- ==================== 2. ZONAS DEL MUNDO ==================== -->
+    <section id="zonas" class="relative py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-bandito">// ARCHIVO 01 — CARTOGRAFÍA DEL TERRITORIO</span>
+          <h2 class="mt-2 font-display text-4xl font-bold uppercase tracking-wide text-bone sm:text-5xl">Zonas del Mundo</h2>
+          <p class="mt-3 text-base text-bone/70">
+            Tres territorios conectados por portales. Equípate en Dema, construye tu base en Trench y arriésgalo todo en la tormenta eterna de Vøldsøy.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-3">
+          <!-- DEMA -->
+          <article class="reveal group relative flex flex-col justify-between rounded-2xl border border-industrial bg-carbon p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-clancy/80 hover:shadow-xl hover:shadow-clancy/10">
+            <div>
+              <div class="mb-5 flex items-center justify-between">
+                <span class="rounded-md border border-clancy/40 bg-clancy/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-clancy">ZONA PACÍFICA / SPAWN</span>
+                <span class="font-mono text-xs text-bone/40">SEC-01</span>
+              </div>
+              <h3 class="font-display text-3xl font-bold uppercase tracking-wider text-bone">DEMA</h3>
+              <p class="mt-3 text-sm leading-relaxed text-bone/75">
+                Ciudad amurallada con PvP desactivado y refugio seguro. Aquí eliges tu facción, encuentras la <strong class="text-bone">Tienda Bélica</strong> (<code class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-xs text-clancy">/warp dema</code>), vendes tu farmeo y puedes buscar la <strong class="text-bone">Tienda Secreta</strong> de contrabando.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-industrial pt-4 font-mono text-[11px] text-bone/65">
+              <span class="rounded bg-obsidian px-2.5 py-1">PvP: OFF</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Tienda Bélica</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Mercado Negro</span>
+            </div>
+          </article>
+
+          <!-- TRENCH -->
+          <article class="reveal group relative flex flex-col justify-between rounded-2xl border border-industrial bg-carbon p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-bandito/80 hover:shadow-xl hover:shadow-bandito/10">
+            <div>
+              <div class="mb-5 flex items-center justify-between">
+                <span class="rounded-md border border-bandito/40 bg-bandito/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-bandito">SUPERVIVENCIA ABIERTA</span>
+                <span class="font-mono text-xs text-bone/40">SEC-02</span>
+              </div>
+              <h3 class="font-display text-3xl font-bold uppercase tracking-wider text-bone">TRENCH</h3>
+              <p class="mt-3 text-sm leading-relaxed text-bone/75">
+                Más allá de los muros. Mundo survival abierto donde compras protecciones con <code class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-xs text-bandito">/ps shop</code> (desde $500), visitas el <strong class="text-bone">Bandito Camp</strong> (<code class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-xs text-bandito">/warp bandito</code>) y formas tu clan con amigos.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-industrial pt-4 font-mono text-[11px] text-bone/65">
+              <span class="rounded bg-obsidian px-2.5 py-1">Protecciones /ps shop</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Bandito Camp</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Clanes</span>
+            </div>
+          </article>
+
+          <!-- VOLDSOY -->
+          <article class="reveal group relative flex flex-col justify-between rounded-2xl border border-industrial bg-carbon p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-ned/80 hover:shadow-xl hover:shadow-ned/10">
+            <div>
+              <div class="mb-5 flex items-center justify-between">
+                <span class="rounded-md border border-ned/40 bg-ned/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-ned">ZONA HARDCORE / PVP</span>
+                <span class="font-mono text-xs text-bone/40">SEC-03</span>
+              </div>
+              <h3 class="font-display text-3xl font-bold uppercase tracking-wider text-bone">VØLDSØY</h3>
+              <p class="mt-3 text-sm leading-relaxed text-bone/75">
+                Isla bajo <strong class="text-bone">noche y lluvia eterna</strong>. PvP activo en todo momento, sin protecciones de terreno y sin ventajas de vuelo ni curación VIP (<code class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-xs text-clancy">/fly</code> y <code class="rounded bg-obsidian px-1.5 py-0.5 font-mono text-xs text-clancy">/heal</code> bloqueados). Solo habilidad pura.
+              </p>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-industrial pt-4 font-mono text-[11px] text-bone/65">
+              <span class="rounded bg-obsidian px-2.5 py-1 text-clancy">PvP: ON</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Noche Eterna</span>
+              <span class="rounded bg-obsidian px-2.5 py-1">Sin /fly ni /heal</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FACCIONES ==================== -->
+    <section id="facciones" class="relative border-y border-industrial bg-carbon/50 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-clancy">// ARCHIVO 02 — ALIANZAS Y BANDOS</span>
+          <h2 class="mt-2 font-display text-4xl font-bold uppercase tracking-wide text-bone sm:text-5xl">Elige tu Facción</h2>
+          <p class="mt-3 text-base text-bone/70">
+            Al llegar al spawn, elige tu bando en los carteles oficiales. Recibirás tu etiqueta de facción, un <strong class="text-bandito">bono de bienvenida único de $500</strong> (justo para tu primera protección 10x10 en Trench) y acceso a tu kit semanal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <!-- BANDITOS -->
+          <div class="reveal relative overflow-hidden rounded-2xl border border-bandito/40 bg-obsidian p-8 transition-all duration-300 hover:border-bandito hover:shadow-lg hover:shadow-bandito/15">
+            <div class="absolute top-0 left-0 h-1.5 w-full bg-bandito"></div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-bandito">FACCIÓN 01 // [Bandito]</span>
+              <span class="rounded-md bg-bandito/15 px-2.5 py-1 font-mono text-[11px] font-bold text-bandito">+$500 BIENVENIDA</span>
+            </div>
+            <h3 class="font-display text-4xl font-bold uppercase tracking-wider text-bandito">BANDITOS</h3>
+            <p class="mt-1 font-mono text-xs uppercase tracking-wider text-bone/50">Rebeldes de Trench</p>
+            <p class="mt-4 text-sm leading-relaxed text-bone/80">
+              Guían a los escapados con antorchas y cinta amarilla. Dominan el campamento de supervivencia (<code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-bandito">/warp bandito</code>) y cuentan con el kit semanal <code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-bandito">/kit bandito</code> (armadura teñida de amarillo/olivo, arco encantado, flechas, pico de hierro, filetes y antorchas).
+            </p>
+          </div>
+
+          <!-- VIALISTAS -->
+          <div class="reveal relative overflow-hidden rounded-2xl border border-clancy/40 bg-obsidian p-8 transition-all duration-300 hover:border-clancy hover:shadow-lg hover:shadow-clancy/15">
+            <div class="absolute top-0 left-0 h-1.5 w-full bg-clancy"></div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-clancy">FACCIÓN 02 // [Vialista]</span>
+              <span class="rounded-md bg-clancy/15 px-2.5 py-1 font-mono text-[11px] font-bold text-clancy">+$500 BIENVENIDA</span>
+            </div>
+            <h3 class="font-display text-4xl font-bold uppercase tracking-wider text-clancy">VIALISTAS</h3>
+            <p class="mt-1 font-mono text-xs uppercase tracking-wider text-bone/50">Leales a los Obispos de Dema</p>
+            <p class="mt-4 text-sm leading-relaxed text-bone/80">
+              Fieles al orden y al poder bélico de la ciudad. Operan cerca de la Tienda Bélica (<code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-clancy">/warp dema</code>) y cuentan con el kit semanal <code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-clancy">/kit vialista</code> (armadura rojo/negro, espada de hierro encantada, escudo, filetes y manzana dorada).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TIENDA DE RANGOS VIP ==================== -->
+    <section id="tienda" class="relative py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-bandito">// ARCHIVO 03 — APOYA AL SERVIDOR</span>
+          <h2 class="mt-2 font-display text-4xl font-bold uppercase tracking-wide text-bone sm:text-5xl">Tienda de Rangos VIP</h2>
+          <p class="mx-auto mt-3 max-w-2xl text-base text-bone/70">
+            Tu apoyo mantiene <strong class="text-bone">VOLDSOY</strong> en línea 24/7 sin lag. Todos los rangos incluyen bono de bienvenida en dinero del juego, kit semanal y comandos exclusivos balanceados para no romper el PvP de Vøldsøy.
+          </p>
+
+          <!-- Interruptor Mensual / Permanente -->
+          <div class="mt-9 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-industrial bg-carbon p-2 shadow-xl">
+            <button id="btn-mensual" type="button" onclick="setBillingMode('mensual')" class="rounded-xl bg-bandito px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-all sm:text-sm">
+              MENSUAL (30 DÍAS)
+            </button>
+            <button id="btn-permanente" type="button" onclick="setBillingMode('permanente')" class="relative inline-flex items-center gap-2 rounded-xl px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bone/75 transition-all hover:text-bone sm:text-sm">
+              <span>PERMANENTE</span>
+              <span class="rounded-md bg-clancy px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-bone">MEJOR VALOR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Tarjetas de Rangos VIP -->
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 lg:items-stretch">
+
+          <!-- RANGO 1: [Torchbearer] -->
+          <div class="reveal flex flex-col justify-between rounded-2xl border border-torch/40 bg-carbon p-6 shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-torch">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-md bg-torch/15 px-3 py-1 font-mono text-xs font-bold text-torch">[Torchbearer]</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-bone/45">VIP I</span>
+              </div>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span id="price-torchbearer" class="font-display text-5xl font-bold text-bone">$40</span>
+                <span class="font-mono text-sm font-bold text-torch">MXN</span>
+              </div>
+              <p id="period-torchbearer" class="mt-1 font-mono text-xs text-bone/55">/ 30 días (Acceso temporal)</p>
+
+              <ul class="mt-6 space-y-3 border-t border-industrial pt-5 text-xs sm:text-sm text-bone/85">
+                <li><strong class="text-torch">+$2,500</strong> bono de bienvenida (1 vez)</li>
+                <li>Hasta <strong class="text-bone">3 /sethome</strong> simultáneos</li>
+                <li>Comandos <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-torch">/workbench</code> y <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-torch">/hat</code></li>
+                <li>Carteles a color en tus construcciones</li>
+                <li>Kit semanal <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-torch">/kit torchbearer</code> (Hierro encantado + Manzana dorada)</li>
+              </ul>
+            </div>
+            <a id="link-torchbearer" href="https://pago.clip.mx/v3/df758009-612b-4c73-9c69-98d0362efc60" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-torch px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-all hover:bg-orange-400 active:scale-95">
+              Comprar en Clip →
+            </a>
+          </div>
+
+          <!-- RANGO 2: [Clancy] -->
+          <div class="reveal relative flex flex-col justify-between rounded-2xl border-2 border-clancy bg-carbon p-6 shadow-2xl shadow-clancy/15 transition-all duration-300 hover:-translate-y-1.5">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-clancy px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-bone shadow-md">MÁS POPULAR</div>
+            <div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="rounded-md bg-clancy/15 px-3 py-1 font-mono text-xs font-bold text-clancy">[Clancy]</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-bone/45">VIP II</span>
+              </div>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span id="price-clancy" class="font-display text-5xl font-bold text-bone">$80</span>
+                <span class="font-mono text-sm font-bold text-clancy">MXN</span>
+              </div>
+              <p id="period-clancy" class="mt-1 font-mono text-xs text-bone/55">/ 30 días (Acceso temporal)</p>
+
+              <ul class="mt-6 space-y-3 border-t border-industrial pt-5 text-xs sm:text-sm text-bone/85">
+                <li><strong class="text-bone">Todo lo de [Torchbearer]</strong></li>
+                <li><strong class="text-clancy">+$6,000</strong> bono de bienvenida (1 vez)</li>
+                <li>Hasta <strong class="text-bone">5 /sethome</strong> simultáneos</li>
+                <li><code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-clancy">/enderchest</code>, <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-clancy">/nick</code> y <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-clancy">/back</code> (en Trench/Dema)</li>
+                <li>Kit semanal <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-clancy">/kit clancy</code> (Diamante + Pico Toque de Seda + 3 Manzanas)</li>
+              </ul>
+            </div>
+            <a id="link-clancy" href="https://pago.clip.mx/v3/721ef0e2-7809-450c-b60d-86d39183ac26" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-clancy px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bone transition-all hover:bg-red-700 active:scale-95">
+              Comprar en Clip →
+            </a>
+          </div>
+
+          <!-- RANGO 3: [Bishop] -->
+          <div class="reveal flex flex-col justify-between rounded-2xl border border-red-900 bg-carbon p-6 shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-clancy">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-md bg-red-950 px-3 py-1 font-mono text-xs font-bold text-red-400">[Bishop]</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-bone/45">VIP III</span>
+              </div>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span id="price-bishop" class="font-display text-5xl font-bold text-bone">$150</span>
+                <span class="font-mono text-sm font-bold text-red-400">MXN</span>
+              </div>
+              <p id="period-bishop" class="mt-1 font-mono text-xs text-bone/55">/ 30 días (Acceso temporal)</p>
+
+              <ul class="mt-6 space-y-3 border-t border-industrial pt-5 text-xs sm:text-sm text-bone/85">
+                <li><strong class="text-bone">Todo lo de [Clancy]</strong></li>
+                <li><strong class="text-red-400">+$15,000</strong> bono de bienvenida (1 vez)</li>
+                <li>Hasta <strong class="text-bone">8 /sethome</strong> simultáneos</li>
+                <li><code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-red-400">/anvil</code>, <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-red-400">/feed</code>, <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-red-400">/repair</code> y <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-red-400">/near</code></li>
+                <li>Kit semanal <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-red-400">/kit bishop</code> (Diamante Prot III + Arco Poder II + 5 Manzanas)</li>
+              </ul>
+            </div>
+            <a id="link-bishop" href="https://pago.clip.mx/v3/38421138-e752-4f8d-91b0-1fd61d6a62c6" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-900 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bone transition-all hover:bg-red-800 active:scale-95">
+              Comprar en Clip →
+            </a>
+          </div>
+
+          <!-- RANGO 4: [NED] -->
+          <div class="reveal relative flex flex-col justify-between rounded-2xl border-2 border-ned bg-carbon p-6 shadow-2xl shadow-ned/15 transition-all duration-300 hover:-translate-y-1.5">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-ned px-4 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-obsidian shadow-md">RANGO SUPREMO</div>
+            <div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="rounded-md bg-ned/15 px-3 py-1 font-mono text-xs font-bold text-ned">[NED]</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-bone/45">VIP IV</span>
+              </div>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span id="price-ned" class="font-display text-5xl font-bold text-bone">$250</span>
+                <span class="font-mono text-sm font-bold text-ned">MXN</span>
+              </div>
+              <p id="period-ned" class="mt-1 font-mono text-xs text-bone/55">/ 30 días (Acceso temporal)</p>
+
+              <ul class="mt-6 space-y-3 border-t border-industrial pt-5 text-xs sm:text-sm text-bone/85">
+                <li><strong class="text-bone">Todo lo de [Bishop]</strong></li>
+                <li><strong class="text-ned">+$40,000</strong> bono de bienvenida (1 vez)</li>
+                <li>Hasta <strong class="text-bone">15 /sethome</strong> simultáneos</li>
+                <li><code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/fly</code> y <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/heal</code> (en Dema y Trench)</li>
+                <li><code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/repair all</code>, <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/condense</code>, <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/ptime</code> y chat a color</li>
+                <li>Kit semanal <code class="rounded bg-obsidian px-1 py-0.5 font-mono text-xs text-ned">/kit ned</code> (Netherita Prot IV + Tótem + Manzana Notch)</li>
+              </ul>
+            </div>
+            <a id="link-ned" href="#link-clip-ned" onclick="if(this.getAttribute('href')==='#link-clip-ned'){event.preventDefault();showToast('Agrega aquí tu enlace de Clip para el rango NED');}" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ned px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-all hover:bg-sky-200 active:scale-95">
+              Comprar en Clip →
+            </a>
+          </div>
+        </div>
+
+        <!-- Instrucciones Clip -->
+        <div class="reveal mt-12 rounded-2xl border border-bandito/35 bg-carbon p-6 sm:p-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bandito">CÓMO RECLAMAR TU RANGO TRAS PAGAR EN CLIP</h3>
+            <span class="w-fit rounded-md border border-industrial bg-obsidian px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-bone/60">ACTIVACIÓN MANUAL VÍA DISCORD</span>
+          </div>
+          <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div class="rounded-xl border border-industrial bg-obsidian/80 p-5">
+              <span class="font-mono text-xs font-bold text-bandito">PASO 01</span>
+              <p class="mt-2 text-sm leading-relaxed text-bone/80">Realiza tu pago seguro con tarjeta, efectivo en <strong class="text-bone">OXXO / 7-Eleven</strong> o transferencia vía Clip.</p>
+            </div>
+            <div class="rounded-xl border border-industrial bg-obsidian/80 p-5">
+              <span class="font-mono text-xs font-bold text-bandito">PASO 02</span>
+              <p class="mt-2 text-sm leading-relaxed text-bone/80">Guarda la <strong class="text-bone">captura de pantalla</strong> de tu comprobante de pago confirmado.</p>
+            </div>
+            <div class="rounded-xl border border-industrial bg-obsidian/80 p-5">
+              <span class="font-mono text-xs font-bold text-bandito">PASO 03</span>
+              <p class="mt-2 text-sm leading-relaxed text-bone/80">Envía tu comprobante + tu <strong class="text-bone">usuario exacto de Minecraft</strong> a nuestro Discord oficial para activar tu rango y entregarte tu bono de bienvenida.</p>
+            </div>
+          </div>
+          <p class="mt-6 border-t border-industrial pt-4 font-mono text-[11px] leading-relaxed text-bone/45">
+            Los pagos se procesan de forma segura a través de Clip. El rango Permanente aplica mientras el servidor Voldsoy permanezca activo. No afiliado a Mojang AB ni a Twenty One Pilots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-3 w-full clancy-tape border-y border-obsidian"></div>
+
+    <!-- ==================== 5. CÓMO ENTRAR Y REGLAS ==================== -->
+    <section id="como-entrar" class="relative bg-carbon/50 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-14 max-w-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-bandito">// ARCHIVO 04 — PROTOCOLO DE ACCESO</span>
+          <h2 class="mt-2 font-display text-4xl font-bold uppercase tracking-wide text-bone sm:text-5xl">Cómo Entrar y Reglas</h2>
+          <p class="mt-3 text-base text-bone/70">Juega con tus amigos sin importar si están en PC, celular o consola.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-7 md:grid-cols-2">
+          <div class="reveal rounded-2xl border border-industrial bg-obsidian p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bandito">Minecraft Java Edition</h3>
+              <span class="rounded bg-bandito/15 px-2.5 py-1 font-mono text-[11px] font-bold text-bandito">PC / MAC / LINUX</span>
+            </div>
+            <ol class="space-y-3 text-sm text-bone/80">
+              <li class="flex gap-3"><span class="font-mono font-bold text-bandito">1.</span><span>Abre Minecraft Java en la versión más reciente.</span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-bandito">2.</span><span>Ve a <strong class="text-bone">Multijugador → Agregar Servidor</strong>.</span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-bandito">3.</span><span>En Dirección pega: <code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-bandito">minecraft.alexctexeira.com.mx</code> (sin puerto).</span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-bandito">4.</span><span>Dale a <strong class="text-bone">Hecho</strong> y entra a Dema.</span></li>
+            </ol>
+            <button type="button" onclick="copyServerIP()" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-bandito/50 bg-bandito/10 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-bandito transition-all hover:bg-bandito hover:text-obsidian active:scale-95">Copiar IP para Java</button>
+          </div>
+
+          <div class="reveal rounded-2xl border border-industrial bg-obsidian p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-clancy">Minecraft Bedrock Edition</h3>
+              <span class="rounded bg-clancy/15 px-2.5 py-1 font-mono text-[11px] font-bold text-clancy">CELULAR / CONSOLA / WIN</span>
+            </div>
+            <ol class="space-y-3 text-sm text-bone/80">
+              <li class="flex gap-3"><span class="font-mono font-bold text-clancy">1.</span><span>Abre Minecraft Bedrock actualizado a la última versión.</span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-clancy">2.</span><span>Ve a <strong class="text-bone">Jugar → Servidores → Añadir servidor</strong>.</span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-clancy">3.</span><span>En Dirección escribe: <code class="rounded bg-carbon px-1.5 py-0.5 font-mono text-xs text-bandito">minecraft.alexctexeira.com.mx</code></span></li>
+              <li class="flex gap-3"><span class="font-mono font-bold text-clancy">4.</span><span>En Puerto coloca el <strong class="text-bone">puerto oficial</strong> (se confirmará en el lanzamiento en Azure).</span></li>
+            </ol>
+            <button type="button" onclick="copyServerIP()" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-clancy/50 bg-clancy/10 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-clancy transition-all hover:bg-clancy hover:text-bone active:scale-95">Copiar IP para Bedrock</button>
+          </div>
+        </div>
+
+        <div class="reveal mt-10 rounded-2xl border border-industrial bg-obsidian p-7 sm:p-8">
+          <div class="mb-6 flex items-center justify-between border-b border-industrial pb-4">
+            <h3 class="font-display text-2xl font-bold uppercase tracking-wider text-bone">Reglas de la Isla</h3>
+            <span class="font-mono text-xs text-clancy">CUMPLIMIENTO OBLIGATORIO</span>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="rounded-xl border border-industrial/80 bg-carbon p-4">
+              <span class="font-mono text-xs font-bold text-bandito">01 // JUEGO LIMPIO</span>
+              <p class="mt-2 text-xs leading-relaxed text-bone/80">Cero hacks, clientes modificados, X-Ray o macros de ventaja injusta.</p>
+            </div>
+            <div class="rounded-xl border border-industrial/80 bg-carbon p-4">
+              <span class="font-mono text-xs font-bold text-bandito">02 // RESPETA BASES</span>
+              <p class="mt-2 text-xs leading-relaxed text-bone/80">Prohibido grifear zonas protegidas con CakeProtect en Trench o hacer trampas en bordes.</p>
+            </div>
+            <div class="rounded-xl border border-industrial/80 bg-carbon p-4">
+              <span class="font-mono text-xs font-bold text-bandito">03 // BUEN AMBIENTE</span>
+              <p class="mt-2 text-xs leading-relaxed text-bone/80">Respeto en el chat: nada de spam, toxicidad extrema ni acoso a otros jugadores.</p>
+            </div>
+            <div class="rounded-xl border border-industrial/80 bg-carbon p-4">
+              <span class="font-mono text-xs font-bold text-bandito">04 // SIN EXPLOITS</span>
+              <p class="mt-2 text-xs leading-relaxed text-bone/80">No aproveches bugs ni duplicación de ítems; repórtalos al staff para recompensa.</p>
+            </div>
+            <div class="rounded-xl border border-industrial/80 bg-carbon p-4">
+              <span class="font-mono text-xs font-bold text-bandito">05 // VIVE EL LORE</span>
+              <p class="mt-2 text-xs leading-relaxed text-bone/80">Elige ser Bandito o Vialista, arma tu clan, comercia y sobrevive en Vøldsøy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="border-t border-industrial bg-obsidian py-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+      <div>
+        <div class="flex items-center justify-center gap-2.5 md:justify-start">
+          <span class="font-display text-2xl font-bold tracking-widest text-bone">VOLDSOY</span>
+          <span class="font-mono text-xs text-bandito">//</span>
+          <code class="font-mono text-xs text-bone/75">minecraft.alexctexeira.com.mx</code>
+        </div>
+        <p class="mt-2 font-mono text-xs text-bone/45">East is Up. Servidor comunitario Java &amp; Bedrock.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#discord-invitacion" onclick="showToast('Agrega aquí tu enlace de invitación de Discord')" class="inline-flex items-center gap-2 rounded-xl border border-industrial bg-carbon px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-bone transition-colors hover:border-bandito hover:text-bandito">
+          Discord Oficial
+        </a>
+        <a href="#inicio" class="rounded-xl border border-industrial bg-carbon px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-bone/75 transition-colors hover:border-bone hover:text-bone">Subir ↑</a>
       </div>
     </div>
-  </section>
-
-  <!-- Cómo entrar y reglas -->
-  <section id="entrar" class="container">
-    <div class="section-header">
-      <span class="section-tag">// ARCHIVO 04 — ACCESO Y NORMAS</span>
-      <h2>Cómo Entrar al Abrir</h2>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3>Guía de Conexión</h3>
-        <ul class="step-list">
-          <li><strong>Minecraft Java:</strong> Multijugador → Añadir servidor → Dirección: <strong>minecraft.alexctexeira.com.mx</strong> (sin puerto).</li>
-          <li><strong>Minecraft Bedrock (Celular / PC / Consola):</strong> Jugar → Servidores → Añadir servidor → Dirección: <strong>minecraft.alexctexeira.com.mx</strong>. El puerto oficial se publicará en Discord el día de apertura.</li>
-          <li><strong>Fecha de apertura:</strong> Únete al <a href="https://discord.gg/p9DMadTQH" target="_blank" rel="noopener noreferrer" style="color: var(--yellow);">Discord Oficial</a> para enterarte al instante cuando abramos las puertas de Dema.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Reglas Básicas de Dema</h3>
-        <ul class="step-list">
-          <li><strong>1. Cero hacks o x-ray:</strong> Cualquier cliente modificado que dé ventaja injusta es baneo permanente.</li>
-          <li><strong>2. Respeta a la banda:</strong> Se vale el PvP en Trench y Voldsoy, pero nada de toxicidad pesada ni acoso en el chat.</li>
-          <li><strong>3. Cero grifeo en zonas protegidas:</strong> Respeta las construcciones y no hagas trampas cerca del spawn.</li>
-          <li><strong>4. Cuidemos la economía:</strong> Nada de duplicar ítems ni explotar bugs (si encuentras uno, repórtalo en Discord y te recompensamos).</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p style="margin-bottom: 0.5rem;">
-      <strong>VOLDSOY</strong> · <a href="https://discord.gg/p9DMadTQH" target="_blank" rel="noopener noreferrer">Discord Oficial</a> · <a href="https://alexctexeira.com.mx" target="_blank" rel="noopener noreferrer">alexctexeira.com.mx</a>
-    </p>
-    <p style="font-size: 0.72rem; opacity: 0.7;">
-      Servidor comunitario de Minecraft. No estamos afiliados con Mojang AB, Microsoft ni Twenty One Pilots.
-    </p>
   </footer>
 
-  <!-- Toast -->
-  <div class="toast" id="toast">¡IP copiada! Nos vemos en la apertura.</div>
-
+  <!-- ==================== JS INTERACTIVO ==================== -->
   <script>
-    const plans = {
+    const VIP_PLANS = {
       mensual: {
-        period: "Pase de 30 días · Pre-apertura",
-        bandito: {
-          price: "$40",
-          link: "https://pago.clip.mx/v3/df758009-612b-4c73-9c69-98d0362efc60"
-        },
-        torchbearer: {
-          price: "$80",
-          link: "https://pago.clip.mx/v3/721ef0e2-7809-450c-b60d-86d39183ac26"
-        },
-        bishop: {
-          price: "$150",
-          link: "https://pago.clip.mx/v3/38421138-e752-4f8d-91b0-1fd61d6a62c6"
-        }
+        periodText: '/ 30 días (Acceso temporal)',
+        torchbearer: { price: '$40', url: 'https://pago.clip.mx/v3/df758009-612b-4c73-9c69-98d0362efc60' },
+        clancy:      { price: '$80', url: 'https://pago.clip.mx/v3/721ef0e2-7809-450c-b60d-86d39183ac26' },
+        bishop:      { price: '$150', url: 'https://pago.clip.mx/v3/38421138-e752-4f8d-91b0-1fd61d6a62c6' },
+        ned:         { price: '$250', url: '#link-clip-ned' },
       },
       permanente: {
-        period: "Pago único permanente · Pre-apertura",
-        bandito: {
-          price: "$220",
-          link: "https://pago.clip.mx/v3/b72bb627-1057-442e-84d4-84775ff74242"
-        },
-        torchbearer: {
-          price: "$450",
-          link: "https://pago.clip.mx/v3/3a0aa045-54e5-4e14-8e50-fa110226503c"
-        },
-        bishop: {
-          price: "$800",
-          link: "https://pago.clip.mx/v3/efb2daa7-36be-4015-831e-f6b1dba03761"
-        }
-      }
+        periodText: 'Pago único (Mientras el servidor esté activo)',
+        torchbearer: { price: '$220', url: 'https://pago.clip.mx/v3/b72bb627-1057-442e-84d4-84775ff74242' },
+        clancy:      { price: '$450', url: 'https://pago.clip.mx/v3/3a0aa045-54e5-4e14-8e50-fa110226503c' },
+        bishop:      { price: '$800', url: 'https://pago.clip.mx/v3/efb2daa7-36be-4015-831e-f6b1dba03761' },
+        ned:         { price: '$1,300', url: '#link-clip-ned' },
+      },
     };
 
-    function setPlan(type) {
-      const selected = plans[type];
+    function setBillingMode(mode) {
+      const plan = VIP_PLANS[mode];
+      if (!plan) return;
+      const btnMensual = document.getElementById('btn-mensual');
+      const btnPermanente = document.getElementById('btn-permanente');
 
-      document.getElementById("btn-mensual").classList.toggle("active", type === "mensual");
-      document.getElementById("btn-permanente").classList.toggle("active", type === "permanente");
+      if (mode === 'mensual') {
+        btnMensual.className = 'rounded-xl bg-bandito px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-all sm:text-sm';
+        btnPermanente.className = 'relative inline-flex items-center gap-2 rounded-xl px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bone/75 transition-all hover:text-bone sm:text-sm';
+      } else {
+        btnMensual.className = 'rounded-xl px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-bone/75 transition-all hover:text-bone sm:text-sm';
+        btnPermanente.className = 'relative inline-flex items-center gap-2 rounded-xl bg-bandito px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-all sm:text-sm';
+      }
 
-      ["bandito", "torchbearer", "bishop"].forEach((rank) => {
-        document.getElementById(`price-${rank}`).innerHTML = `${selected[rank].price} <small>MXN</small>`;
-        document.getElementById(`period-${rank}`).textContent = selected.period;
-        document.getElementById(`link-${rank}`).href = selected[rank].link;
+      ['torchbearer', 'clancy', 'bishop', 'ned'].forEach((rank) => {
+        const priceEl = document.getElementById(`price-${rank}`);
+        const periodEl = document.getElementById(`period-${rank}`);
+        const linkEl = document.getElementById(`link-${rank}`);
+        priceEl.textContent = plan[rank].price;
+        periodEl.textContent = plan.periodText;
+        linkEl.href = plan[rank].url;
+        priceEl.classList.remove('price-pop');
+        void priceEl.offsetWidth;
+        priceEl.classList.add('price-pop');
       });
     }
 
-    function copyIP() {
-      const ip = document.getElementById("server-ip").textContent;
-      navigator.clipboard.writeText(ip).then(() => {
-        const toast = document.getElementById("toast");
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2600);
+    let toastTimer = null;
+    function copyServerIP() {
+      const ip = 'minecraft.alexctexeira.com.mx';
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = ip;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('¡IP copiada al portapapeles!');
+      } catch (err) {
+        showToast('IP: minecraft.alexctexeira.com.mx');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
       });
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('visible'));
     }
   </script>
 </body>
