@@ -6,7 +6,7 @@
   <title>ADMIN // ALEXCTEXEIRA</title>
   <link rel="stylesheet" href="style.css?v=2" />
   <style>
-    .admin-wrap { max-width: 920px; margin: 40px auto; padding: 0 20px 80px; }
+    .admin-wrap { max-width: 960px; margin: 40px auto; padding: 0 20px 80px; }
     .card { background: #111; border: 1px solid #2c3b1e; border-radius: 14px; padding: 24px; margin-bottom: 28px; }
     .card h2 { font-size: 1.3rem; color: var(--olive-text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
     .card h3 { font-size: 1rem; color: #fce300; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); border-bottom: 1px solid #262626; padding-bottom: 6px; }
@@ -22,11 +22,15 @@
     .btn-cancel:hover { background: #666; }
     .btn-danger { background: #7a2222; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; }
     .btn-danger:hover { background: #a12c2c; }
+    .btn-success { background: #1e6b35; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; color: #fff; }
+    .btn-success:hover { background: #288c46; }
+    .btn-gold { background: #fce300; color: #0a0a0a; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; font-family: var(--font-mono); }
+    .btn-gold:hover { background: #ffe94d; }
     .btn-inline { background: #223514; border: 1px solid #4e6536; padding: 7px 14px; font-size: 0.8rem; margin: 6px 0 8px; font-family: var(--font-mono); }
     .item-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
     .item-row { display: flex; justify-content: space-between; align-items: center; background: #191919; padding: 10px 14px; border-radius: 8px; gap: 12px; flex-wrap: wrap; }
     .item-row span { font-size: 0.9rem; }
-    .item-actions { display: flex; gap: 8px; }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .thumbs-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .thumb-item { position: relative; width: 96px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -35,8 +39,10 @@
     .preview-img { max-height: 120px; border-radius: 8px; margin-top: 10px; display: none; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
     .admin-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .admin-nav-tab { background: #181818; border: 1px solid #333; color: #ccc; padding: 8px 16px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.82rem; cursor: pointer; margin-top: 0; }
+    .admin-nav-tab { background: #181818; border: 1px solid #333; color: #ccc; padding: 8px 14px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer; margin-top: 0; display: inline-flex; align-items: center; gap: 6px; }
     .admin-nav-tab.active { background: var(--olive-dark); border-color: #fce300; color: #fce300; }
+    .tab-badge { background: #e1251b; color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; font-weight: 700; display: none; }
+    .tab-badge.show { display: inline-block; }
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
     .msg { font-family: var(--font-mono); font-size: 0.85rem; color: #8be08b; margin-top: 10px; }
@@ -45,16 +51,70 @@
     /* Estilos específicos del editor Vøldsøy */
     .v-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .v-subcard { background: #171717; border: 1px solid #2e2e2e; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
-    .v-subcard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; }
+    .v-subcard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
     .v-subcard-title { font-family: var(--font-mono); font-size: 0.85rem; color: #fce300; font-weight: 700; }
     .v-btn-add { background: #1f2e12; border: 1px dashed #617d44; color: #d8f3b8; font-family: var(--font-mono); font-size: 0.8rem; padding: 8px 14px; margin-top: 4px; }
     .v-btn-add:hover { background: #2d441b; }
     .v-save-bar { position: sticky; bottom: 14px; background: rgba(12,12,12,0.95); border: 1px solid #fce300; border-radius: 12px; padding: 14px 18px; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; backdrop-filter: blur(8px); }
     .v-save-bar button { margin-top: 0; background: #fce300; color: #0a0a0a; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; }
     .v-save-bar button:hover { background: #ffe94d; }
+
+    /* Toggle Switch Pop-up */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #141414; border: 1px solid #333; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toggle-label { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; font-family: var(--font-mono); font-size: 0.88rem; color: #fff; }
+    .toggle-label input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fce300; cursor: pointer; }
+    .preset-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .btn-preset { background: #202020; border: 1px solid #3b3b3b; color: #ddd; font-family: var(--font-mono); font-size: 0.75rem; padding: 6px 10px; margin-top: 0; }
+    .btn-preset:hover { border-color: #fce300; color: #fce300; background: #262626; }
+
+    /* Paneles Staff y Rangos */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; justify-content: space-between; }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn { background: #181818; border: 1px solid #333; color: #bbb; font-family: var(--font-mono); font-size: 0.75rem; padding: 6px 12px; margin-top: 0; }
+    .filter-btn.active { background: #2c3b1e; border-color: #fce300; color: #fce300; }
+
+    .req-card { background: #161616; border: 1px solid #2c2c2c; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .req-card.status-aceptado { border-color: #2c5e35; }
+    .req-card.status-grace { border-color: #d97706; }
+    .req-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid #242424; padding-bottom: 10px; }
+    .req-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .req-sub { font-family: var(--font-mono); font-size: 0.76rem; color: #999; margin-top: 3px; }
+    .pill { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .pill-pending { background: rgba(252, 227, 0, 0.15); color: #fce300; border: 1px solid rgba(252, 227, 0, 0.4); }
+    .pill-active { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .pill-grace { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); }
+    .pill-perm { background: rgba(125, 211, 252, 0.16); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.45); }
+    .pill-platform { background: #252525; color: #ddd; border: 1px solid #3a3a3a; }
+
+    .req-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.8rem; }
+    .req-meta-box { background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 8px 10px; }
+    .req-meta-box small { display: block; color: #777; font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
+    .req-meta-box strong { color: #f0efe9; word-break: break-all; }
+
+    .req-text-box { background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; color: #ddd; white-space: pre-wrap; margin-bottom: 12px; line-height: 1.5; }
+    .receipt-thumb { max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid #444; cursor: zoom-in; display: block; margin-top: 6px; object-fit: cover; }
+
+    .cmd-box { background: #090d07; border: 1px solid #365314; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .cmd-box-title { font-family: var(--font-mono); font-size: 0.74rem; color: #bef264; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 700; }
+    .cmd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #050505; border: 1px solid #222; border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .cmd-row code { font-family: var(--font-mono); font-size: 0.8rem; color: #fce300; word-break: break-all; }
+    .btn-copy-cmd { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 9px; margin-top: 0; }
+    .btn-copy-cmd:hover { border-color: #fce300; color: #fce300; background: #2a2a2a; }
+
+    /* Modal visor de captura */
+    .img-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .img-modal-backdrop.open { display: flex; }
+    .img-modal-backdrop img { max-width: 92vw; max-height: 88vh; border-radius: 10px; border: 2px solid #fce300; }
+    .img-modal-close { position: fixed; top: 18px; right: 24px; background: #e1251b; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-family: var(--font-mono); cursor: pointer; margin: 0; }
   </style>
 </head>
 <body>
+
+  <!-- Visor de capturas -->
+  <div id="img-modal" class="img-modal-backdrop" onclick="this.classList.remove('open')">
+    <button type="button" class="img-modal-close" onclick="document.getElementById('img-modal').classList.remove('open')">Cerrar ✕</button>
+    <img id="img-modal-src" src="" alt="Comprobante de pago" onclick="event.stopPropagation()" />
+  </div>
 
   <div class="admin-wrap">
     <!-- LOGIN -->
@@ -87,6 +147,12 @@
         <button type="button" class="admin-nav-tab" data-tab="manifiesto">3. Manifiesto</button>
         <button type="button" class="admin-nav-tab" data-tab="sobremi">4. Sobre Mí (CV)</button>
         <button type="button" class="admin-nav-tab" data-tab="voldsoy">5. Vøldsøy (MC)</button>
+        <button type="button" class="admin-nav-tab" data-tab="staff">
+          6. Staff Vøldsøy <span id="badge-staff-count" class="tab-badge">0</span>
+        </button>
+        <button type="button" class="admin-nav-tab" data-tab="rangos">
+          7. Rangos Vøldsøy <span id="badge-orders-count" class="tab-badge">0</span>
+        </button>
       </div>
 
       <!-- 1. BLOG -->
@@ -192,10 +258,60 @@
       <section class="card admin-pane" id="pane-voldsoy">
         <h2>5. Gestor Total // Vøldsøy (Minecraft)</h2>
         <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 12px;">
-          Edita aquí cualquier dato, precio, link de Clip, facción, zona o regla. Al guardar, la página de Vøldsøy se actualiza en vivo automáticamente.
+          Edita aquí el pop-up de avisos, precios, links de Clip, facciones, zonas o reglas. Al guardar, la página de Vøldsøy se actualiza en vivo automáticamente.
         </p>
 
-        <h3>A. Conexión, Portada y Enlaces</h3>
+        <h3>A. Pop-up de Avisos y Promociones (Activable / Desactivable)</h3>
+        <div class="toggle-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="v-popup-enabled" />
+            <span>Mostrar Pop-up al entrar a Vøldsøy</span>
+          </label>
+          <span id="v-popup-status-pill" class="pill pill-active">ACTIVO</span>
+        </div>
+
+        <div class="preset-strip">
+          <button type="button" class="btn-preset" id="btn-preset-beta">Cargar Promo Beta</button>
+          <button type="button" class="btn-preset" id="btn-preset-open">Cargar "Server Abierto"</button>
+          <button type="button" class="btn-preset" id="btn-preset-closed">Cargar "Server Cerrado / Mantenimiento"</button>
+        </div>
+
+        <div class="v-grid-2">
+          <div>
+            <label>Etiqueta superior (Badge)</label>
+            <input type="text" id="v-popup-badge" placeholder="PROMOCIONES BETA // TIEMPO LIMITADO" />
+          </div>
+          <div>
+            <label>Color del Pop-up</label>
+            <select id="v-popup-color">
+              <option value="bandito">Amarillo Bandito (Promos / Aviso)</option>
+              <option value="clancy">Rojo Clancy (Cerrado / Urgente)</option>
+              <option value="ned">Azul Hielo NED (Apertura / Especial)</option>
+              <option value="torch">Naranja Torchbearer</option>
+            </select>
+          </div>
+        </div>
+        <label>Título del Pop-up</label>
+        <input type="text" id="v-popup-title" placeholder="¡PROMOCIONES EXCLUSIVAS DE BETA!" />
+        <label>Contenido del Pop-up (puedes usar saltos de línea)</label>
+        <textarea id="v-popup-body" style="min-height: 150px;"></textarea>
+        <div class="v-grid-2">
+          <div>
+            <label>Texto del botón principal</label>
+            <input type="text" id="v-popup-cta-text" placeholder="Ver Tienda VIP" />
+          </div>
+          <div>
+            <label>Acción del botón principal</label>
+            <select id="v-popup-cta-action">
+              <option value="#tienda">Ir a la Tienda VIP</option>
+              <option value="close">Solo cerrar el Pop-up</option>
+              <option value="#como-entrar">Ir a Cómo Entrar</option>
+              <option value="staff">Abrir formulario de Staff</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>B. Conexión, Portada y Enlaces</h3>
         <div class="v-grid-2">
           <div>
             <label>Etiqueta superior (Estado)</label>
@@ -219,23 +335,23 @@
         <label>Nota al pie de la Tienda VIP</label>
         <input type="text" id="v-shop-note" />
 
-        <h3>B. Zonas del Mundo</h3>
+        <h3>C. Zonas del Mundo</h3>
         <div id="v-zones-container"></div>
         <button type="button" id="btn-add-zone" class="v-btn-add">+ Agregar Zona</button>
 
-        <h3>C. Facciones</h3>
+        <h3>D. Facciones</h3>
         <label>Descripción general de Facciones</label>
         <textarea id="v-factions-intro" style="min-height: 70px;"></textarea>
         <div id="v-factions-container" style="margin-top: 12px;"></div>
         <button type="button" id="btn-add-faction" class="v-btn-add">+ Agregar Facción</button>
 
-        <h3>D. Tienda de Rangos VIP (Precios, Links Clip y Beneficios)</h3>
+        <h3>E. Tienda de Rangos VIP (Precios, Links Clip y Beneficios)</h3>
         <label>Descripción general de la Tienda VIP</label>
         <textarea id="v-shop-intro" style="min-height: 70px;"></textarea>
         <div id="v-vips-container" style="margin-top: 12px;"></div>
         <button type="button" id="btn-add-vip" class="v-btn-add">+ Agregar Rango VIP</button>
 
-        <h3>E. Reglas del Servidor</h3>
+        <h3>F. Reglas del Servidor</h3>
         <label>1 regla por línea con formato: Código // Título | Descripción</label>
         <textarea id="v-rules" style="min-height: 150px;"></textarea>
 
@@ -247,6 +363,47 @@
           </div>
         </div>
       </section>
+
+      <!-- 6. POSTULACIONES A STAFF VØLDSØY -->
+      <section class="card admin-pane" id="pane-staff">
+        <h2>6. Postulaciones a Staff // Vøldsøy</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
+          Revisa los perfiles interesados en ser parte del staff. Si aceptas, el perfil se queda guardado como directorio de consulta para contactarlos por Discord; si rechazas, se elimina.
+        </p>
+
+        <div class="filter-bar">
+          <div class="filter-group" id="staff-filters">
+            <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+            <button type="button" class="filter-btn" data-filter="pendiente">Pendientes</button>
+            <button type="button" class="filter-btn" data-filter="aceptado">Aceptados</button>
+          </div>
+          <button type="button" id="btn-refresh-staff" class="btn-inline" style="margin:0;">↻ Actualizar</button>
+        </div>
+
+        <p id="staff-msg" class="msg"></p>
+        <div id="staff-list"></div>
+      </section>
+
+      <!-- 7. SOLICITUDES Y GESTIÓN DE RANGOS VIP -->
+      <section class="card admin-pane" id="pane-rangos">
+        <h2>7. Compras y Control de Rangos // Vøldsøy</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
+          Revisa comprobantes de Clip, acepta pagos para ver los comandos listos de LuckPerms y economía. Los rangos mensuales tienen 30 días + 5 días de colchón; si vencen sin renovarse, se eliminan automáticamente al abrir este panel. Los permanentes nunca vencen.
+        </p>
+
+        <div class="filter-bar">
+          <div class="filter-group" id="orders-filters">
+            <button type="button" class="filter-btn active" data-filter="all">Todos</button>
+            <button type="button" class="filter-btn" data-filter="pendiente">Pendientes</button>
+            <button type="button" class="filter-btn" data-filter="aceptado">Activos / Aceptados</button>
+            <button type="button" class="filter-btn" data-filter="grace">En Colchón (5d)</button>
+          </div>
+          <button type="button" id="btn-refresh-orders" class="btn-inline" style="margin:0;">↻ Actualizar</button>
+        </div>
+
+        <p id="orders-msg" class="msg"></p>
+        <div id="orders-list"></div>
+      </section>
     </div>
   </div>
 
@@ -254,6 +411,10 @@
     import { auth, db, ADMIN_EMAIL } from "./firebase-config.js";
     import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { collection, addDoc, getDocs, deleteDoc, doc, setDoc, updateDoc, getDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const MONTH_DAYS = 30;
+    const GRACE_DAYS = 5;
 
     // PESTAÑAS
     document.querySelectorAll(".admin-nav-tab").forEach(btn => {
@@ -296,6 +457,10 @@
     let editingProjId = null;
     let postsCache = {};
     let projsCache = {};
+    let staffCache = [];
+    let ordersCache = [];
+    let staffFilter = "all";
+    let ordersFilter = "all";
 
     const defaultSobreMi = {
       nombre: "Alex Daniel Castillo Texeira",
@@ -335,7 +500,38 @@
       ]
     };
 
+    const POPUP_PRESETS = {
+      beta: {
+        enabled: true,
+        badge: "PROMOCIONES DE BETA // TIEMPO LIMITADO",
+        color: "bandito",
+        title: "¡PROMOS EXCLUSIVAS DE BETA EN VØLDSØY!",
+        body: "🔥 PROMO 1 (TODOS LOS RANGOS):\nSi pagas 1 mes de cualquier rango, ¡te regalamos 2 MESES EXTRA!\n• Disfrutas 1 mes durante la beta.\n• Los 2 meses gratis se activan hasta que el servidor abra oficialmente.\n• Promoción no acumulable.\n\n👑 PROMO 2 (RANGOS [Bishop] Y [NED]):\nSi compras 3 meses de Bishop o NED, ¡te regalamos el RANGO PERMANENTE!\n• Igual: disfrutas 1 mes durante la beta y tu rango permanente se activa en cuanto abra el servidor oficialmente.",
+        ctaText: "Ver Tienda VIP",
+        ctaAction: "#tienda"
+      },
+      open: {
+        enabled: true,
+        badge: "TRANSMISIÓN ACTIVA // SERVIDOR ABIERTO",
+        color: "ned",
+        title: "¡VØLDSØY YA ESTÁ ABIERTO!",
+        body: "Las puertas de Dema están abiertas. Ya puedes conectarte desde Java y Bedrock con la IP oficial.\n\n¡Nos vemos en Trench!",
+        ctaText: "Cómo Entrar",
+        ctaAction: "#como-entrar"
+      },
+      closed: {
+        enabled: true,
+        badge: "AVISO DEL SISTEMA // MANTENIMIENTO",
+        color: "clancy",
+        title: "SERVIDOR TEMPORALMENTE CERRADO",
+        body: "Estamos realizando ajustes y mejoras en Vøldsøy para ofrecerte la mejor experiencia sin lag.\n\nTe avisaremos por Discord en cuanto volvamos a abrir las puertas.",
+        ctaText: "Entendido",
+        ctaAction: "close"
+      }
+    };
+
     const defaultVoldsoy = {
+      popup: { ...POPUP_PRESETS.beta },
       badgeStatus: "TRANSMISIÓN ACTIVA // JAVA & BEDROCK",
       heroSubtitle: "Escapa de Dema. Sobrevive en Trench. Conquista la isla de Vøldsøy.",
       serverIP: "minecraft.alexctexeira.com.mx",
@@ -468,9 +664,37 @@
       ]
     };
 
-    // ===== HELPERS DE EDITOR DINÁMICO VØLDSØY =====
+    // ===== HELPERS =====
     function esc(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function copyText(text, btnEl) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "¡Copiado!";
+          setTimeout(() => btnEl.textContent = orig, 1400);
+        }
+      });
+    }
+    window.adminCopyText = copyText;
+
+    function openImgModal(src) {
+      document.getElementById("img-modal-src").src = src;
+      document.getElementById("img-modal").classList.add("open");
+    }
+    window.openImgModal = openImgModal;
+
+    function formatDate(ts) {
+      if (!ts) return "—";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return d.toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatShortDate(ms) {
+      if (!ms) return "—";
+      return new Date(ms).toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" });
     }
 
     function colorOptions(selected) {
@@ -484,6 +708,32 @@
       return opts.map(([v, l]) => `<option value="${v}" ${selected === v ? "selected" : ""}>${l}</option>`).join("");
     }
 
+    // ===== POP-UP HELPERS =====
+    function syncPopupBadge() {
+      const on = document.getElementById("v-popup-enabled").checked;
+      const pill = document.getElementById("v-popup-status-pill");
+      pill.textContent = on ? "ACTIVO" : "DESACTIVADO";
+      pill.className = "pill " + (on ? "pill-active" : "pill-platform");
+    }
+
+    function applyPopupForm(p) {
+      const pop = { ...POPUP_PRESETS.beta, ...(p || {}) };
+      document.getElementById("v-popup-enabled").checked = !!pop.enabled;
+      document.getElementById("v-popup-badge").value = pop.badge || "";
+      document.getElementById("v-popup-color").value = pop.color || "bandito";
+      document.getElementById("v-popup-title").value = pop.title || "";
+      document.getElementById("v-popup-body").value = pop.body || "";
+      document.getElementById("v-popup-cta-text").value = pop.ctaText || "";
+      document.getElementById("v-popup-cta-action").value = pop.ctaAction || "#tienda";
+      syncPopupBadge();
+    }
+
+    document.getElementById("v-popup-enabled").addEventListener("change", syncPopupBadge);
+    document.getElementById("btn-preset-beta").addEventListener("click", () => applyPopupForm(POPUP_PRESETS.beta));
+    document.getElementById("btn-preset-open").addEventListener("click", () => applyPopupForm(POPUP_PRESETS.open));
+    document.getElementById("btn-preset-closed").addEventListener("click", () => applyPopupForm(POPUP_PRESETS.closed));
+
+    // ===== EDITOR DINÁMICO VØLDSØY =====
     function addZoneCard(z = {}) {
       const wrap = document.getElementById("v-zones-container");
       const div = document.createElement("div");
@@ -560,6 +810,8 @@
 
     function populateVoldsoyAdmin(data) {
       const v = { ...defaultVoldsoy, ...data };
+      applyPopupForm(v.popup || defaultVoldsoy.popup);
+
       document.getElementById("v-badge-status").value = v.badgeStatus || "";
       document.getElementById("v-hero-subtitle").value = v.heroSubtitle || "";
       document.getElementById("v-server-ip").value = v.serverIP || "";
@@ -602,6 +854,16 @@
       msg.classList.remove("err");
       msg.textContent = "Guardando cambios...";
 
+      const popup = {
+        enabled: document.getElementById("v-popup-enabled").checked,
+        badge: document.getElementById("v-popup-badge").value.trim(),
+        color: document.getElementById("v-popup-color").value,
+        title: document.getElementById("v-popup-title").value.trim(),
+        body: document.getElementById("v-popup-body").value.trim(),
+        ctaText: document.getElementById("v-popup-cta-text").value.trim(),
+        ctaAction: document.getElementById("v-popup-cta-action").value
+      };
+
       const zones = Array.from(document.querySelectorAll(".v-zone-item")).map(el => ({
         name: el.querySelector(".vz-name").value.trim(),
         code: el.querySelector(".vz-code").value.trim(),
@@ -635,6 +897,7 @@
       const rules = parseLines(document.getElementById("v-rules").value, ["code", "text"]);
 
       const payload = {
+        popup,
         badgeStatus: document.getElementById("v-badge-status").value.trim(),
         heroSubtitle: document.getElementById("v-hero-subtitle").value.trim(),
         serverIP: document.getElementById("v-server-ip").value.trim(),
@@ -658,6 +921,335 @@
         msg.textContent = "Error al guardar Vøldsøy: " + err.message;
       }
     });
+
+    // ===== 6. GESTOR DE STAFF VØLDSØY =====
+    function updateTabBadge(id, count) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = count;
+      el.classList.toggle("show", count > 0);
+    }
+
+    function renderStaffList() {
+      const container = document.getElementById("staff-list");
+      const filtered = staffCache.filter(item => {
+        if (staffFilter === "all") return true;
+        return (item.status || "pendiente") === staffFilter;
+      });
+
+      const pendingCount = staffCache.filter(i => (i.status || "pendiente") === "pendiente").length;
+      updateTabBadge("badge-staff-count", pendingCount);
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="font-family:var(--font-mono);font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de staff en esta categoría.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => {
+        const isAccepted = s.status === "aceptado";
+        const areasHtml = Array.isArray(s.areas) && s.areas.length
+          ? s.areas.map(a => `<span class="pill pill-platform" style="margin-right:4px;margin-bottom:4px;">${esc(a)}</span>`).join("")
+          : `<span style="color:#777;font-size:0.78rem;">Sin áreas marcadas</span>`;
+
+        return `
+          <div class="req-card ${isAccepted ? "status-aceptado" : ""}">
+            <div class="req-head">
+              <div>
+                <div class="req-title">${esc(s.nombre)} ${esc(s.apellido)}</div>
+                <div class="req-sub">Enviado: ${formatDate(s.createdAt)}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="pill pill-platform">${esc(s.mcPlatform || "Java")}</span>
+                <span class="pill ${isAccepted ? "pill-active" : "pill-pending"}">${isAccepted ? "ACEPTADO (CONSULTA)" : "PENDIENTE"}</span>
+              </div>
+            </div>
+
+            <div class="req-meta">
+              <div class="req-meta-box">
+                <small>Minecraft (${esc(s.mcPlatform || "Java")})</small>
+                <strong>${esc(s.mcUser)}</strong>
+              </div>
+              <div class="req-meta-box">
+                <small>Discord</small>
+                <strong>${esc(s.discordUser)}</strong>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">${areasHtml}</div>
+            <div class="req-text-box">${esc(s.experiencia)}</div>
+
+            <div class="item-actions">
+              ${!isAccepted ? `<button type="button" class="btn-success" data-staff-accept="${s.id}">✓ Aceptar (Guardar para consulta)</button>` : ""}
+              <button type="button" class="btn-copy-cmd" onclick="adminCopyText('${esc(s.discordUser)}', this)">Copiar Discord</button>
+              <button type="button" class="btn-danger" data-staff-delete="${s.id}">${isAccepted ? "Eliminar Perfil" : "✕ Rechazar y Eliminar"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-staff-accept]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.staffAccept;
+          await updateDoc(doc(db, "voldsoy_staff", id), { status: "aceptado", acceptedAt: Date.now() });
+          document.getElementById("staff-msg").textContent = "✅ Postulante aceptado y guardado en tu directorio de consulta.";
+          loadStaffAdmin();
+        });
+      });
+
+      container.querySelectorAll("[data-staff-delete]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("¿Seguro que quieres rechazar y eliminar este perfil de staff?")) return;
+          await deleteDoc(doc(db, "voldsoy_staff", btn.dataset.staffDelete));
+          document.getElementById("staff-msg").textContent = "Perfil eliminado.";
+          loadStaffAdmin();
+        });
+      });
+    }
+
+    async function loadStaffAdmin() {
+      const msg = document.getElementById("staff-msg");
+      try {
+        const snap = await getDocs(query(collection(db, "voldsoy_staff"), orderBy("createdAt", "desc")));
+        staffCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStaffList();
+      } catch (err) {
+        msg.classList.add("err");
+        msg.textContent = "Error cargando solicitudes de staff: " + err.message;
+      }
+    }
+
+    document.querySelectorAll("#staff-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#staff-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        staffFilter = btn.dataset.filter;
+        renderStaffList();
+      });
+    });
+    document.getElementById("btn-refresh-staff").addEventListener("click", loadStaffAdmin);
+
+    // ===== 7. GESTOR DE RANGOS VIP VØLDSØY =====
+    function cleanGroupSlug(tag) {
+      return String(tag || "").replace(/[\[\]\s]/g, "").toLowerCase() || "vip";
+    }
+
+    function guessBonusMoney(order) {
+      if (order.bonusMoney && Number(order.bonusMoney) > 0) return Number(order.bonusMoney);
+      const slug = cleanGroupSlug(order.vipTag);
+      const fallback = { torchbearer: 2500, clancy: 6000, bishop: 15000, ned: 40000 };
+      return fallback[slug] || 0;
+    }
+
+    function getOrderTiming(order) {
+      if (order.billing === "permanente") {
+        return { state: "permanente", label: "PERMANENTE // NO VENCE", daysLeft: null };
+      }
+      if (order.status !== "aceptado" || !order.expiresAt) {
+        return { state: "pendiente", label: "PENDIENTE DE VALIDACIÓN", daysLeft: null };
+      }
+      const now = Date.now();
+      const diffMs = order.expiresAt - now;
+      if (diffMs > 0) {
+        const days = Math.ceil(diffMs / DAY_MS);
+        return { state: "activo", label: `ACTIVO — QUEDAN ${days} DÍA${days === 1 ? "" : "S"}`, daysLeft: days };
+      }
+      const graceEnd = order.expiresAt + GRACE_DAYS * DAY_MS;
+      const graceDiff = graceEnd - now;
+      if (graceDiff > 0) {
+        const gDays = Math.ceil(graceDiff / DAY_MS);
+        return { state: "grace", label: `EN COLCHÓN — ${gDays} DÍA${gDays === 1 ? "" : "S"} PARA PAGAR`, daysLeft: gDays };
+      }
+      return { state: "expired", label: "VENCIDO (ELIMINACIÓN AUTO)", daysLeft: 0 };
+    }
+
+    function renderOrdersList() {
+      const container = document.getElementById("orders-list");
+      const pendingCount = ordersCache.filter(o => (o.status || "pendiente") === "pendiente").length;
+      updateTabBadge("badge-orders-count", pendingCount);
+
+      const filtered = ordersCache.filter(o => {
+        const timing = getOrderTiming(o);
+        if (ordersFilter === "all") return true;
+        if (ordersFilter === "pendiente") return (o.status || "pendiente") === "pendiente";
+        if (ordersFilter === "aceptado") return o.status === "aceptado";
+        if (ordersFilter === "grace") return timing.state === "grace";
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="font-family:var(--font-mono);font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de rango en esta categoría.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const isAccepted = o.status === "aceptado";
+        const isPerm = o.billing === "permanente";
+        const timing = getOrderTiming(o);
+        const slug = cleanGroupSlug(o.vipTag);
+        const bonus = guessBonusMoney(o);
+        const mcNick = o.mcUser || "Jugador";
+        const isBedrock = (o.mcPlatform || "").toLowerCase().includes("bedrock");
+        const lpUser = isBedrock && !mcNick.startsWith(".") ? `.${mcNick}` : mcNick;
+
+        const cmdRank = isPerm
+          ? `/lp user ${lpUser} parent add ${slug}`
+          : `/lp user ${lpUser} parent addtemp ${slug} 30d`;
+        const cmdBonus = bonus > 0 ? `/eco give ${lpUser} ${bonus}` : "";
+
+        let pillClass = "pill-pending";
+        if (timing.state === "permanente" && isAccepted) pillClass = "pill-perm";
+        else if (timing.state === "activo") pillClass = "pill-active";
+        else if (timing.state === "grace") pillClass = "pill-grace";
+
+        const cardExtraClass = timing.state === "grace" ? "status-grace" : (isAccepted ? "status-aceptado" : "");
+
+        return `
+          <div class="req-card ${cardExtraClass}">
+            <div class="req-head">
+              <div>
+                <div class="req-title">${esc(o.vipTag)} · ${isPerm ? "PERMANENTE" : "MENSUAL (30 DÍAS)"} — ${esc(o.price || "")}</div>
+                <div class="req-sub">Jugador: ${esc(o.nombre)} · Enviado: ${formatDate(o.createdAt)}${!isPerm && o.expiresAt ? ` · Vence: ${formatShortDate(o.expiresAt)}` : ""}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="pill pill-platform">${esc(o.mcPlatform || "Java")}</span>
+                <span class="pill ${pillClass}">${timing.label}</span>
+              </div>
+            </div>
+
+            <div class="req-meta">
+              <div class="req-meta-box">
+                <small>Minecraft (${esc(o.mcPlatform || "Java")})</small>
+                <strong>${esc(mcNick)}</strong>
+              </div>
+              <div class="req-meta-box">
+                <small>Discord</small>
+                <strong>${esc(o.discordUser)}</strong>
+              </div>
+              <div class="req-meta-box">
+                <small>Nombre</small>
+                <strong>${esc(o.nombre)}</strong>
+              </div>
+            </div>
+
+            ${o.receiptImage ? `
+              <div style="margin-bottom:12px;">
+                <small style="font-family:var(--font-mono);color:#999;font-size:0.72rem;">COMPROBANTE DE PAGO (CLIC PARA AMPLIAR):</small>
+                <img src="${o.receiptImage}" class="receipt-thumb" alt="Comprobante" onclick="openImgModal('${o.receiptImage}')" />
+              </div>
+            ` : `<p style="font-family:var(--font-mono);font-size:0.75rem;color:#ff8a8a;margin-bottom:10px;">Sin captura adjunta.</p>`}
+
+            ${isAccepted ? `
+              <div class="cmd-box">
+                <div class="cmd-box-title">Comandos listos para consola ${isBedrock ? "(Bedrock con prefijo '.' — ajusta si tu Floodgate no usa punto)" : ""}</div>
+                <div class="cmd-row">
+                  <code>${esc(cmdRank)}</code>
+                  <button type="button" class="btn-copy-cmd" onclick="adminCopyText('${esc(cmdRank)}', this)">Copiar</button>
+                </div>
+                ${cmdBonus ? `
+                  <div class="cmd-row" style="margin-bottom:0;">
+                    <code>${esc(cmdBonus)}</code>
+                    <button type="button" class="btn-copy-cmd" onclick="adminCopyText('${esc(cmdBonus)}', this)">Copiar</button>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            <div class="item-actions">
+              ${!isAccepted ? `<button type="button" class="btn-success" data-order-accept="${o.id}">✓ Aceptar Pago</button>` : ""}
+              ${isAccepted && !isPerm ? `<button type="button" class="btn-gold" data-order-renew="${o.id}">↻ Rango Pagado (+30 días)</button>` : ""}
+              <button type="button" class="btn-copy-cmd" onclick="adminCopyText('${esc(o.discordUser)}', this)">Copiar Discord</button>
+              <button type="button" class="btn-danger" data-order-delete="${o.id}">${isAccepted ? "Eliminar Perfil" : "✕ Rechazar Pago"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-order-accept]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.orderAccept;
+          const order = ordersCache.find(x => x.id === id);
+          if (!order) return;
+          const now = Date.now();
+          const updatePayload = {
+            status: "aceptado",
+            acceptedAt: now,
+            expiresAt: order.billing === "permanente" ? null : (now + MONTH_DAYS * DAY_MS)
+          };
+          await updateDoc(doc(db, "voldsoy_orders", id), updatePayload);
+          document.getElementById("orders-msg").textContent = "✅ Pago aceptado. Ya tienes los comandos listos arriba.";
+          loadOrdersAdmin();
+        });
+      });
+
+      container.querySelectorAll("[data-order-renew]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.orderRenew;
+          const order = ordersCache.find(x => x.id === id);
+          if (!order) return;
+          const now = Date.now();
+          const base = (order.expiresAt && order.expiresAt > now) ? order.expiresAt : now;
+          const nextExp = base + MONTH_DAYS * DAY_MS;
+          await updateDoc(doc(db, "voldsoy_orders", id), {
+            status: "aceptado",
+            lastRenewedAt: now,
+            expiresAt: nextExp
+          });
+          document.getElementById("orders-msg").textContent = `✅ Rango renovado (+30 días). Nuevo vencimiento: ${formatShortDate(nextExp)}.`;
+          loadOrdersAdmin();
+        });
+      });
+
+      container.querySelectorAll("[data-order-delete]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("¿Seguro que quieres eliminar este registro de rango?")) return;
+          await deleteDoc(doc(db, "voldsoy_orders", btn.dataset.orderDelete));
+          document.getElementById("orders-msg").textContent = "Registro eliminado.";
+          loadOrdersAdmin();
+        });
+      });
+    }
+
+    async function loadOrdersAdmin() {
+      const msg = document.getElementById("orders-msg");
+      msg.classList.remove("err");
+      try {
+        const snap = await getDocs(query(collection(db, "voldsoy_orders"), orderBy("createdAt", "desc")));
+        const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const now = Date.now();
+        let autoDeleted = 0;
+        const activeList = [];
+
+        for (const o of all) {
+          if (o.status === "aceptado" && o.billing === "mensual" && o.expiresAt) {
+            if (now > o.expiresAt + GRACE_DAYS * DAY_MS) {
+              await deleteDoc(doc(db, "voldsoy_orders", o.id));
+              autoDeleted++;
+              continue;
+            }
+          }
+          activeList.push(o);
+        }
+
+        ordersCache = activeList;
+        if (autoDeleted > 0) {
+          msg.textContent = `🧹 Limpieza automática: se eliminaron ${autoDeleted} perfil(es) mensual(es) tras vencer los ${GRACE_DAYS} días de colchón.`;
+        }
+        renderOrdersList();
+      } catch (err) {
+        msg.classList.add("err");
+        msg.textContent = "Error cargando solicitudes de rangos: " + err.message;
+      }
+    }
+
+    document.querySelectorAll("#orders-filters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#orders-filters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ordersFilter = btn.dataset.filter;
+        renderOrdersList();
+      });
+    });
+    document.getElementById("btn-refresh-orders").addEventListener("click", loadOrdersAdmin);
 
     // IMÁGENES BLOG Y PROYECTOS
     function renderCoverPreviews() {
@@ -1010,6 +1602,8 @@
       loadManifestoAdmin();
       loadSobreMiAdmin();
       loadVoldsoyAdmin();
+      loadStaffAdmin();
+      loadOrdersAdmin();
     }
   </script>
 </body>
