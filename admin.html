@@ -38,9 +38,20 @@
     .thumb-badge { position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.65rem; padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); }
     .preview-img { max-height: 120px; border-radius: 8px; margin-top: 10px; display: none; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-    .admin-nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .admin-nav-tab { background: #181818; border: 1px solid #333; color: #ccc; padding: 8px 14px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer; margin-top: 0; display: inline-flex; align-items: center; gap: 6px; }
-    .admin-nav-tab.active { background: var(--olive-dark); border-color: #fce300; color: #fce300; }
+    .admin-nav-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; align-items: center; }
+    .admin-dropdown { position: relative; display: inline-block; }
+    .admin-dropdown-btn { background: #181818; border: 1px solid #333; color: #ddd; padding: 10px 16px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; margin-top: 0; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
+    .admin-dropdown-btn:hover { border-color: #617d44; color: #fff; background: #202020; }
+    .admin-dropdown.has-active .admin-dropdown-btn { background: var(--olive-dark); border-color: #fce300; color: #fce300; }
+    .admin-dropdown-caret { font-size: 0.7rem; opacity: 0.8; transition: transform 0.18s ease; }
+    .admin-dropdown.open .admin-dropdown-caret { transform: rotate(180deg); }
+    .admin-dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 225px; background: #121212; border: 1px solid #333; border-radius: 10px; padding: 6px; box-shadow: 0 14px 32px rgba(0,0,0,0.65); display: none; flex-direction: column; gap: 4px; z-index: 200; }
+    .admin-dropdown.open .admin-dropdown-menu { display: flex; }
+    .admin-nav-tab { background: transparent; border: 1px solid transparent; color: #ccc; padding: 9px 12px; border-radius: 7px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer; margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; }
+    .admin-nav-tab:hover { background: #1e1e1e; color: #fff; }
+    .admin-nav-tab.active { background: #223514; border-color: #fce300; color: #fce300; }
+    .admin-active-indicator { font-family: var(--font-mono); font-size: 0.76rem; color: #888; margin-left: auto; }
+    .admin-active-indicator strong { color: #fce300; }
     .tab-badge { background: #e1251b; color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; font-weight: 700; display: none; }
     .tab-badge.show { display: inline-block; }
     .admin-pane { display: none; }
@@ -140,19 +151,41 @@
         </div>
       </div>
 
-      <!-- PESTAÑAS DEL ADMIN -->
+      <!-- MENÚ DESPLEGABLE DEL ADMIN -->
       <div class="admin-nav-tabs">
-        <button type="button" class="admin-nav-tab active" data-tab="blog">1. Blog</button>
-        <button type="button" class="admin-nav-tab" data-tab="proyectos">2. Proyectos</button>
-        <button type="button" class="admin-nav-tab" data-tab="manifiesto">3. Manifiesto</button>
-        <button type="button" class="admin-nav-tab" data-tab="sobremi">4. Sobre Mí (CV)</button>
-        <button type="button" class="admin-nav-tab" data-tab="voldsoy">5. Vøldsøy (MC)</button>
-        <button type="button" class="admin-nav-tab" data-tab="staff">
-          6. Staff Vøldsøy <span id="badge-staff-count" class="tab-badge">0</span>
-        </button>
-        <button type="button" class="admin-nav-tab" data-tab="rangos">
-          7. Rangos Vøldsøy <span id="badge-orders-count" class="tab-badge">0</span>
-        </button>
+        <div class="admin-dropdown has-active" data-group="principal">
+          <button type="button" class="admin-dropdown-btn">
+            <span>Principal</span>
+            <span class="admin-dropdown-caret">▼</span>
+          </button>
+          <div class="admin-dropdown-menu">
+            <button type="button" class="admin-nav-tab active" data-tab="blog" data-label="Principal / Blog">1. Blog</button>
+            <button type="button" class="admin-nav-tab" data-tab="proyectos" data-label="Principal / Proyectos">2. Proyectos</button>
+            <button type="button" class="admin-nav-tab" data-tab="manifiesto" data-label="Principal / Manifiesto">3. Manifiesto</button>
+            <button type="button" class="admin-nav-tab" data-tab="sobremi" data-label="Principal / Sobre Mí (CV)">4. Sobre Mí (CV)</button>
+          </div>
+        </div>
+
+        <div class="admin-dropdown" data-group="voldsoy">
+          <button type="button" class="admin-dropdown-btn">
+            <span>Voldsoy</span>
+            <span id="badge-voldsoy-total" class="tab-badge">0</span>
+            <span class="admin-dropdown-caret">▼</span>
+          </button>
+          <div class="admin-dropdown-menu">
+            <button type="button" class="admin-nav-tab" data-tab="voldsoy" data-label="Voldsoy / Gestor (MC)">5. Gestor Vøldsøy (MC)</button>
+            <button type="button" class="admin-nav-tab" data-tab="staff" data-label="Voldsoy / Staff">
+              <span>6. Staff Vøldsøy</span>
+              <span id="badge-staff-count" class="tab-badge">0</span>
+            </button>
+            <button type="button" class="admin-nav-tab" data-tab="rangos" data-label="Voldsoy / Rangos">
+              <span>7. Rangos Vøldsøy</span>
+              <span id="badge-orders-count" class="tab-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <span class="admin-active-indicator">Sección: <strong id="active-section-label">Principal / Blog</strong></span>
       </div>
 
       <!-- 1. BLOG -->
@@ -416,13 +449,40 @@
     const MONTH_DAYS = 30;
     const GRACE_DAYS = 5;
 
-    // PESTAÑAS
+    // MENÚS DESPLEGABLES Y PESTAÑAS
+    const dropdowns = document.querySelectorAll(".admin-dropdown");
+
+    dropdowns.forEach(dd => {
+      const trigger = dd.querySelector(".admin-dropdown-btn");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = dd.classList.contains("open");
+        dropdowns.forEach(other => other.classList.remove("open"));
+        if (!isOpen) dd.classList.add("open");
+      });
+    });
+
+    document.addEventListener("click", () => {
+      dropdowns.forEach(dd => dd.classList.remove("open"));
+    });
+
     document.querySelectorAll(".admin-nav-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         document.querySelectorAll(".admin-nav-tab").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+        dropdowns.forEach(dd => {
+          dd.classList.remove("has-active");
+          dd.classList.remove("open");
+        });
+
         btn.classList.add("active");
+        const parentDd = btn.closest(".admin-dropdown");
+        if (parentDd) parentDd.classList.add("has-active");
         document.getElementById("pane-" + btn.dataset.tab).classList.add("active");
+
+        const labelEl = document.getElementById("active-section-label");
+        if (labelEl && btn.dataset.label) labelEl.textContent = btn.dataset.label;
       });
     });
 
@@ -923,11 +983,23 @@
     });
 
     // ===== 6. GESTOR DE STAFF VØLDSØY =====
+    let pendingStaffTotal = 0;
+    let pendingOrdersTotal = 0;
+
     function updateTabBadge(id, count) {
       const el = document.getElementById(id);
-      if (!el) return;
-      el.textContent = count;
-      el.classList.toggle("show", count > 0);
+      if (el) {
+        el.textContent = count;
+        el.classList.toggle("show", count > 0);
+      }
+      if (id === "badge-staff-count") pendingStaffTotal = count;
+      if (id === "badge-orders-count") pendingOrdersTotal = count;
+      const totalEl = document.getElementById("badge-voldsoy-total");
+      if (totalEl) {
+        const total = pendingStaffTotal + pendingOrdersTotal;
+        totalEl.textContent = total;
+        totalEl.classList.toggle("show", total > 0);
+      }
     }
 
     function renderStaffList() {
