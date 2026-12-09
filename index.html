@@ -190,7 +190,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
           }
 
           // Montar de una vez las 4 capas atrás del telón
-          const bgUrl = photos[2] || data.imageUrl;
+          const bgUrl = data.bgUrl || data.imageUrl;
           if (bgUrl) heroBg.src = bgUrl;
 
           if (data.cutoutUrl) {
