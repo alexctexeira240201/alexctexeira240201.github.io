@@ -8,37 +8,33 @@
 </head>
 <body>
 
-  <!-- INTRO ESTILO HUMBE (VERDE OLIVO) -->
-  <div id="intro-loader" class="intro-loader">
-    <div class="intro-row">
-      <span class="intro-text">ALEXC</span>
-      <div class="intro-box">
-        <img id="intro-img" src="img/intro1.jpg" alt="" />
-      </div>
-      <span class="intro-text">TEXEIRA</span>
+  <!-- NAVEGACIÓN FLOTANTE -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">INICIO</a>
+      <a href="https://blog.alexctexeira.com.mx">BLOG</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="contacto.html">CONTACTO</a>
     </div>
-  </div>
+  </nav>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <nav class="top-nav">
-      <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
-      <div class="nav-links">
-        <a href="index.html" class="active">INICIO</a>
-        <a href="blog.html">BLOG</a>
-        <a href="proyectos.html">PROYECTOS</a>
-        <a href="contacto.html">CONTACTO</a>
+  <!-- HERO SCROLL ESTILO HUMBE (VERDE OLIVO -> TU FOTO) -->
+  <section id="scroll-hero" class="scroll-hero">
+    <div class="scroll-sticky">
+      <div id="humbe-row" class="humbe-row">
+        <span id="word-left" class="humbe-word">ALEXC</span>
+        <div id="photo-wrap" class="humbe-photo-wrap">
+          <img id="hero-photo" src="img/mi-foto.jpg" alt="Alex C. Texeira" />
+        </div>
+        <span id="word-right" class="humbe-word">TEXEIRA</span>
       </div>
-    </nav>
-
-    <div class="hero-title-wrap">
-      <h1 class="hero-title">ALEXCTEXEIRA</h1>
-      <p class="hero-sub">ARCHIVO PERSONAL // O LESTE É PARA CIMA</p>
+      <span id="scroll-hint" class="scroll-hint">DESLIZA ↓</span>
     </div>
-  </header>
+  </section>
 
   <main>
-    <!-- 1. MANIFIESTO ESTILO DMAORG -->
+    <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
     <section class="manifesto-section">
       <div class="manifesto-container">
         <div class="dotted-header">
@@ -67,30 +63,29 @@ Fique à vontade para explorar. O leste é para cima.</div>
       </div>
     </section>
 
-    <!-- 2. ÚLTIMAS ENTRADAS DEL BLOG -->
+    <!-- 2. BITÁCORA RECIENTE -->
     <section class="section-block">
       <div class="section-header">
         <span class="section-label">01 // BITÁCORA RECIENTE</span>
-        <a href="blog.html" class="section-more">VER TODO EL BLOG →</a>
+        <a href="https://blog.alexctexeira.com.mx" class="section-more">IR AL BLOG →</a>
       </div>
-      <div id="blog-preview" class="blog-grid">
+      <div id="blog-preview" class="blog-list">
         <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando archivos...</p>
       </div>
     </section>
 
-    <!-- 3. PROYECTOS DESTACADOS ESTILO DEMA -->
+    <!-- 3. PROYECTOS ESTILO DEMA -->
     <section class="section-block">
       <div class="section-header">
         <span class="section-label">02 // EXPEDIENTES Y PROYECTOS</span>
         <a href="proyectos.html" class="section-more">VER TODOS →</a>
       </div>
       <div id="projects-preview" class="dema-list">
-        <p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Cargando expedientes...</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando expedientes...</p>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
     <span>© ALEX C. TEXEIRA</span>
     <span>MÉXICO — contacto@alexctexeira.com.mx</span>
@@ -101,45 +96,51 @@ Fique à vontade para explorar. O leste é para cima.</div>
     import { collection, getDocs, query, orderBy, limit, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================
-    // ANIMACIÓN INTRO (Solo 1 vez por sesión)
+    // ANIMACIÓN HUMBE AL SCROLLEAR
     // =========================================
-    const loader = document.getElementById("intro-loader");
-    const introImg = document.getElementById("intro-img");
+    const hero = document.getElementById("scroll-hero");
+    const row = document.getElementById("humbe-row");
+    const photoWrap = document.getElementById("photo-wrap");
+    const wordLeft = document.getElementById("word-left");
+    const wordRight = document.getElementById("word-right");
+    const scrollHint = document.getElementById("scroll-hint");
 
-    // Cambia estas rutas por tus fotos reales
-    const fotosIntro = [
-      "img/intro1.jpg",
-      "img/intro2.jpg",
-      "img/intro3.jpg",
-      "img/intro4.jpg"
-    ];
+    function updateScrollHero() {
+      const maxScroll = hero.offsetHeight - window.innerHeight;
+      const progress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
 
-    if (sessionStorage.getItem("introVisto")) {
-      loader.style.display = "none";
-    } else {
-      window.addEventListener("load", () => {
-        setTimeout(() => loader.classList.add("step-open"), 350);
+      scrollHint.style.opacity = progress > 0.05 ? "0" : "0.7";
 
-        let i = 0;
-        const intervalo = setInterval(() => {
-          i++;
-          if (i < fotosIntro.length) {
-            introImg.src = fotosIntro[i];
-          } else {
-            clearInterval(intervalo);
-          }
-        }, 500);
+      if (progress <= 0.45) {
+        const p1 = progress / 0.45;
+        const targetW = Math.min(window.innerWidth * 0.32, 360);
+        photoWrap.style.width = `${p1 * targetW}px`;
+        photoWrap.style.height = `220px`;
+        row.style.gap = `${p1 * 22}px`;
+        wordLeft.style.opacity = "1";
+        wordRight.style.opacity = "1";
+      } else {
+        const p2 = (progress - 0.45) / 0.55;
+        const startW = Math.min(window.innerWidth * 0.32, 360);
+        const currentW = startW + (window.innerWidth - startW) * p2;
+        const currentH = 220 + (window.innerHeight - 220) * p2;
 
-        setTimeout(() => loader.classList.add("step-expand"), 2400);
-        setTimeout(() => {
-          loader.classList.add("step-done");
-          sessionStorage.setItem("introVisto", "true");
-        }, 3200);
-      });
+        photoWrap.style.width = `${currentW}px`;
+        photoWrap.style.height = `${currentH}px`;
+        row.style.gap = `${22 * (1 - p2)}px`;
+
+        const textOpacity = Math.max(1 - p2 * 2.2, 0);
+        wordLeft.style.opacity = textOpacity;
+        wordRight.style.opacity = textOpacity;
+      }
     }
 
+    window.addEventListener("scroll", () => requestAnimationFrame(updateScrollHero), { passive: true });
+    window.addEventListener("resize", updateScrollHero);
+    updateScrollHero();
+
     // =========================================
-    // UTILIDAD RUTA DEMA
+    // FIREBASE (Foto Hero, Manifiesto, Blog y Proyectos)
     // =========================================
     function formatDemaPath(title) {
       const slug = (title || "proyecto")
@@ -151,7 +152,19 @@ Fique à vontade para explorar. O leste é para cima.</div>
       return `alexctexeira_documentos_proyectos_${slug || "archivo"}`;
     }
 
-    // 1. Cargar Manifiesto desde Firebase
+    // 1. Cargar foto del Hero desde Firebase
+    async function loadHeroPhoto() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "hero"));
+        if (snap.exists() && snap.data().imageUrl) {
+          document.getElementById("hero-photo").src = snap.data().imageUrl;
+        }
+      } catch (err) {
+        console.error("Error cargando foto del hero:", err);
+      }
+    }
+
+    // 2. Cargar Manifiesto
     async function loadManifesto() {
       try {
         const snap = await getDoc(doc(db, "settings", "manifesto"));
@@ -166,7 +179,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
-    // 2. Cargar últimos 3 posts del Blog
+    // 3. Cargar últimos 3 posts del Blog
     async function loadBlogPreview() {
       const container = document.getElementById("blog-preview");
       try {
@@ -175,17 +188,17 @@ Fique à vontade para explorar. O leste é para cima.</div>
         const posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
         if (posts.length === 0) {
-          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Aún no hay publicaciones. Sube la primera desde /admin.html</p>`;
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Aún no hay publicaciones.</p>`;
           return;
         }
 
         container.innerHTML = posts.map(post => `
-          <a href="post.html?id=${post.id}" class="blog-card">
-            ${post.image ? `<img src="${post.image}" alt="${post.title}" class="blog-card-img" />` : ""}
-            <div class="blog-card-body">
-              <span class="blog-card-meta">ARCHIVO // BLOG</span>
-              <h3 class="blog-card-title">${post.title}</h3>
-              <p class="blog-card-desc">${post.description || ""}</p>
+          <a href="https://blog.alexctexeira.com.mx/post.html?id=${post.id}" class="blog-row">
+            ${post.image ? `<img src="${post.image}" alt="${post.title}" class="blog-row-img" />` : `<div class="blog-row-img" style="background: #161814;"></div>`}
+            <div>
+              <span class="blog-row-meta">ARCHIVO // BLOG</span>
+              <h3 class="blog-row-title">${post.title}</h3>
+              <p class="blog-row-desc">${post.description || ""}</p>
             </div>
           </a>
         `).join("");
@@ -194,7 +207,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
-    // 3. Cargar últimos 3 Proyectos
+    // 4. Cargar últimos 3 Proyectos
     async function loadProjectsPreview() {
       const container = document.getElementById("projects-preview");
       try {
@@ -203,7 +216,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
         const projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
         if (projects.length === 0) {
-          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Sin expedientes registrados todavía.</p>`;
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Sin expedientes registrados todavía.</p>`;
           return;
         }
 
@@ -222,6 +235,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
+    loadHeroPhoto();
     loadManifesto();
     loadBlogPreview();
     loadProjectsPreview();
