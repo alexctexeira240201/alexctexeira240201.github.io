@@ -83,17 +83,24 @@ a {
 }
 
 /* =========================================
-   2. INTRO AL [IMÁGENES] EX -> CAPA 1: FONDO
+   2. PANTALLA DE CARGA (PRELOADER AL [3 FOTOS] EX)
 ========================================= */
-.humbe-stage {
+.intro-preloader {
   position: fixed;
   inset: 0;
   background-color: var(--olive-intro);
-  z-index: 1;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.intro-preloader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .humbe-row {
@@ -135,42 +142,44 @@ a {
   height: 100%;
   object-fit: cover;
   display: block;
-  will-change: transform;
 }
 
-/* Fase 1: Cuadro compacto proporcional a AL y EX */
-.humbe-stage.step-open .humbe-row { gap: 16px; }
-.humbe-stage.step-open .humbe-box { width: clamp(190px, 26vw, 340px); }
+/* Fase 1: Se abre el rectángulo central con las 3 fotos */
+.intro-preloader.step-open .humbe-row { gap: 16px; }
+.intro-preloader.step-open .humbe-box { width: clamp(190px, 26vw, 340px); }
 
-/* Fase 2: Expansión directa a pantalla completa */
-.humbe-stage.step-expand .humbe-row { gap: 0; }
-.humbe-stage.step-expand .humbe-word {
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.humbe-stage.step-expand .humbe-box {
+/* Fase 2: La 3.ª foto se expande antes de desvanecer el telón */
+.intro-preloader.step-expand .humbe-row { gap: 0; }
+.intro-preloader.step-expand .humbe-word { opacity: 0; }
+.intro-preloader.step-expand .humbe-box {
   width: 100vw;
   height: 100vh;
 }
 
 /* =========================================
-   3. SISTEMA DE 4 CAPAS CON PARALLAX
+   3. PORTADA DE 4 CAPAS (FONDO -> LETRAS -> TÚ -> NUBES)
 ========================================= */
 .hero-layers {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.9s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: var(--olive-intro);
 }
 
-.hero-layers.visible {
-  opacity: 1;
+/* Capa 1: Imagen de fondo (nubes/cielo) */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  will-change: transform;
 }
 
 .hero-vignette {
@@ -180,7 +189,7 @@ a {
   background: radial-gradient(circle, rgba(14, 15, 13, 0.05) 0%, rgba(14, 15, 13, 0.52) 100%);
 }
 
-/* CAPA 2: Letras detrás de ti */
+/* Capa 2: Letras detrás de ti */
 .hero-big-title {
   position: relative;
   z-index: 2;
@@ -201,7 +210,7 @@ a {
   display: inline;
 }
 
-/* CAPA 3: Tu silueta PNG delante de las letras */
+/* Capa 3: Tu silueta PNG delante de las letras */
 .hero-cutout-img {
   position: absolute;
   bottom: 0;
@@ -217,23 +226,22 @@ a {
   will-change: transform;
 }
 
-/* CAPA 4: Nubes / Neblina PNG delante de todo (sin hueco abajo) */
+/* CAPA 4: Nubes / Neblina PNG delante de todo (Escritorio) */
 .hero-clouds-img {
   position: absolute;
-  bottom: -22vh; /* Anclada bien abajo para que nunca deje hueco al subir */
+  bottom: -6vh;
   left: 0;
   width: 100vw;
-  height: 75vh;
+  height: 68vh;
   z-index: 4;
   object-fit: cover;
   object-position: top center;
   opacity: 0.96;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 26%, black 100%);
   will-change: transform;
 }
 
-/* Degradado de respaldo si no hay nubes PNG */
 .hero-bottom-fade {
   position: absolute;
   bottom: 0;
