@@ -253,57 +253,64 @@
         <p id="man-msg" class="msg"></p>
       </section>
 
-      <!-- PORTADA (HERO 3 FOTOS + SILUETA PNG + NUBES PNG) -->
+      <!-- 0. PORTADA (PRELOADER 3 FOTOS + 3 CAPAS INDEPENDIENTES) -->
       <section class="card admin-pane" id="pane-hero">
-        <h2>0. Portada Principal (4 Capas con Parallax)</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
-          Fotos 1 y 2 flashean en AL [ ] EX. Foto 3 es el fondo (Capa 1), Foto 4 es tu silueta PNG (Capa 3) y Foto 5 son las nubes/neblina PNG frontales (Capa 4).
+        <h2>0. Portada Principal (Preloader + Capas)</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 16px;">
+          Ahora están 100% separados: arriba subes las 3 fotos rápidas de la pantalla de carga AL [ ] EX, y abajo las 3 capas fijas de tu portada.
         </p>
 
+        <h3>A. Pantalla de Carga // AL [ 1 · 2 · 3 ] EX</h3>
         <div class="v-grid-2">
           <div class="v-subcard">
-            <span class="v-subcard-title">FOTO 1 // FLASH INICIAL (1200×700)</span>
-            <input type="file" id="hero-file-1" accept="image/*" />
-            <img id="hero-prev-1" class="preview-img" style="max-height: 120px;" alt="Preview 1" />
+            <span class="v-subcard-title">PRELOADER 1 // FLASH INICIAL</span>
+            <input type="file" id="loader-file-1" accept="image/*" />
+            <img id="loader-prev-1" class="preview-img" style="max-height: 110px;" alt="Loader 1" />
           </div>
 
           <div class="v-subcard">
-            <span class="v-subcard-title">FOTO 2 // FLASH MEDIO (1200×700)</span>
-            <input type="file" id="hero-file-2" accept="image/*" />
-            <img id="hero-prev-2" class="preview-img" style="max-height: 120px;" alt="Preview 2" />
+            <span class="v-subcard-title">PRELOADER 2 // FLASH MEDIO</span>
+            <input type="file" id="loader-file-2" accept="image/*" />
+            <img id="loader-prev-2" class="preview-img" style="max-height: 110px;" alt="Loader 2" />
+          </div>
+
+          <div class="v-subcard">
+            <span class="v-subcard-title">PRELOADER 3 // FLASH FINAL</span>
+            <input type="file" id="loader-file-3" accept="image/*" />
+            <img id="loader-prev-3" class="preview-img" style="max-height: 110px;" alt="Loader 3" />
           </div>
         </div>
 
+        <h3>B. Capas de la Portada (Fondo → Letras → Tú → Nubes)</h3>
         <div class="v-grid-2">
           <div class="v-subcard">
-            <span class="v-subcard-title">FOTO 3 // CAPA 1: FONDO FINAL (1920×1080)</span>
-            <input type="file" id="hero-file-3" accept="image/*" />
-            <img id="hero-prev-3" class="preview-img" style="max-height: 140px;" alt="Preview 3" />
+            <span class="v-subcard-title">CAPA 1 // FONDO (CIELO / PAISAJE)</span>
+            <input type="file" id="hero-file-bg" accept="image/*" />
+            <img id="hero-prev-bg" class="preview-img" style="max-height: 130px;" alt="Fondo" />
           </div>
 
           <div class="v-subcard">
-            <span class="v-subcard-title">FOTO 4 // CAPA 3: TU SILUETA PNG (1200×1500)</span>
+            <span class="v-subcard-title">CAPA 3 // TU SILUETA PNG (SIN FONDO)</span>
             <input type="file" id="hero-file-cutout" accept="image/png,image/webp" />
-            <img id="hero-prev-cutout" class="preview-img" style="max-height: 140px; background: #222;" alt="Preview Silueta" />
+            <img id="hero-prev-cutout" class="preview-img" style="max-height: 130px; background: #222;" alt="Silueta" />
           </div>
         </div>
 
         <div class="v-subcard">
-          <span class="v-subcard-title">FOTO 5 // CAPA 4: NUBES / NEBLINA FRONTAL PNG (1920×800)</span>
-          <label>Sube un PNG transparente de nubes/humo en tonos verde olivo oscuro (va delante de tus piernas y sube al scrollear)</label>
+          <span class="v-subcard-title">CAPA 4 // NUBES / NEBLINA FRONTAL PNG</span>
           <input type="file" id="hero-file-clouds" accept="image/png,image/webp" />
-          <img id="hero-prev-clouds" class="preview-img" style="max-height: 140px; background: #222;" alt="Preview Nubes" />
+          <img id="hero-prev-clouds" class="preview-img" style="max-height: 130px; background: #222;" alt="Nubes" />
           <div style="margin-top: 8px;">
             <button type="button" id="btn-clear-clouds" class="btn-danger">Quitar Nubes PNG</button>
           </div>
         </div>
 
         <div>
-          <button id="btn-save-hero">Guardar Portada Completa</button>
+          <button id="btn-save-hero">Guardar Todo el Hero</button>
         </div>
         <p id="hero-msg" class="msg"></p>
       </section>
-
+      
       <!-- 4. SOBRE MÍ (CV) -->
       <section class="card admin-pane" id="pane-sobremi">
         <h2>4. Editar Sobre Mí (CV)</h2>
@@ -1726,30 +1733,40 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
-    // ===== PORTADA PRINCIPAL (4 CAPAS: 3 FOTOS + SILUETA PNG + NUBES PNG) =====
-    let heroImages = ["", "", ""];
+// ===== PORTADA PRINCIPAL (3 PRELOADER + 3 CAPAS INDEPENDIENTES) =====
+    let loaderImages = ["", "", ""];
+    let heroBgBase64 = "";
     let heroCutoutBase64 = "";
     let heroCloudsBase64 = "";
 
-    function setupHeroInput(inputId, prevId, index, maxW, quality) {
+    function setupLoaderInput(inputId, prevId, index) {
       document.getElementById(inputId).addEventListener("change", async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        heroImages[index] = await compressImage(file, maxW, quality);
+        loaderImages[index] = await compressImage(file, 520, 0.55);
         const prev = document.getElementById(prevId);
-        prev.src = heroImages[index];
+        prev.src = loaderImages[index];
         prev.style.display = "block";
       });
     }
 
-    setupHeroInput("hero-file-1", "hero-prev-1", 0, 600, 0.58);
-    setupHeroInput("hero-file-2", "hero-prev-2", 1, 600, 0.58);
-    setupHeroInput("hero-file-3", "hero-prev-3", 2, 1100, 0.65);
+    setupLoaderInput("loader-file-1", "loader-prev-1", 0);
+    setupLoaderInput("loader-file-2", "loader-prev-2", 1);
+    setupLoaderInput("loader-file-3", "loader-prev-3", 2);
+
+    document.getElementById("hero-file-bg").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      heroBgBase64 = await compressImage(file, 1050, 0.62);
+      const prev = document.getElementById("hero-prev-bg");
+      prev.src = heroBgBase64;
+      prev.style.display = "block";
+    });
 
     document.getElementById("hero-file-cutout").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroCutoutBase64 = await compressImage(file, 800, 0.76);
+      heroCutoutBase64 = await compressImage(file, 780, 0.72);
       const prev = document.getElementById("hero-prev-cutout");
       prev.src = heroCutoutBase64;
       prev.style.display = "block";
@@ -1758,7 +1775,7 @@
     document.getElementById("hero-file-clouds").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroCloudsBase64 = await compressImage(file, 1100, 0.72);
+      heroCloudsBase64 = await compressImage(file, 1000, 0.68);
       const prev = document.getElementById("hero-prev-clouds");
       prev.src = heroCloudsBase64;
       prev.style.display = "block";
@@ -1775,19 +1792,20 @@
     document.getElementById("btn-save-hero").addEventListener("click", async () => {
       const msg = document.getElementById("hero-msg");
       msg.classList.remove("err");
-      msg.textContent = "Guardando portada...";
+      msg.textContent = "Guardando preloader y capas...";
 
       try {
         await setDoc(doc(db, "settings", "hero"), {
-          images: heroImages,
-          imageUrl: heroImages[2] || heroImages.find(Boolean) || "",
+          images: loaderImages,
+          bgUrl: heroBgBase64,
+          imageUrl: heroBgBase64,
           cutoutUrl: heroCutoutBase64,
           cloudsUrl: heroCloudsBase64
         }, { merge: true });
-        msg.textContent = "✅ ¡Portada guardada! Ya quedaron listas las 4 capas con parallax.";
+        msg.textContent = "✅ ¡Guardado! Las 3 fotos de carga y las capas de portada ya son independientes.";
       } catch (err) {
         msg.classList.add("err");
-        msg.textContent = "Error al guardar (revisa peso de fotos): " + err.message;
+        msg.textContent = "Error al guardar (si pesaron mucho, intenta con fotos más ligeras): " + err.message;
       }
     });
 
@@ -1798,18 +1816,23 @@
         const data = snap.data();
 
         if (Array.isArray(data.images)) {
-          heroImages = [data.images[0] || "", data.images[1] || "", data.images[2] || ""];
-        } else if (data.imageUrl) {
-          heroImages = ["", "", data.imageUrl];
+          loaderImages = [data.images[0] || "", data.images[1] || "", data.images[2] || ""];
         }
-
-        heroImages.forEach((src, i) => {
+        loaderImages.forEach((src, i) => {
           if (src) {
-            const prev = document.getElementById(`hero-prev-${i + 1}`);
+            const prev = document.getElementById(`loader-prev-${i + 1}`);
             prev.src = src;
             prev.style.display = "block";
           }
         });
+
+        const bg = data.bgUrl || data.imageUrl || "";
+        if (bg) {
+          heroBgBase64 = bg;
+          const prevBg = document.getElementById("hero-prev-bg");
+          prevBg.src = bg;
+          prevBg.style.display = "block";
+        }
 
         if (data.cutoutUrl) {
           heroCutoutBase64 = data.cutoutUrl;
