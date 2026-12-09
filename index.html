@@ -13,7 +13,7 @@
     <div class="humbe-row">
       <span class="humbe-word left">AL</span>
       <div class="humbe-box">
-        <img id="loader-photo" src="img/mi-foto.jpg" alt="" />
+        <img id="loader-photo" src="" alt="" />
       </div>
       <span class="humbe-word right">EX</span>
     </div>
@@ -32,7 +32,7 @@
 
   <!-- PORTADA DE 3 CAPAS (FONDO -> LETRAS -> TÚ) -->
   <div id="hero-layers" class="hero-layers">
-    <img id="hero-bg" class="hero-bg-img" src="img/mi-foto.jpg" alt="Fondo" />
+    <img id="hero-bg" class="hero-bg-img" src="" alt="Fondo" />
     <div class="hero-vignette"></div>
     <h1 id="hero-title" class="hero-big-title"><span>ALEX C</span> <span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
@@ -41,13 +41,11 @@
 
   <!-- CONTENIDO QUE SUBE CON LAS NUBES PEGADAS ARRIBA -->
   <div class="content-sheet">
-    <!-- Techo de nubes que sube junto con el bloque negro -->
     <div id="clouds-cap" class="sheet-clouds-cap" style="display: none;">
       <img id="hero-clouds" src="" alt="" />
     </div>
     <div id="fallback-fade" class="sheet-fallback-fade"></div>
 
-    <!-- Cuerpo negro con Manifiesto, 3 últimos Blogs y Proyectos -->
     <div class="sheet-dark-body">
       <main>
         <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
@@ -125,9 +123,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
     const fallbackFade = document.getElementById("fallback-fade");
     const scrollHint = document.getElementById("scroll-hint");
 
-    // =========================================
-    // 1. PANTALLA DE CARGA (AL [3 FOTOS] EX)
-    // =========================================
     function runPreloader(photos) {
       if (sessionStorage.getItem("alexIntroDone")) {
         preloader.style.display = "none";
@@ -136,15 +131,15 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
 
       const list = photos.filter(Boolean);
-      const p1 = list[0] || loaderImg.src;
+      const p1 = list[0] || "";
       const p2 = list[1] || p1;
       const p3 = list[2] || p2;
 
-      loaderImg.src = p1;
+      if (p1) loaderImg.src = p1;
 
       setTimeout(() => preloader.classList.add("step-open"), 300);
-      setTimeout(() => { loaderImg.src = p2; }, 1250);
-      setTimeout(() => { loaderImg.src = p3; }, 2050);
+      setTimeout(() => { if (p2) loaderImg.src = p2; }, 1250);
+      setTimeout(() => { if (p3) loaderImg.src = p3; }, 2050);
       setTimeout(() => preloader.classList.add("step-expand"), 2750);
 
       setTimeout(() => {
@@ -154,9 +149,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }, 3550);
     }
 
-    // =========================================
-    // 2. PARALLAX SUAVE EN PORTADA
-    // =========================================
     function updateHeroParallax() {
       const y = window.scrollY;
       const vh = window.innerHeight;
@@ -172,10 +164,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
 
     window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
 
-    // =========================================
-    // 3. FIREBASE (Portada, Manifiesto, 3 Blogs, Proyectos)
-    // =========================================
-  async function loadHeroData() {
+    async function loadHeroData() {
       let photos = [];
       try {
         const [preSnap, heroSnap] = await Promise.all([
@@ -236,7 +225,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
-    // Solo los 3 más recientes
     async function loadBlogPreview() {
       const container = document.getElementById("blog-preview");
       try {
