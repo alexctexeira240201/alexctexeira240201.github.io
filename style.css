@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&display=swap');
 
 :root {
   --olive-intro: #3F4A33;
@@ -7,38 +7,12 @@
   --text-main: #E8E5DC;
   --text-muted: #8E9286;
   --border-color: rgba(232, 229, 220, 0.14);
-  --font-display: 'Syne', sans-serif;
+  --font-display: 'Anton', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-::selection {
-  background: var(--olive-accent);
-  color: var(--bg-main);
-}
-
-body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.25s ease, opacity 0.25s ease;
-}
-
 /* =========================================
-   1. NAVEGACIÓN FLOTANTE LIMPIA
+   1. NAVEGACIÓN (Aparece al terminar intro)
 ========================================= */
 .top-nav {
   position: fixed;
@@ -49,48 +23,26 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
+  padding: 1.5rem clamp(1.2rem, 4vw, 3rem);
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
 
-.nav-brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: -0.02em;
-}
-
-.nav-links {
-  display: flex;
-  gap: 1.6rem;
-}
-
-.nav-links a {
-  opacity: 0.65;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
+.top-nav.visible {
   opacity: 1;
 }
 
 /* =========================================
-   2. HERO CON SCROLL ESTILO HUMBE
+   2. INTRO + HERO ESTILO HUMBE
 ========================================= */
-.scroll-hero {
-  height: 240vh; /* Controla cuánto dura el recorrido del scroll */
-  position: relative;
-}
-
-.scroll-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
+.humbe-stage {
+  position: fixed;
+  inset: 0;
   background-color: var(--olive-intro);
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,249 +53,94 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 0 2vw;
-  position: relative;
-  z-index: 2;
+  gap: 0;
+  transition: gap 0.8s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .humbe-word {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.8rem, 6.2vw, 5.2rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  letter-spacing: 0.02em;
+  line-height: 0.9;
   color: var(--text-main);
-  white-space: nowrap;
-  will-change: transform, opacity;
+  transition: opacity 0.45s ease;
+  user-select: none;
 }
 
-.humbe-photo-wrap {
-  width: 0px;
-  height: 220px;
+.humbe-box {
+  width: 0;
+  height: clamp(110px, 22vh, 190px);
   overflow: hidden;
-  flex-shrink: 0;
-  position: relative;
-  will-change: width, height;
+  transition: width 0.85s cubic-bezier(0.77, 0, 0.175, 1),
+              height 0.85s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.humbe-photo-wrap img {
+.humbe-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
+/* Fase 1: Se abre el rectángulo horizontal */
+.humbe-stage.step-open .humbe-row { gap: 18px; }
+.humbe-stage.step-open .humbe-box { width: clamp(220px, 34vw, 420px); }
+
+/* Fase 2: La foto llena TODA la pantalla sin bordes ni franjas */
+.humbe-stage.step-expand .humbe-word { opacity: 0; }
+.humbe-stage.step-expand .humbe-box {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Capa oscura sutil + Título gigante encima de la foto */
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle, rgba(14,15,13,0.15) 0%, rgba(14,15,13,0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-overlay.visible {
+  opacity: 1;
+}
+
+.hero-big-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 15vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  text-align: center;
+  text-transform: uppercase;
+  mix-blend-mode: overlay; /* Le da el toque cinematográfico sobre la foto */
+}
+
 .scroll-hint {
   position: absolute;
   bottom: 2rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  right: clamp(1.2rem, 4vw, 3rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   color: var(--text-main);
-  opacity: 0.7;
-  z-index: 3;
-  transition: opacity 0.3s ease;
 }
 
 /* =========================================
-   3. CONTENIDO EDITORIAL (SIN CAJITAS)
+   3. CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR
 ========================================= */
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 6rem 1.5rem 5rem;
-}
-
-.section-block {
-  margin-top: 7rem;
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.8rem;
-  margin-bottom: 2.5rem;
-}
-
-.section-label {
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--olive-accent);
-}
-
-.section-more {
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.section-more:hover {
-  color: var(--text-main);
-}
-
-/* MANIFIESTO LIBRE ESTILO DMAORG */
-.manifesto-container {
-  max-width: 680px;
-  margin: 0 auto;
-}
-
-.dotted-header,
-.dotted-footer {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  color: var(--olive-accent);
-  text-transform: uppercase;
-}
-
-.dots-line {
-  flex: 1;
-  border-bottom: 1px dashed var(--border-color);
-}
-
-.manifesto-body {
-  white-space: pre-line;
-  margin: 2.5rem 0;
-  font-size: 0.94rem;
-  color: var(--text-main);
-  line-height: 1.9;
-}
-
-/* BLOG EDITORIAL (LISTA LIMPIA SIN BORDES) */
-.blog-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.blog-row {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 2rem;
-  align-items: center;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.blog-row:hover .blog-row-title {
-  color: var(--olive-accent);
-}
-
-.blog-row-img {
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  filter: grayscale(35%);
-  transition: filter 0.35s ease;
-}
-
-.blog-row:hover .blog-row-img {
-  filter: grayscale(0%);
-}
-
-.blog-row-meta {
-  font-size: 0.7rem;
-  color: var(--olive-accent);
-  letter-spacing: 0.15em;
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-.blog-row-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  line-height: 1.15;
-  margin-bottom: 0.6rem;
-  transition: color 0.25s ease;
-}
-
-.blog-row-desc {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-/* PROYECTOS ESTILO DEMA */
-.dema-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.dema-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.8rem 0;
-  border-bottom: 1px solid var(--border-color);
-  transition: padding-left 0.25s ease;
-}
-
-.dema-item:hover {
-  padding-left: 1rem;
-}
-
-.dema-file-path {
-  font-size: 0.72rem;
-  color: var(--olive-accent);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.3rem;
-  word-break: break-all;
-}
-
-.dema-project-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
-  margin-bottom: 0.25rem;
-}
-
-.dema-project-desc {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  max-width: 600px;
-}
-
-.dema-btn-more {
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  color: var(--text-main);
-  border-bottom: 1px solid var(--olive-accent);
-  padding-bottom: 0.2rem;
-  white-space: nowrap;
-}
-
-/* FOOTER */
-.site-footer {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem 3.5rem;
-  border-top: 1px solid var(--border-color);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-}
-
-@media (max-width: 700px) {
-  .blog-row {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-  .dema-item {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .nav-links {
-    gap: 1rem;
-    font-size: 0.68rem;
-  }
+.content-sheet {
+  position: relative;
+  z-index: 10;
+  margin-top: 100vh; /* Empieza justo debajo de la portada */
+  background-color: var(--bg-main);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.85);
 }
