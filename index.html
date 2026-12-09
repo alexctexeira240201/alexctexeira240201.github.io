@@ -175,18 +175,22 @@ Fique à vontade para explorar. O leste é para cima.</div>
     // =========================================
     // 3. FIREBASE (Portada, Manifiesto, 3 Blogs, Proyectos)
     // =========================================
-    async function loadHeroData() {
+  async function loadHeroData() {
       let photos = [];
       try {
-        const snap = await getDoc(doc(db, "settings", "hero"));
-        if (snap.exists()) {
-          const data = snap.data();
-          if (Array.isArray(data.images) && data.images.some(Boolean)) {
-            photos = data.images;
-          } else if (data.imageUrl) {
-            photos = [data.imageUrl];
-          }
+        const [preSnap, heroSnap] = await Promise.all([
+          getDoc(doc(db, "settings", "preloader")),
+          getDoc(doc(db, "settings", "hero"))
+        ]);
 
+        if (preSnap.exists() && Array.isArray(preSnap.data().images) && preSnap.data().images.some(Boolean)) {
+          photos = preSnap.data().images;
+        } else if (heroSnap.exists() && Array.isArray(heroSnap.data().images) && heroSnap.data().images.some(Boolean)) {
+          photos = heroSnap.data().images;
+        }
+
+        if (heroSnap.exists()) {
+          const data = heroSnap.data();
           const bgUrl = data.bgUrl || data.imageUrl;
           if (bgUrl) heroBg.src = bgUrl;
 
