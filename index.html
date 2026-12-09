@@ -8,6 +8,17 @@
 </head>
 <body>
 
+  <!-- PANTALLA DE CARGA (TELÓN AL [3 FOTOS] EX) -->
+  <div id="intro-preloader" class="intro-preloader">
+    <div class="humbe-row">
+      <span class="humbe-word left">AL</span>
+      <div class="humbe-box">
+        <img id="loader-photo" src="img/mi-foto.jpg" alt="" />
+      </div>
+      <span class="humbe-word right">EX</span>
+    </div>
+  </div>
+
   <!-- NAVEGACIÓN FLOTANTE -->
   <nav id="top-nav" class="top-nav">
     <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
@@ -19,19 +30,9 @@
     </div>
   </nav>
 
-  <!-- CAPA 1: INTRO AL [FOTOS] EX -> FONDO EXPANDIDO -->
-  <div id="humbe-stage" class="humbe-stage">
-    <div class="humbe-row">
-      <span class="humbe-word left">AL</span>
-      <div class="humbe-box">
-        <img id="hero-photo" src="img/mi-foto.jpg" alt="Fondo" />
-      </div>
-      <span class="humbe-word right">EX</span>
-    </div>
-  </div>
-
-  <!-- CAPAS 2, 3 Y 4: LETRAS ATRÁS -> SILUETA PNG -> NUBES PNG ADELANTE -->
+  <!-- PORTADA DE 4 CAPAS (FONDO -> LETRAS -> TÚ -> NUBES) -->
   <div id="hero-layers" class="hero-layers">
+    <img id="hero-bg" class="hero-bg-img" src="img/mi-foto.jpg" alt="Fondo" />
     <div class="hero-vignette"></div>
     <h1 id="hero-title" class="hero-big-title"><span>ALEX C</span> <span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
@@ -105,10 +106,11 @@ Fique à vontade para explorar. O leste é para cima.</div>
     import { db } from "./firebase-config.js";
     import { collection, getDocs, query, orderBy, limit, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const stage = document.getElementById("humbe-stage");
-    const layers = document.getElementById("hero-layers");
+    const preloader = document.getElementById("intro-preloader");
+    const loaderImg = document.getElementById("loader-photo");
     const nav = document.getElementById("top-nav");
-    const heroImg = document.getElementById("hero-photo");
+
+    const heroBg = document.getElementById("hero-bg");
     const heroTitle = document.getElementById("hero-title");
     const cutoutImg = document.getElementById("hero-cutout");
     const cloudsImg = document.getElementById("hero-clouds");
@@ -116,40 +118,45 @@ Fique à vontade para explorar. O leste é para cima.</div>
     const scrollHint = document.getElementById("scroll-hint");
 
     // =========================================
-    // 1. INTRO AUTOMÁTICA (3 FOTOS -> 4 CAPAS)
+    // 1. PANTALLA DE CARGA (AL [3 FOTOS] EX)
     // =========================================
-    function playHumbeIntro(photos, cutoutUrl, cloudsUrl) {
+    function runPreloader(photos) {
+      // Si ya vio la pantalla de carga en esta sesión, destapa directo
+      if (sessionStorage.getItem("alexIntroDone")) {
+        preloader.style.display = "none";
+        nav.classList.add("visible");
+        return;
+      }
+
       const list = photos.filter(Boolean);
-      const p1 = list[0] || heroImg.src;
+      const p1 = list[0] || loaderImg.src;
       const p2 = list[1] || p1;
       const p3 = list[2] || p2;
 
-      heroImg.src = p1;
+      loaderImg.src = p1;
 
-      if (cutoutUrl) {
-        cutoutImg.src = cutoutUrl;
-        cutoutImg.style.display = "block";
-      }
+      // 0.3s: Abre el cuadro en medio de AL y EX con Foto 1
+      setTimeout(() => preloader.classList.add("step-open"), 300);
 
-      if (cloudsUrl) {
-        cloudsImg.src = cloudsUrl;
-        cloudsImg.style.display = "block";
-        bottomFade.style.display = "none";
-      }
+      // 1.25s: Corte a Foto 2
+      setTimeout(() => { loaderImg.src = p2; }, 1250);
 
-      setTimeout(() => stage.classList.add("step-open"), 350);
-      setTimeout(() => { heroImg.src = p2; }, 1450);
-      setTimeout(() => { heroImg.src = p3; }, 2350);
-      setTimeout(() => stage.classList.add("step-expand"), 3150);
+      // 2.05s: Corte a Foto 3
+      setTimeout(() => { loaderImg.src = p3; }, 2050);
 
+      // 2.75s: Expande el cuadro
+      setTimeout(() => preloader.classList.add("step-expand"), 2750);
+
+      // 3.55s: Se desvanece el telón y destapa la portada de las nubes
       setTimeout(() => {
-        layers.classList.add("visible");
+        preloader.classList.add("done");
         nav.classList.add("visible");
-      }, 3950);
+        sessionStorage.setItem("alexIntroDone", "true");
+      }, 3550);
     }
 
     // =========================================
-    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR (SUAVE)
+    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR
     // =========================================
     function updateHeroParallax() {
       const y = window.scrollY;
@@ -158,17 +165,10 @@ Fique à vontade para explorar. O leste é para cima.</div>
 
       scrollHint.style.opacity = y > 40 ? "0" : "0.75";
 
-      // Capa 1 (Fondo): casi quieto
-      heroImg.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(1.06)`;
-
-      // Capa 2 (Letras): se hunden lento para que luzca el recorrido en cel
+      heroBg.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(1.06)`;
       heroTitle.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
       heroTitle.style.opacity = `${Math.max(1 - y / (vh * 1.05), 0)}`;
-
-      // Capa 3 (Tú PNG): baja suave dando profundidad
       cutoutImg.style.transform = `translate3d(-50%, ${y * 0.14}px, 0)`;
-
-      // Capa 4 (Nubes PNG): suben envolviendo la escena
       cloudsImg.style.transform = `translate3d(0, ${-y * 0.22}px, 0)`;
     }
 
@@ -179,8 +179,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
     // =========================================
     async function loadHeroData() {
       let photos = [];
-      let cutoutUrl = "";
-      let cloudsUrl = "";
       try {
         const snap = await getDoc(doc(db, "settings", "hero"));
         if (snap.exists()) {
@@ -190,13 +188,26 @@ Fique à vontade para explorar. O leste é para cima.</div>
           } else if (data.imageUrl) {
             photos = [data.imageUrl];
           }
-          if (data.cutoutUrl) cutoutUrl = data.cutoutUrl;
-          if (data.cloudsUrl) cloudsUrl = data.cloudsUrl;
+
+          // Montar de una vez las 4 capas atrás del telón
+          const bgUrl = photos[2] || data.imageUrl;
+          if (bgUrl) heroBg.src = bgUrl;
+
+          if (data.cutoutUrl) {
+            cutoutImg.src = data.cutoutUrl;
+            cutoutImg.style.display = "block";
+          }
+
+          if (data.cloudsUrl) {
+            cloudsImg.src = data.cloudsUrl;
+            cloudsImg.style.display = "block";
+            bottomFade.style.display = "none";
+          }
         }
       } catch (err) {
         console.error("Error cargando hero:", err);
       } finally {
-        playHumbeIntro(photos, cutoutUrl, cloudsUrl);
+        runPreloader(photos);
       }
     }
 
