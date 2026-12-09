@@ -8,43 +8,45 @@
 </head>
 <body>
 
+  <!-- INTRO ESTILO HUMBE (VERDE OLIVO) -->
+  <div id="intro-loader" class="intro-loader">
+    <div class="intro-row">
+      <span class="intro-text">ALEXC</span>
+      <div class="intro-box">
+        <img id="intro-img" src="img/intro1.jpg" alt="" />
+      </div>
+      <span class="intro-text">TEXEIRA</span>
+    </div>
+  </div>
+
   <!-- HEADER -->
   <header class="site-header">
     <nav class="top-nav">
-      <a href="https://instagram.com/alexctexeira" target="_blank" rel="noopener">INSTAGRAM</a>
-      <span>|</span>
-      <a href="https://twitter.com/alexctexeira" target="_blank" rel="noopener">TWITTER</a>
-      <span>|</span>
-      <a href="https://tiktok.com/@alexctexeira" target="_blank" rel="noopener">TIKTOK</a>
-      <span>|</span>
-      <a href="https://alexctexeira.com.mx/sobre-mi.html">SOBRE MÍ</a>
+      <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">INICIO</a>
+        <a href="blog.html">BLOG</a>
+        <a href="proyectos.html">PROYECTOS</a>
+        <a href="contacto.html">CONTACTO</a>
+      </div>
     </nav>
 
-    <div class="brand-stack" aria-label="ALEXCTEXEIRA">
-      <span class="layer-top" aria-hidden="true">ALEXCTEXEIRA</span>
-      <span class="layer-main">ALEXCTEXEIRA</span>
-      <span class="layer-bottom" aria-hidden="true">ALEXCTEXEIRA</span>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">ALEXCTEXEIRA</h1>
+      <p class="hero-sub">ARCHIVO PERSONAL // O LESTE É PARA CIMA</p>
     </div>
   </header>
 
-  <!-- CARRUSEL DE BLOG (20s) -->
-  <section id="blog-carousel" class="blog-carousel">
-    <div class="blog-slide-content">
-      <a id="blog-title" class="blog-title-link" href="#">CARGANDO...</a>
-      <p id="blog-desc" class="blog-desc">Cargando publicaciones recientes...</p>
-    </div>
-    <div id="blog-dots" class="carousel-dots"></div>
-  </section>
+  <main>
+    <!-- 1. MANIFIESTO ESTILO DMAORG -->
+    <section class="manifesto-section">
+      <div class="manifesto-container">
+        <div class="dotted-header">
+          <span class="dots-line"></span>
+          <span id="manifesto-date">026 11MOON 27</span>
+        </div>
 
-  <!-- MANIFIESTO ESTILO DMAORG -->
-  <section class="manifesto-section">
-    <div class="manifesto-container">
-      <div class="dotted-header">
-        <span class="dots-line"></span>
-        <span id="manifesto-date">026 11MOON 27</span>
-      </div>
-
-      <div id="manifesto-body" class="manifesto-body">Se você encontrou este arquivo, significa que conseguiu atravessar o silêncio.
+        <div id="manifesto-body" class="manifesto-body">Se você encontrou este arquivo, significa que conseguiu atravessar o silêncio.
 
 Lá dentro, tudo é cinza e previsível. Eles querem que a gente siga a mesma rotina, que a gente se encaixe nas mesmas caixas e apague qualquer faísca que saia do padrão. Mas a mente não foi feita para viver cercada por muros altos e luzes de néon frias.
 
@@ -58,42 +60,87 @@ Eles podem tentar conter o barulho, mas nunca vão conseguir silenciar o que a g
 
 Fique à vontade para explorar. O leste é para cima.</div>
 
-      <div class="dotted-footer">
-        <span id="manifesto-sign">— Mantendo a chama acesa.</span>
-        <span class="dots-line"></span>
+        <div class="dotted-footer">
+          <span id="manifesto-sign">— Mantendo a chama acesa.</span>
+          <span class="dots-line"></span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CARRUSEL DE PROYECTOS ESTILO TOP / DEMA (20s) -->
-  <section id="projects-section" class="projects-section">
-    <div class="dema-project-card">
-      <div id="project-path" class="dema-file-path">alexctexeira_documentos_proyectos_cargando</div>
-
-      <div class="dema-project-body">
-        <h2 id="project-title" class="dema-project-title">NOMBRE DEL PROYECTO</h2>
-        <p id="project-desc" class="dema-project-desc">Espacio para descripción.</p>
+    <!-- 2. ÚLTIMAS ENTRADAS DEL BLOG -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-label">01 // BITÁCORA RECIENTE</span>
+        <a href="blog.html" class="section-more">VER TODO EL BLOG →</a>
       </div>
-
-      <div class="dema-project-footer">
-        <a id="project-link" class="dema-btn-more" href="https://alexctexeira.com.mx" target="_blank" rel="noopener">CONOCER.MÁS</a>
+      <div id="blog-preview" class="blog-grid">
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando archivos...</p>
       </div>
-    </div>
-    <div id="project-dots" class="carousel-dots"></div>
-  </section>
+    </section>
+
+    <!-- 3. PROYECTOS DESTACADOS ESTILO DEMA -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-label">02 // EXPEDIENTES Y PROYECTOS</span>
+        <a href="proyectos.html" class="section-more">VER TODOS →</a>
+      </div>
+      <div id="projects-preview" class="dema-list">
+        <p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Cargando expedientes...</p>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
-    <p>© Alex C. Texeira</p>
-    <p>México - contacto@alexctexeira.com.mx</p>
+    <span>© ALEX C. TEXEIRA</span>
+    <span>MÉXICO — contacto@alexctexeira.com.mx</span>
   </footer>
 
   <script type="module">
     import { db } from "./firebase-config.js";
-    import { collection, getDocs, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { collection, getDocs, query, orderBy, limit, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const INTERVAL_MS = 20000; // 20 segundos
+    // =========================================
+    // ANIMACIÓN INTRO (Solo 1 vez por sesión)
+    // =========================================
+    const loader = document.getElementById("intro-loader");
+    const introImg = document.getElementById("intro-img");
 
+    // Cambia estas rutas por tus fotos reales
+    const fotosIntro = [
+      "img/intro1.jpg",
+      "img/intro2.jpg",
+      "img/intro3.jpg",
+      "img/intro4.jpg"
+    ];
+
+    if (sessionStorage.getItem("introVisto")) {
+      loader.style.display = "none";
+    } else {
+      window.addEventListener("load", () => {
+        setTimeout(() => loader.classList.add("step-open"), 350);
+
+        let i = 0;
+        const intervalo = setInterval(() => {
+          i++;
+          if (i < fotosIntro.length) {
+            introImg.src = fotosIntro[i];
+          } else {
+            clearInterval(intervalo);
+          }
+        }, 500);
+
+        setTimeout(() => loader.classList.add("step-expand"), 2400);
+        setTimeout(() => {
+          loader.classList.add("step-done");
+          sessionStorage.setItem("introVisto", "true");
+        }, 3200);
+      });
+    }
+
+    // =========================================
+    // UTILIDAD RUTA DEMA
+    // =========================================
     function formatDemaPath(title) {
       const slug = (title || "proyecto")
         .normalize("NFD")
@@ -104,7 +151,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
       return `alexctexeira_documentos_proyectos_${slug || "archivo"}`;
     }
 
-    // 1. Cargar Manifiesto
+    // 1. Cargar Manifiesto desde Firebase
     async function loadManifesto() {
       try {
         const snap = await getDoc(doc(db, "settings", "manifesto"));
@@ -119,133 +166,65 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
-    // 2. Carrusel de Blog (más nuevo a más antiguo)
-    async function loadBlog() {
-      const container = document.getElementById("blog-carousel");
-      const titleEl = document.getElementById("blog-title");
-      const descEl = document.getElementById("blog-desc");
-      const dotsEl = document.getElementById("blog-dots");
-
-      let posts = [];
+    // 2. Cargar últimos 3 posts del Blog
+    async function loadBlogPreview() {
+      const container = document.getElementById("blog-preview");
       try {
-        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(3));
         const snap = await getDocs(q);
-        posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        if (posts.length === 0) {
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Aún no hay publicaciones. Sube la primera desde /admin.html</p>`;
+          return;
+        }
+
+        container.innerHTML = posts.map(post => `
+          <a href="post.html?id=${post.id}" class="blog-card">
+            ${post.image ? `<img src="${post.image}" alt="${post.title}" class="blog-card-img" />` : ""}
+            <div class="blog-card-body">
+              <span class="blog-card-meta">ARCHIVO // BLOG</span>
+              <h3 class="blog-card-title">${post.title}</h3>
+              <p class="blog-card-desc">${post.description || ""}</p>
+            </div>
+          </a>
+        `).join("");
       } catch (err) {
         console.error("Error cargando blog:", err);
       }
-
-      if (posts.length === 0) {
-        titleEl.textContent = "ESPACIO PARA TÍTULO";
-        titleEl.href = "#";
-        descEl.textContent = "Aún no hay publicaciones. Sube la primera desde /admin.html";
-        return;
-      }
-
-      let current = 0;
-      let timer = null;
-
-      function renderSlide(idx) {
-        current = idx;
-        const post = posts[current];
-        titleEl.textContent = post.title;
-        titleEl.href = `post.html?id=${post.id}`;
-        descEl.textContent = post.description || "";
-
-        if (post.image) {
-          container.style.backgroundImage = `url('${post.image}')`;
-          container.classList.add("has-image");
-        } else {
-          container.style.backgroundImage = "none";
-          container.classList.remove("has-image");
-        }
-
-        dotsEl.innerHTML = posts.map((_, i) =>
-          `<button class="carousel-dot ${i === current ? 'active' : ''}" aria-label="Slide ${i + 1}"></button>`
-        ).join("");
-
-        dotsEl.querySelectorAll(".carousel-dot").forEach((btn, i) => {
-          btn.addEventListener("click", () => {
-            renderSlide(i);
-            resetTimer();
-          });
-        });
-      }
-
-      function resetTimer() {
-        clearInterval(timer);
-        if (posts.length > 1) {
-          timer = setInterval(() => renderSlide((current + 1) % posts.length), INTERVAL_MS);
-        }
-      }
-
-      container.addEventListener("mouseenter", () => clearInterval(timer));
-      container.addEventListener("mouseleave", resetTimer);
-
-      renderSlide(0);
-      resetTimer();
     }
 
-    // 3. Carrusel de Proyectos TOP / DEMA (20s)
-    async function loadProjects() {
-      const section = document.getElementById("projects-section");
-      const pathEl = document.getElementById("project-path");
-      const titleEl = document.getElementById("project-title");
-      const descEl = document.getElementById("project-desc");
-      const linkEl = document.getElementById("project-link");
-      const dotsEl = document.getElementById("project-dots");
-
-      let projects = [];
+    // 3. Cargar últimos 3 Proyectos
+    async function loadProjectsPreview() {
+      const container = document.getElementById("projects-preview");
       try {
-        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"), limit(3));
         const snap = await getDocs(q);
-        projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        if (projects.length === 0) {
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Sin expedientes registrados todavía.</p>`;
+          return;
+        }
+
+        container.innerHTML = projects.map(proj => `
+          <div class="dema-item">
+            <div>
+              <div class="dema-file-path">${formatDemaPath(proj.title)}</div>
+              <h3 class="dema-project-title">${proj.title}</h3>
+              <p class="dema-project-desc">${proj.description || ""}</p>
+            </div>
+            <a href="${proj.url || '#'}" target="_blank" rel="noopener" class="dema-btn-more">CONOCER.MÁS</a>
+          </div>
+        `).join("");
       } catch (err) {
         console.error("Error cargando proyectos:", err);
       }
-
-      if (projects.length === 0) return;
-
-      let current = 0;
-      let timer = null;
-
-      function renderProject(idx) {
-        current = idx;
-        const proj = projects[current];
-        pathEl.textContent = formatDemaPath(proj.title);
-        titleEl.textContent = proj.title;
-        descEl.textContent = proj.description || "";
-        linkEl.href = proj.url || "https://alexctexeira.com.mx";
-
-        dotsEl.innerHTML = projects.map((_, i) =>
-          `<button class="carousel-dot ${i === current ? 'active' : ''}" aria-label="Proyecto ${i + 1}"></button>`
-        ).join("");
-
-        dotsEl.querySelectorAll(".carousel-dot").forEach((btn, i) => {
-          btn.addEventListener("click", () => {
-            renderProject(i);
-            resetTimer();
-          });
-        });
-      }
-
-      function resetTimer() {
-        clearInterval(timer);
-        if (projects.length > 1) {
-          timer = setInterval(() => renderProject((current + 1) % projects.length), INTERVAL_MS);
-        }
-      }
-
-      section.addEventListener("mouseenter", () => clearInterval(timer));
-      section.addEventListener("mouseleave", resetTimer);
-
-      renderProject(0);
-      resetTimer();
     }
 
     loadManifesto();
-    loadBlog();
-    loadProjects();
+    loadBlogPreview();
+    loadProjectsPreview();
   </script>
 </body>
 </html>
