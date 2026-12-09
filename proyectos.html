@@ -6,123 +6,194 @@
   <title>PROYECTOS // ALEXCTEXEIRA</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .subpage-nav {
-      opacity: 1;
-      position: sticky;
-      top: 0;
-      background: rgba(14, 15, 13, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-color);
-    }
-    .subpage-wrap {
-      max-width: 960px;
+    .proj-page-wrap {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 4.5rem 1.5rem 5rem;
+      padding: 3.5rem 1.5rem 4rem;
     }
-    .page-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      color: var(--olive-accent);
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
+    .proj-hero-head {
+      text-align: center;
+      margin-bottom: 3.2rem;
     }
-    .page-heading {
+    .proj-main-title {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-size: clamp(3rem, 9vw, 5.4rem);
       line-height: 0.95;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      color: var(--text-main);
     }
-    .page-lead {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      max-width: 640px;
-      margin-bottom: 3rem;
-      border-bottom: 1px dashed var(--border-color);
-      padding-bottom: 2rem;
+    .proj-back-link {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive-intro);
     }
-    .project-card {
+    .proj-back-link:hover {
+      color: var(--olive-accent);
+    }
+    .proj-list-stack {
+      display: flex;
+      flex-direction: column;
+    }
+    .proj-row-card {
       display: grid;
-      grid-template-columns: 220px 1fr auto;
-      gap: 1.8rem;
+      grid-template-columns: 210px 1fr;
+      gap: 2.2rem;
       align-items: center;
-      padding: 1.8rem 0;
-      border-bottom: 1px solid var(--border-color);
-      transition: padding-left 0.25s ease;
+      padding: 2rem 0;
+      border-bottom: 1.5px solid var(--text-main);
     }
-    .project-card:hover {
-      padding-left: 0.8rem;
+    .proj-row-card:last-child {
+      border-bottom: none;
     }
-    .project-card-img {
+    .proj-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-height: 190px;
+      justify-content: space-between;
+    }
+    .proj-row-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+    .proj-row-desc {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      max-width: 520px;
+    }
+    .proj-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+    .proj-tag-pill {
+      background-color: var(--olive-btn);
+      color: var(--olive-accent);
+      border: 1px solid var(--olive-intro);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 3px;
+    }
+    .proj-row-actions {
       width: 100%;
-      height: 135px;
-      object-fit: cover;
-      border: 1px solid var(--border-color);
-      background: #151713;
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.4rem;
     }
-    @media (max-width: 760px) {
-      .project-card {
+    .btn-conocer-light {
+      background-color: var(--text-main);
+      color: var(--olive-btn);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.34rem 1.25rem;
+      border-radius: 2px;
+      border: 1px solid var(--text-main);
+      white-space: nowrap;
+    }
+    .btn-conocer-light:hover {
+      background-color: var(--olive-btn);
+      color: var(--text-main);
+      border-color: var(--olive-btn);
+    }
+    .page-pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1.5px solid var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--olive-intro);
+      user-select: none;
+    }
+    .page-pager button {
+      background: transparent;
+      border: none;
+      color: var(--olive-intro);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+    }
+    .page-pager button:hover:not(:disabled) {
+      color: var(--olive-accent);
+    }
+    .page-pager button:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+    @media (max-width: 700px) {
+      .proj-row-card {
         grid-template-columns: 1fr;
-        gap: 1.1rem;
+        gap: 1.2rem;
+        padding: 1.6rem 0;
       }
-      .project-card-img {
-        height: 180px;
+      .proj-row-card .era-frame-wrap {
+        max-width: 240px;
       }
-      .subpage-nav {
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 0.9rem 1rem;
+      .proj-row-right {
+        min-height: 0;
       }
-      .subpage-nav .nav-links {
-        gap: 1.1rem;
-        font-size: 0.68rem;
+      .proj-row-actions {
+        justify-content: flex-start;
       }
     }
   </style>
 </head>
-<body style="background-color: var(--bg-main);">
+<body>
 
-  <nav class="top-nav subpage-nav">
-    <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
-    <div class="nav-links">
-      <a href="index.html">INICIO</a>
-      <a href="https://blog.alexctexeira.com.mx">BLOG</a>
-      <a href="proyectos.html" class="active">PROYECTOS</a>
-      <a href="contacto.html">CONTACTO</a>
+  <div class="proj-page-wrap">
+    <header class="proj-hero-head">
+      <h1 class="proj-main-title">PROYECTOS</h1>
+      <a href="index.html" class="proj-back-link">IR A INICIO</a>
+    </header>
+
+    <div id="projects-all" class="proj-list-stack">
+      <p style="color: var(--text-muted); font-size: 0.82rem;">Cargando proyectos...</p>
     </div>
-  </nav>
 
-  <div class="subpage-wrap">
-    <p class="page-kicker">ARCHIVO // EXPEDIENTES</p>
-    <h1 class="page-heading">PROYECTOS</h1>
-    <p class="page-lead">
-      Registro de desarrollos, iniciativas clínicas, plataformas y espacios creativos activos.
-    </p>
-
-    <div id="projects-all" class="dema-list">
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando expedientes...</p>
-    </div>
+    <nav id="projects-pager" class="page-pager" style="display: none;">
+      <button type="button" id="p-prev">&lt;&lt; ANTERIOR</button>
+      <span>-</span>
+      <span id="p-info">PÁGINA 1 DE 1</span>
+      <span>-</span>
+      <button type="button" id="p-next">SIGUIENTE &gt;&gt;</button>
+    </nav>
   </div>
 
   <footer class="site-footer">
     <span>© ALEX C. TEXEIRA</span>
-    <span>MÉXICO — contacto@alexctexeira.com.mx</span>
+    <a href="aviso-privacidad.html">Aviso de Privacidad</a>
+    <span>Web Desing: (PICNEAS)</span>
   </footer>
 
   <script type="module">
     import { db } from "./firebase-config.js";
     import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    function formatDemaPath(title) {
-      const slug = (title || "proyecto")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, ".")
-        .replace(/^\.+|\.+$/g, "");
-      return `alexctexeira_documentos_proyectos_${slug || "archivo"}`;
-    }
+    const PER_PAGE = 5;
+    let projectsList = [];
+    let currentPage = 1;
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -132,40 +203,120 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function loadAllProjects() {
+    function eraSlug(title) {
+      return (title || "proyecto")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "proyecto";
+    }
+
+    function eraHref(proj) {
+      if (proj.eraPage) return proj.eraPage;
+      if (proj.url && (proj.url.startsWith("http") || proj.url.endsWith(".html"))) {
+        return proj.url;
+      }
+      return `${eraSlug(proj.title)}.html`;
+    }
+
+    function normalizeTags(proj) {
+      if (Array.isArray(proj.tags) && proj.tags.length) return proj.tags;
+      if (typeof proj.tags === "string" && proj.tags.trim()) {
+        return proj.tags.split(",").map(t => t.trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function renderPage() {
       const container = document.getElementById("projects-all");
-      try {
-        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        const projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const pager = document.getElementById("projects-pager");
+      const info = document.getElementById("p-info");
+      const prevBtn = document.getElementById("p-prev");
+      const nextBtn = document.getElementById("p-next");
 
-        if (!projects.length) {
-          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No hay proyectos registrados todavía.</p>`;
-          return;
-        }
+      if (!projectsList.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.82rem;">No hay proyectos registrados todavía.</p>`;
+        pager.style.display = "none";
+        return;
+      }
 
-        container.innerHTML = projects.map(proj => `
-          <article class="project-card">
-            ${proj.image
-              ? `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" class="project-card-img" />`
-              : `<div class="project-card-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.7rem;">SIN IMAGEN</div>`}
-            <div>
-              <div class="dema-file-path">${formatDemaPath(proj.title)}</div>
-              <h2 class="dema-project-title">${escapeHtml(proj.title)}</h2>
-              <p class="dema-project-desc">${escapeHtml(proj.description || "")}</p>
-            </div>
-            <div>
-              <a href="${escapeHtml(proj.url || "#")}" target="_blank" rel="noopener" class="dema-btn-more">CONOCER.MÁS</a>
+      const totalPages = Math.max(1, Math.ceil(projectsList.length / PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * PER_PAGE;
+      const slice = projectsList.slice(start, start + PER_PAGE);
+
+      container.innerHTML = slice.map(proj => {
+        const href = eraHref(proj);
+        const tags = normalizeTags(proj);
+        return `
+          <article class="proj-row-card">
+            <a href="${escapeHtml(href)}" class="era-frame-wrap" style="display:block;">
+              <div class="era-cover-box">
+                ${proj.image
+                  ? `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" />`
+                  : `<div class="era-cover-placeholder">IMAGEN</div>`}
+              </div>
+            </a>
+            <div class="proj-row-right">
+              <div>
+                <h2 class="proj-row-title">${escapeHtml(proj.title)}</h2>
+                <p class="proj-row-desc">${escapeHtml(proj.description || "")}</p>
+                ${tags.length ? `
+                  <div class="proj-tags-wrap">
+                    ${tags.map(tag => `<span class="proj-tag-pill">${escapeHtml(tag)}</span>`).join("")}
+                  </div>
+                ` : ""}
+              </div>
+              <div class="proj-row-actions">
+                <a href="${escapeHtml(href)}" class="btn-conocer-light">conocer</a>
+              </div>
             </div>
           </article>
-        `).join("");
-      } catch (err) {
-        console.error("Error cargando proyectos:", err);
-        container.innerHTML = `<p style="color: #ff6b6b; font-size: 0.85rem;">Error al cargar los proyectos.</p>`;
+        `;
+      }).join("");
+
+      if (totalPages > 1) {
+        pager.style.display = "flex";
+        info.textContent = `PÁGINA ${currentPage} DE ${totalPages}`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+      } else {
+        pager.style.display = "none";
       }
     }
 
-    loadAllProjects();
+    document.getElementById("p-prev").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("p-next").addEventListener("click", () => {
+      const totalPages = Math.ceil(projectsList.length / PER_PAGE);
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    async function loadProjects() {
+      try {
+        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        projectsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPage();
+      } catch (err) {
+        console.error("Error cargando proyectos:", err);
+        document.getElementById("projects-all").innerHTML = `<p style="color: #ff6b6b; font-size: 0.82rem;">Error al cargar proyectos.</p>`;
+      }
+    }
+
+    loadProjects();
   </script>
 </body>
 </html>
