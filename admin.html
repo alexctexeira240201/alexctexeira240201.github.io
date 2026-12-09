@@ -6,6 +6,11 @@
   <title>ADMIN // ALEXCTEXEIRA</title>
   <link rel="stylesheet" href="style.css?v=2" />
   <style>
+    :root {
+      --olive-text: #8fa876;
+      --olive-mid: #4e6536;
+      --olive-dark: #223514;
+    }
     .admin-wrap { max-width: 960px; margin: 40px auto; padding: 0 20px 80px; }
     .card { background: #111; border: 1px solid #2c3b1e; border-radius: 14px; padding: 24px; margin-bottom: 28px; }
     .card h2 { font-size: 1.3rem; color: var(--olive-text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
@@ -248,7 +253,7 @@
         <p id="man-msg" class="msg"></p>
       </section>
 
-  <!-- PORTADA (HERO 3 FOTOS + SILUETA PNG) -->
+      <!-- PORTADA (HERO 3 FOTOS + SILUETA PNG) -->
       <section class="card admin-pane" id="pane-hero">
         <h2>0. Portada Principal (AL [Fotos] EX + Silueta PNG)</h2>
         <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
@@ -1711,7 +1716,7 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
-// ===== PORTADA PRINCIPAL (3 FOTOS + SILUETA PNG) =====
+    // ===== PORTADA PRINCIPAL (3 FOTOS + SILUETA PNG) =====
     let heroImages = ["", "", ""];
     let heroCutoutBase64 = "";
 
@@ -1726,15 +1731,14 @@
       });
     }
 
-    setupHeroInput("hero-file-1", "hero-prev-1", 0, 750, 0.65);
-    setupHeroInput("hero-file-2", "hero-prev-2", 1, 750, 0.65);
-    setupHeroInput("hero-file-3", "hero-prev-3", 2, 1280, 0.72);
+    setupHeroInput("hero-file-1", "hero-prev-1", 0, 650, 0.60);
+    setupHeroInput("hero-file-2", "hero-prev-2", 1, 650, 0.60);
+    setupHeroInput("hero-file-3", "hero-prev-3", 2, 1150, 0.68);
 
-    // WebP conserva transparencia y pesa mucho menos que PNG crudo
     document.getElementById("hero-file-cutout").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroCutoutBase64 = await compressImage(file, 1000, 0.85);
+      heroCutoutBase64 = await compressImage(file, 850, 0.78);
       const prev = document.getElementById("hero-prev-cutout");
       prev.src = heroCutoutBase64;
       prev.style.display = "block";
