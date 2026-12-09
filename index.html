@@ -30,33 +30,35 @@
     </div>
   </nav>
 
-<!-- PORTADA DE 3 CAPAS (FONDO -> LETRAS -> TÚ) -->
+  <!-- PORTADA DE 3 CAPAS (FONDO -> LETRAS -> TÚ) -->
   <div id="hero-layers" class="hero-layers">
     <img id="hero-bg" class="hero-bg-img" src="img/mi-foto.jpg" alt="Fondo" />
     <div class="hero-vignette"></div>
     <h1 id="hero-title" class="hero-big-title"><span>ALEX C</span> <span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
-    <div id="hero-bottom-fade" class="hero-bottom-fade"></div>
     <span id="scroll-hint" class="scroll-hint">SCROLL ↓</span>
   </div>
 
   <!-- CONTENIDO QUE SUBE CON LAS NUBES PEGADAS ARRIBA -->
   <div class="content-sheet">
+    <!-- Techo de nubes que sube junto con el bloque negro -->
     <div id="clouds-cap" class="sheet-clouds-cap" style="display: none;">
       <img id="hero-clouds" src="" alt="" />
     </div>
+    <div id="fallback-fade" class="sheet-fallback-fade"></div>
 
-    <main>
-  
-      <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
-      <section class="manifesto-section">
-        <div class="manifesto-container">
-          <div class="dotted-header">
-            <span class="dots-line"></span>
-            <span id="manifesto-date">026 11MOON 27</span>
-          </div>
+    <!-- Cuerpo negro con Manifiesto, 3 últimos Blogs y Proyectos -->
+    <div class="sheet-dark-body">
+      <main>
+        <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
+        <section class="manifesto-section">
+          <div class="manifesto-container">
+            <div class="dotted-header">
+              <span class="dots-line"></span>
+              <span id="manifesto-date">026 11MOON 27</span>
+            </div>
 
-          <div id="manifesto-body" class="manifesto-body">Se você encontrou este arquivo, significa que conseguiu atravessar o silêncio.
+            <div id="manifesto-body" class="manifesto-body">Se você encontrou este arquivo, significa que conseguiu atravessar o silêncio.
 
 Lá dentro, tudo é cinza e previsível. Eles querem que a gente siga a mesma rotina, que a gente se encaixe nas mesmas caixas e apague qualquer faísca que saia do padrão. Mas a mente não foi feita para viver cercada por muros altos e luzes de néon frias.
 
@@ -70,40 +72,41 @@ Eles podem tentar conter o barulho, mas nunca vão conseguir silenciar o que a g
 
 Fique à vontade para explorar. O leste é para cima.</div>
 
-          <div class="dotted-footer">
-            <span id="manifesto-sign">— Mantendo a chama acesa.</span>
-            <span class="dots-line"></span>
+            <div class="dotted-footer">
+              <span id="manifesto-sign">— Mantendo a chama acesa.</span>
+              <span class="dots-line"></span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- 2. BITÁCORA RECIENTE -->
-      <section class="section-block">
-        <div class="section-header">
-          <span class="section-label">01 // BITÁCORA RECIENTE</span>
-          <a href="https://blog.alexctexeira.com.mx" class="section-more">IR AL BLOG →</a>
-        </div>
-        <div id="blog-preview" class="blog-list">
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando archivos...</p>
-        </div>
-      </section>
+        <!-- 2. BITÁCORA RECIENTE (SOLO LOS 3 MÁS NUEVOS) -->
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-label">01 // BITÁCORA RECIENTE</span>
+            <a href="https://blog.alexctexeira.com.mx" class="section-more">IR AL BLOG →</a>
+          </div>
+          <div id="blog-preview" class="blog-list">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando archivos...</p>
+          </div>
+        </section>
 
-      <!-- 3. PROYECTOS ESTILO DEMA -->
-      <section class="section-block">
-        <div class="section-header">
-          <span class="section-label">02 // EXPEDIENTES Y PROYECTOS</span>
-          <a href="proyectos.html" class="section-more">VER TODOS →</a>
-        </div>
-        <div id="projects-preview" class="dema-list">
-          <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando expedientes...</p>
-        </div>
-      </section>
-    </main>
+        <!-- 3. PROYECTOS ESTILO DEMA -->
+        <section class="section-block">
+          <div class="section-header">
+            <span class="section-label">02 // EXPEDIENTES Y PROYECTOS</span>
+            <a href="proyectos.html" class="section-more">VER TODOS →</a>
+          </div>
+          <div id="projects-preview" class="dema-list">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando expedientes...</p>
+          </div>
+        </section>
+      </main>
 
-    <footer class="site-footer">
-      <span>© ALEX C. TEXEIRA</span>
-      <span>MÉXICO — contacto@alexctexeira.com.mx</span>
-    </footer>
+      <footer class="site-footer">
+        <span>© ALEX C. TEXEIRA</span>
+        <span>MÉXICO — contacto@alexctexeira.com.mx</span>
+      </footer>
+    </div>
   </div>
 
   <script type="module">
@@ -117,15 +120,15 @@ Fique à vontade para explorar. O leste é para cima.</div>
     const heroBg = document.getElementById("hero-bg");
     const heroTitle = document.getElementById("hero-title");
     const cutoutImg = document.getElementById("hero-cutout");
+    const cloudsCap = document.getElementById("clouds-cap");
     const cloudsImg = document.getElementById("hero-clouds");
-    const bottomFade = document.getElementById("hero-bottom-fade");
+    const fallbackFade = document.getElementById("fallback-fade");
     const scrollHint = document.getElementById("scroll-hint");
 
     // =========================================
     // 1. PANTALLA DE CARGA (AL [3 FOTOS] EX)
     // =========================================
     function runPreloader(photos) {
-      // Si ya vio la pantalla de carga en esta sesión, destapa directo
       if (sessionStorage.getItem("alexIntroDone")) {
         preloader.style.display = "none";
         nav.classList.add("visible");
@@ -139,19 +142,11 @@ Fique à vontade para explorar. O leste é para cima.</div>
 
       loaderImg.src = p1;
 
-      // 0.3s: Abre el cuadro en medio de AL y EX con Foto 1
       setTimeout(() => preloader.classList.add("step-open"), 300);
-
-      // 1.25s: Corte a Foto 2
       setTimeout(() => { loaderImg.src = p2; }, 1250);
-
-      // 2.05s: Corte a Foto 3
       setTimeout(() => { loaderImg.src = p3; }, 2050);
-
-      // 2.75s: Expande el cuadro
       setTimeout(() => preloader.classList.add("step-expand"), 2750);
 
-      // 3.55s: Se desvanece el telón y destapa la portada de las nubes
       setTimeout(() => {
         preloader.classList.add("done");
         nav.classList.add("visible");
@@ -160,7 +155,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
     }
 
     // =========================================
-    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR
+    // 2. PARALLAX SUAVE EN PORTADA
     // =========================================
     function updateHeroParallax() {
       const y = window.scrollY;
@@ -178,7 +173,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
     window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
 
     // =========================================
-    // 3. FIREBASE (Portada, Manifiesto, Blog, Proyectos)
+    // 3. FIREBASE (Portada, Manifiesto, 3 Blogs, Proyectos)
     // =========================================
     async function loadHeroData() {
       let photos = [];
@@ -192,7 +187,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
             photos = [data.imageUrl];
           }
 
-          // Montar de una vez las 4 capas atrás del telón
           const bgUrl = data.bgUrl || data.imageUrl;
           if (bgUrl) heroBg.src = bgUrl;
 
@@ -201,10 +195,10 @@ Fique à vontade para explorar. O leste é para cima.</div>
             cutoutImg.style.display = "block";
           }
 
-         if (data.cloudsUrl) {
+          if (data.cloudsUrl) {
             cloudsImg.src = data.cloudsUrl;
-            document.getElementById("clouds-cap").style.display = "block";
-            bottomFade.style.display = "none";
+            cloudsCap.style.display = "block";
+            fallbackFade.style.display = "none";
           }
         }
       } catch (err) {
@@ -238,6 +232,7 @@ Fique à vontade para explorar. O leste é para cima.</div>
       }
     }
 
+    // Solo los 3 más recientes
     async function loadBlogPreview() {
       const container = document.getElementById("blog-preview");
       try {
