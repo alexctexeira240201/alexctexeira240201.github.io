@@ -155,10 +155,6 @@ a {
 
 /* =========================================
    3. SISTEMA DE 4 CAPAS CON PARALLAX
-   Capa 1: Fondo (.humbe-stage) -> z-index: 1
-   Capa 2: Letras (.hero-big-title) -> z-index: 2
-   Capa 3: Tú PNG (.hero-cutout-img) -> z-index: 3
-   Capa 4: Nubes PNG (.hero-clouds-img) -> z-index: 4
 ========================================= */
 .hero-layers {
   position: fixed;
@@ -201,6 +197,10 @@ a {
   will-change: transform, opacity;
 }
 
+.hero-big-title span {
+  display: inline;
+}
+
 /* CAPA 3: Tu silueta PNG delante de las letras */
 .hero-cutout-img {
   position: absolute;
@@ -227,14 +227,13 @@ a {
   z-index: 4;
   object-fit: cover;
   object-position: bottom center;
-  opacity: 0.92;
-  /* Difumina el borde superior para que no se vea recortado */
+  opacity: 0.94;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 32%, black 100%);
   will-change: transform;
 }
 
-/* Degradado de respaldo por si aún no subes las nubes PNG */
+/* Degradado de respaldo si no hay nubes PNG */
 .hero-bottom-fade {
   position: absolute;
   bottom: 0;
@@ -258,26 +257,25 @@ a {
 }
 
 /* =========================================
-   4. CONTENIDO QUE SUBE JUNTO CON LAS NUBES
+   4. CONTENIDO QUE SUBE SIN CORTE RECTO
 ========================================= */
 .content-sheet {
   position: relative;
   z-index: 10;
-  margin-top: 96vh;
-  padding-top: 10vh;
-  /* Degradado suave en lugar de pared negra recta */
+  margin-top: 108vh;
+  padding-top: 14vh;
   background: linear-gradient(
     to bottom,
     rgba(14, 15, 13, 0) 0%,
-    rgba(14, 15, 13, 0.85) 9vh,
-    var(--bg-main) 18vh
+    rgba(14, 15, 13, 0.88) 12vh,
+    var(--bg-main) 22vh
   );
-  box-shadow: none;
 }
+
 main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 4rem 1.5rem 5rem;
+  padding: 3rem 1.5rem 5rem;
 }
 
 .section-block {
@@ -460,7 +458,43 @@ main {
   letter-spacing: 0.08em;
 }
 
+/* =========================================
+   5. AJUSTES ESPECÍFICOS PARA TELÉFONO
+========================================= */
 @media (max-width: 700px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem 1rem;
+  }
+  .nav-links {
+    gap: 1.1rem;
+    font-size: 0.68rem;
+  }
+  /* Letras gigantes apiladas en vertical para móvil */
+  .hero-big-title {
+    font-size: clamp(4.8rem, 22vw, 7.2rem);
+    line-height: 0.86;
+    white-space: normal;
+    margin-top: -16vh;
+  }
+  .hero-big-title span {
+    display: block;
+  }
+  /* Silueta y nubes con presencia real en pantalla vertical */
+  .hero-cutout-img {
+    height: 78vh;
+    max-width: none;
+  }
+  .hero-clouds-img {
+    height: 52vh;
+    bottom: 0;
+  }
+  /* Más recorrido de scroll para que no desaparezca de golpe */
+  .content-sheet {
+    margin-top: 120vh;
+    padding-top: 15vh;
+  }
   .blog-row {
     grid-template-columns: 1fr;
     gap: 1.2rem;
@@ -468,15 +502,5 @@ main {
   .dema-item {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .nav-links {
-    gap: 1rem;
-    font-size: 0.68rem;
-  }
-  .hero-cutout-img {
-    height: 68vh;
-  }
-  .hero-clouds-img {
-    height: 40vh;
   }
 }
