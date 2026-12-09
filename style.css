@@ -38,7 +38,7 @@ a {
 }
 
 /* =========================================
-   1. NAVEGACIÓN FLOTANTE MINIMALISTA
+   1. NAVEGACIÓN FLOTANTE
 ========================================= */
 .top-nav {
   position: fixed;
@@ -83,7 +83,7 @@ a {
 }
 
 /* =========================================
-   2. INTRO AL [IMÁGENES] EX -> ZOOM LIMPIO
+   2. INTRO AL [IMÁGENES] EX -> CAPA 1: FONDO
 ========================================= */
 .humbe-stage {
   position: fixed;
@@ -135,13 +135,14 @@ a {
   height: 100%;
   object-fit: cover;
   display: block;
+  will-change: transform;
 }
 
 /* Fase 1: Cuadro compacto proporcional a AL y EX */
 .humbe-stage.step-open .humbe-row { gap: 16px; }
 .humbe-stage.step-open .humbe-box { width: clamp(190px, 26vw, 340px); }
 
-/* Fase 2: Expansión directa a pantalla completa sin brinco */
+/* Fase 2: Expansión directa a pantalla completa */
 .humbe-stage.step-expand .humbe-row { gap: 0; }
 .humbe-stage.step-expand .humbe-word {
   opacity: 0;
@@ -153,7 +154,11 @@ a {
 }
 
 /* =========================================
-   3. CAPAS DE PORTADA: FONDO -> LETRAS HUMO -> SILUETA DIFUMINADA
+   3. SISTEMA DE 4 CAPAS CON PARALLAX
+   Capa 1: Fondo (.humbe-stage) -> z-index: 1
+   Capa 2: Letras (.hero-big-title) -> z-index: 2
+   Capa 3: Tú PNG (.hero-cutout-img) -> z-index: 3
+   Capa 4: Nubes PNG (.hero-clouds-img) -> z-index: 4
 ========================================= */
 .hero-layers {
   position: fixed;
@@ -172,81 +177,97 @@ a {
   opacity: 1;
 }
 
-/* Viñeta atmosférica + neblina inferior que funde todo con el negro */
 .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(to top, var(--bg-main) 2%, rgba(14, 15, 13, 0.65) 24%, transparent 55%),
-    radial-gradient(circle, rgba(14, 15, 13, 0.08) 0%, rgba(14, 15, 13, 0.55) 100%);
+  background: radial-gradient(circle, rgba(14, 15, 13, 0.05) 0%, rgba(14, 15, 13, 0.52) 100%);
 }
 
-/* CAPA 2: Letras gigantes con degradado translúcido estilo Humbe */
+/* CAPA 2: Letras detrás de ti */
 .hero-big-title {
   position: relative;
   z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 12.5vw, 11.5rem);
+  font-size: clamp(3.4rem, 12.8vw, 11.8rem);
   line-height: 0.9;
   letter-spacing: 0.04em;
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
-  margin-top: -8vh;
-  background: linear-gradient(180deg, rgba(232, 229, 220, 0.92) 15%, rgba(232, 229, 220, 0.14) 95%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-top: -10vh;
+  color: rgba(232, 229, 220, 0.88);
+  will-change: transform, opacity;
 }
 
-/* CAPA 3: Silueta PNG con máscara degradada abajo para cero cortes rectos */
+/* CAPA 3: Tu silueta PNG delante de las letras */
 .hero-cutout-img {
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   z-index: 3;
   height: 86vh;
   max-width: 95vw;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 22%);
-  mask-image: linear-gradient(to top, transparent 0%, black 22%);
   filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+
+/* CAPA 4: Nubes / Neblina PNG delante de todo */
+.hero-clouds-img {
+  position: absolute;
+  bottom: -6vh;
+  left: 0;
+  width: 100vw;
+  height: 55vh;
+  z-index: 4;
+  object-fit: cover;
+  object-position: top center;
+  will-change: transform;
+}
+
+/* Degradado de respaldo por si aún no subes las nubes PNG */
+.hero-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 28vh;
+  z-index: 4;
+  background: linear-gradient(to top, var(--bg-main) 5%, transparent 100%);
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 3.2rem;
+  bottom: 2.4rem;
   right: clamp(1.5rem, 5vw, 4rem);
-  z-index: 4;
+  z-index: 5;
   font-size: 0.7rem;
   letter-spacing: 0.22em;
-  color: var(--text-muted);
+  color: var(--text-main);
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
 }
 
 /* =========================================
-   4. CONTENIDO FLOTANTE QUE ASOMA ABAJO
+   4. CONTENIDO QUE SUBE JUNTO CON LAS NUBES
 ========================================= */
 .content-sheet {
   position: relative;
   z-index: 10;
-  margin-top: 86vh; /* Se asoma desde abajo al cargar la portada */
-  padding-top: 6vh;
-  background: linear-gradient(
-    to bottom,
-    rgba(14, 15, 13, 0) 0%,
-    rgba(14, 15, 13, 0.92) 10vh,
-    var(--bg-main) 18vh
-  );
+  margin-top: 92vh;
+  background-color: var(--bg-main);
+  box-shadow: 0 -30px 70px rgba(14, 15, 13, 0.95);
 }
 
 main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 5rem;
+  padding: 4rem 1.5rem 5rem;
 }
 
 .section-block {
@@ -444,5 +465,8 @@ main {
   }
   .hero-cutout-img {
     height: 68vh;
+  }
+  .hero-clouds-img {
+    height: 40vh;
   }
 }
