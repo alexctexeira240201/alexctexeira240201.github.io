@@ -251,10 +251,10 @@ a {
 .sheet-clouds-cap {
   position: relative;
   width: 100%;
-  height: 42vh;
-  margin-top: -12vh; /* Sube la nube encima de tus piernas desde que carga */
+  height: 45vh;
+  margin-top: -18vh;
   pointer-events: none;
-  overflow: hidden;
+  z-index: 20;
   line-height: 0;
 }
 
@@ -262,10 +262,9 @@ a {
   width: 100vw;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center top;
   display: block;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
+  filter: brightness(1.35) contrast(1.1);
 }
 
 .sheet-clouds-cap::after {
