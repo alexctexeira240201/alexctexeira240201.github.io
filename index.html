@@ -30,20 +30,24 @@
     </div>
   </nav>
 
-  <!-- PORTADA DE 4 CAPAS (FONDO -> LETRAS -> TÚ -> NUBES) -->
+<!-- PORTADA DE 3 CAPAS (FONDO -> LETRAS -> TÚ) -->
   <div id="hero-layers" class="hero-layers">
     <img id="hero-bg" class="hero-bg-img" src="img/mi-foto.jpg" alt="Fondo" />
     <div class="hero-vignette"></div>
     <h1 id="hero-title" class="hero-big-title"><span>ALEX C</span> <span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
-    <img id="hero-clouds" class="hero-clouds-img" src="" alt="" style="display: none;" />
     <div id="hero-bottom-fade" class="hero-bottom-fade"></div>
     <span id="scroll-hint" class="scroll-hint">SCROLL ↓</span>
   </div>
 
-  <!-- CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR -->
+  <!-- CONTENIDO QUE SUBE CON LAS NUBES PEGADAS ARRIBA -->
   <div class="content-sheet">
+    <div id="clouds-cap" class="sheet-clouds-cap" style="display: none;">
+      <img id="hero-clouds" src="" alt="" />
+    </div>
+
     <main>
+  
       <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
       <section class="manifesto-section">
         <div class="manifesto-container">
@@ -169,7 +173,6 @@ Fique à vontade para explorar. O leste é para cima.</div>
       heroTitle.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
       heroTitle.style.opacity = `${Math.max(1 - y / (vh * 1.05), 0)}`;
       cutoutImg.style.transform = `translate3d(-50%, ${y * 0.14}px, 0)`;
-      cloudsImg.style.transform = `translate3d(0, ${-y * 0.22}px, 0)`;
     }
 
     window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
@@ -198,9 +201,9 @@ Fique à vontade para explorar. O leste é para cima.</div>
             cutoutImg.style.display = "block";
           }
 
-          if (data.cloudsUrl) {
+         if (data.cloudsUrl) {
             cloudsImg.src = data.cloudsUrl;
-            cloudsImg.style.display = "block";
+            document.getElementById("clouds-cap").style.display = "block";
             bottomFade.style.display = "none";
           }
         }
