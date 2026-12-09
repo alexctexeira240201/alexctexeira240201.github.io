@@ -11,8 +11,34 @@
   --font-mono: 'IBM Plex Mono', monospace;
 }
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--olive-accent);
+  color: var(--bg-main);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
 /* =========================================
-   1. NAVEGACIÓN (Aparece al terminar intro)
+   1. NAVEGACIÓN FLOTANTE
 ========================================= */
 .top-nav {
   position: fixed;
@@ -23,7 +49,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem clamp(1.2rem, 4vw, 3rem);
+  padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -35,8 +61,29 @@
   opacity: 1;
 }
 
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.nav-links a {
+  opacity: 0.7;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+  color: var(--olive-accent);
+}
+
 /* =========================================
-   2. INTRO + HERO ESTILO HUMBE
+   2. INTRO AL [IMÁGENES] EX + ESCENARIO 3 CAPAS
 ========================================= */
 .humbe-stage {
   position: fixed;
@@ -53,23 +100,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   gap: 0;
-  transition: gap 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: gap 0.75s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .humbe-word {
+  flex: 1;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-size: clamp(3.8rem, 12vw, 10rem);
   letter-spacing: 0.02em;
   line-height: 0.9;
   color: var(--text-main);
-  transition: opacity 0.45s ease;
+  transition: opacity 0.4s ease;
   user-select: none;
+  white-space: nowrap;
 }
 
+.humbe-word.left { text-align: right; }
+.humbe-word.right { text-align: left; }
+
 .humbe-box {
+  flex-shrink: 0;
   width: 0;
-  height: clamp(110px, 22vh, 190px);
+  height: clamp(130px, 26vh, 230px);
   overflow: hidden;
   transition: width 0.85s cubic-bezier(0.77, 0, 0.175, 1),
               height 0.85s cubic-bezier(0.77, 0, 0.175, 1);
@@ -82,65 +137,297 @@
   display: block;
 }
 
-/* Fase 1: Se abre el rectángulo horizontal */
+/* Fase 1: Abre el cuadro en medio de AL y EX */
 .humbe-stage.step-open .humbe-row { gap: 18px; }
-.humbe-stage.step-open .humbe-box { width: clamp(220px, 34vw, 420px); }
+.humbe-stage.step-open .humbe-box { width: clamp(220px, 34vw, 440px); }
 
-/* Fase 2: La foto llena TODA la pantalla sin bordes ni franjas */
+/* Fase 2: La imagen de fondo llena toda la pantalla */
+.humbe-stage.step-expand .humbe-row { gap: 0; }
 .humbe-stage.step-expand .humbe-word { opacity: 0; }
 .humbe-stage.step-expand .humbe-box {
-  position: fixed;
-  inset: 0;
   width: 100vw;
   height: 100vh;
 }
 
-/* Capa oscura sutil + Título gigante encima de la foto */
-.hero-overlay {
+/* =========================================
+   3. CAPAS DE PORTADA: FONDO (1) -> LETRAS (2) -> TÚ EN PNG (3)
+========================================= */
+.hero-layers {
   position: fixed;
   inset: 0;
   z-index: 2;
-  background: radial-gradient(circle, rgba(14,15,13,0.15) 0%, rgba(14,15,13,0.65) 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1s ease;
+  transition: opacity 0.9s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.hero-overlay.visible {
+.hero-layers.visible {
   opacity: 1;
 }
 
+/* Viñeta sutil para que resalte el texto */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(14,15,13,0.1) 0%, rgba(14,15,13,0.68) 100%);
+}
+
+/* CAPA 2: Letras gigantes detrás de ti */
 .hero-big-title {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(4rem, 15vw, 13rem);
-  line-height: 0.88;
-  letter-spacing: 0.02em;
+  font-size: clamp(3.6rem, 13.5vw, 12.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
   color: var(--text-main);
   text-align: center;
   text-transform: uppercase;
-  mix-blend-mode: overlay; /* Le da el toque cinematográfico sobre la foto */
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* CAPA 3: Tu silueta PNG recortada delante de las letras (tapando la C) */
+.hero-cutout-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  height: 88vh;
+  max-width: 95vw;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.65));
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 2rem;
+  bottom: 1.8rem;
   right: clamp(1.2rem, 4vw, 3rem);
+  z-index: 4;
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   color: var(--text-main);
 }
 
 /* =========================================
-   3. CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR
+   4. CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR
 ========================================= */
 .content-sheet {
   position: relative;
   z-index: 10;
-  margin-top: 100vh; /* Empieza justo debajo de la portada */
+  margin-top: 100vh;
   background-color: var(--bg-main);
-  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.9);
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 5rem;
+}
+
+.section-block {
+  margin-top: 6.5rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive-accent);
+}
+
+.section-more {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-more:hover {
+  color: var(--text-main);
+}
+
+/* MANIFIESTO ESTILO DMAORG */
+.manifesto-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.dotted-header,
+.dotted-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--olive-accent);
+  text-transform: uppercase;
+}
+
+.dots-line {
+  flex: 1;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.manifesto-body {
+  white-space: pre-line;
+  margin: 2.5rem 0;
+  font-size: 0.94rem;
+  color: var(--text-main);
+  line-height: 1.9;
+}
+
+/* BLOG EDITORIAL */
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.blog-row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.blog-row:hover .blog-row-title {
+  color: var(--olive-accent);
+}
+
+.blog-row-img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  filter: grayscale(35%);
+  transition: filter 0.35s ease;
+}
+
+.blog-row:hover .blog-row-img {
+  filter: grayscale(0%);
+}
+
+.blog-row-meta {
+  font-size: 0.7rem;
+  color: var(--olive-accent);
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.blog-row-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+  transition: color 0.25s ease;
+}
+
+.blog-row-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* PROYECTOS ESTILO DEMA */
+.dema-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.dema-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border-color);
+  transition: padding-left 0.25s ease;
+}
+
+.dema-item:hover {
+  padding-left: 1rem;
+}
+
+.dema-file-path {
+  font-size: 0.72rem;
+  color: var(--olive-accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+  word-break: break-all;
+}
+
+.dema-project-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.dema-project-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.dema-btn-more {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--olive-accent);
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+}
+
+/* FOOTER */
+.site-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .blog-row {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .dema-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.68rem;
+  }
+  .hero-cutout-img {
+    height: 68vh;
+  }
 }
