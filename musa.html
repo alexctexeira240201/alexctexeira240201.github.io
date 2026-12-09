@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUSA // ERA // ALEXCTEXEIRA</title>
+  <title>MUSA // ERA WEBDESIGN // ALEXCTEXEIRA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
       line-height: 1.04;
     }
 
-    /* BARRA SUPERIOR DE LA ERA */
+    /* BARRA SUPERIOR */
     .era-musa-bar {
       background-color: var(--musa-cream);
       border-bottom: 2.5px solid var(--musa-deep-purple);
@@ -105,12 +105,12 @@
       transform: translateY(-1px);
     }
 
-    /* PORTADA DIVIDIDA DE DISEÑO */
+    /* PORTADA DIVIDIDA */
     .hero-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-bottom: 3px solid var(--musa-deep-purple);
-      min-height: 410px;
+      min-height: 430px;
     }
     .hero-left {
       background-color: var(--musa-lilac-bg);
@@ -121,7 +121,7 @@
       justify-content: center;
       text-align: center;
       border-right: 3px solid var(--musa-deep-purple);
-      gap: 0.65rem;
+      gap: 0.7rem;
     }
     .hero-era-tag {
       display: inline-block;
@@ -136,7 +136,7 @@
     }
     .hero-main-heading {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-size: clamp(2.9rem, 6vw, 4.5rem);
       color: var(--musa-deep-purple);
       line-height: 0.96;
       text-transform: uppercase;
@@ -145,56 +145,38 @@
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-dark);
-      max-width: 380px;
+      max-width: 390px;
     }
 
+    /* VIDEO EN LOOP BLOQUEADO A LA DERECHA */
     .hero-right {
       position: relative;
-      background-color: #d6dee6;
-      min-height: 330px;
+      background-color: #1f1627;
+      min-height: 340px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
     }
-    .hero-slide-img {
+    .hero-loop-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .hero-video-shield {
       position: absolute;
       inset: 0;
-    }
-    .hero-slide-placeholder {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 1.5rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      font-size: 0.92rem;
-    }
-    .hero-dots {
-      position: absolute;
-      bottom: 0.85rem;
-      left: 1rem;
-      z-index: 6;
-      display: flex;
-      gap: 0.45rem;
-    }
-    .hero-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.5px solid #ffffff;
-      background: rgba(31, 22, 39, 0.35);
-      cursor: pointer;
-      padding: 0;
-    }
-    .hero-dot.is-active {
-      background: #ffffff;
+      z-index: 3;
+      pointer-events: auto;
+      background: transparent;
     }
 
-    /* FRANJA DE LEMA */
+    /* FRANJA DE SISTEMA VISUAL */
     .motto-strip {
       background-color: var(--musa-purple-mid);
       color: #ffffff;
@@ -204,7 +186,7 @@
     }
     .motto-strip-text {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+      font-size: clamp(1.25rem, 3vw, 1.85rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
@@ -212,7 +194,7 @@
       color: var(--musa-blue-light);
     }
 
-    /* VITRINA DE DIRECCIÓN DE ARTE Y EJES */
+    /* VITRINA DE COMPONENTES Y DIRECCIÓN DE ARTE */
     .design-showcase {
       max-width: 1020px;
       margin: 2.5rem auto;
@@ -222,7 +204,7 @@
     .showcase-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
       margin-bottom: 1.5rem;
@@ -233,76 +215,66 @@
     }
     .palette-swatches {
       display: flex;
-      gap: 0.45rem;
+      gap: 0.5rem;
       align-items: center;
     }
     .swatch-dot {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid var(--text-dark);
     }
 
-    .axes-grid {
+    .ui-cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.35rem;
     }
-    .axis-card {
+    .ui-spec-card {
       background: #ffffff;
       border-radius: 24px;
-      padding: 1.45rem;
+      padding: 1.5rem;
       border: 3px solid var(--musa-purple-mid);
       box-shadow: 0 6px 0 var(--musa-purple-mid);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
-    .axis-card.is-blue {
+    .ui-spec-card.is-blue {
       border-color: var(--musa-blue);
       box-shadow: 0 6px 0 var(--musa-blue);
     }
-    .axis-card.is-lilac {
+    .ui-spec-card.is-lilac {
       border-color: var(--musa-lilac);
       box-shadow: 0 6px 0 var(--musa-lilac);
     }
-    .axis-card h3 {
+    .ui-spec-card h3 {
       font-family: 'Anton', Impact, sans-serif;
       font-size: 1.3rem;
       color: var(--musa-deep-purple);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
       text-transform: uppercase;
     }
-    .axis-card.is-blue h3 {
+    .ui-spec-card.is-blue h3 {
       color: #4f669e;
     }
-    .axis-card.is-lilac h3 {
+    .ui-spec-card.is-lilac h3 {
       color: #8c56ab;
     }
-    .axis-desc {
+    .ui-spec-card p {
       font-size: 0.88rem;
       color: var(--text-muted);
     }
-    .axis-frame {
-      width: 100%;
-      height: 170px;
-      border-radius: 16px;
-      overflow: hidden;
+    .ui-token-pill {
+      align-self: flex-start;
       background-color: var(--musa-lilac-soft);
-      border: 2px solid rgba(74, 20, 92, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .axis-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      color: var(--musa-deep-purple);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(74, 20, 92, 0.2);
     }
 
     /* RESUMEN BREVE + BOTÓN CONOCE MUSA */
@@ -383,7 +355,7 @@
         border-right: none;
         border-bottom: 3px solid var(--musa-deep-purple);
       }
-      .axes-grid {
+      .ui-cards-grid {
         grid-template-columns: 1fr;
       }
       .era-musa-footer {
@@ -412,25 +384,37 @@
       <div class="hero-left">
         <span class="hero-era-tag">ERA MUSA · WEBDESIGN</span>
         <h1 class="hero-main-heading">MUSA</h1>
-        <p class="hero-left-sub">Sistema visual, cromática pastel y componentes creativos nacidos desde cero en este universo.</p>
+        <p class="hero-left-sub">Diseño de interfaz, cromática pastel de alto contraste y componentes hechos desde cero.</p>
       </div>
-      <div class="hero-right" id="musa-era-carousel">
-        <div class="hero-slide-placeholder" id="era-slide-ph">DIRECCIÓN DE ARTE MUSA</div>
-        <img id="era-slide-img" class="hero-slide-img" alt="MUSA visual" style="display: none;" />
-        <div class="hero-dots" id="era-dots"></div>
+
+      <!-- VIDEO DE 20-30S EN LOOP SIN CONTROLES NI INTERACCIÓN -->
+      <div class="hero-right" oncontextmenu="return false;">
+        <video
+          class="hero-loop-video"
+          src="multimedia/musa-webdesign.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          disablepictureinpicture
+          controlslist="nodownload nofullscreen noremoteplayback"
+          tabindex="-1"
+          aria-hidden="true"
+        ></video>
+        <div class="hero-video-shield" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- LEMA -->
+    <!-- FRANJA DE SISTEMA VISUAL -->
     <section class="motto-strip">
-      <div class="motto-strip-text">VIVIR LA FRATERNIDAD <span>A TRAVÉS DEL ARTE</span></div>
+      <div class="motto-strip-text">SPLIT LAYOUT · <span>SOMBRA SÓLIDA</span> · ANTON + INTER</div>
     </section>
 
-    <!-- VITRINA DE WEBDESIGN Y 3 EJES -->
+    <!-- VITRINA DE WEBDESIGN -->
     <section class="design-showcase">
       <div class="showcase-head">
-        <h2 class="display-title">LENGUAJE VISUAL Y EJES</h2>
-        <div class="palette-swatches" title="Paleta cromática MUSA">
+        <h2 class="display-title">SISTEMA VISUAL Y UI</h2>
+        <div class="palette-swatches" title="Paleta cromática">
           <span class="swatch-dot" style="background:#4a145c;"></span>
           <span class="swatch-dot" style="background:#d4a6e6;"></span>
           <span class="swatch-dot" style="background:#7d93c8;"></span>
@@ -438,29 +422,29 @@
         </div>
       </div>
 
-      <div class="axes-grid">
-        <article class="axis-card">
+      <div class="ui-cards-grid">
+        <article class="ui-spec-card">
           <div>
-            <h3>INTERVENCIONES CREATIVAS</h3>
-            <p class="axis-desc">Tarjetas con sombra sólida, tipografía condensada y dinámicas expresivas centradas en el bienestar emocional.</p>
+            <h3>TARJETAS Y SOMBRAS</h3>
+            <p>Bordes definidos de 3px con desplazamiento sólido inferior y esquinas redondeadas para dar profundidad sin difuminados.</p>
           </div>
-          <div class="axis-frame" id="era-eje-1">EJE 01 · ARTETERAPIA</div>
+          <span class="ui-token-pill">BORDER + SOLID SHADOW</span>
         </article>
 
-        <article class="axis-card is-blue">
+        <article class="ui-spec-card is-blue">
           <div>
-            <h3>EDUCACIÓN PARA LA SALUD</h3>
-            <p class="axis-desc">Acentos azul lavanda para convertir prevención y autocuidado en experiencias visuales claras y cercanas.</p>
+            <h3>JERARQUÍA TIPOGRÁFICA</h3>
+            <p>Titulares condensados en Anton para impacto visual directo combinados con Inter para lectura limpia en interfaces.</p>
           </div>
-          <div class="axis-frame" id="era-eje-2">EJE 02 · SALUD</div>
+          <span class="ui-token-pill">ANTON · INTER</span>
         </article>
 
-        <article class="axis-card is-lilac">
+        <article class="ui-spec-card is-lilac">
           <div>
-            <h3>BRIGADAS DE ARTETERAPIA</h3>
-            <p class="axis-desc">Fusión creativa llevada a espacios comunitarios y de cuidado con identidad lila y movimiento.</p>
+            <h3>RITMO CROMÁTICO</h3>
+            <p>Contraste entre crema suave de fondo, morado profundo en acentos principales y píldoras en lila, azul y verde.</p>
           </div>
-          <div class="axis-frame" id="era-eje-3">EJE 03 · BRIGADAS</div>
+          <span class="ui-token-pill">PALETA DE ERA</span>
         </article>
       </div>
     </section>
@@ -468,9 +452,9 @@
     <!-- RESUMEN BREVE + BOTÓN CONOCE MUSA -->
     <section class="musa-summary-band">
       <div class="musa-summary-box">
-        <h2>MUSA EN BREVE</h2>
+        <h2>MUSA EN RESUMEN</h2>
         <p>
-          Dentro de mis eras, MUSA representa la unión entre cuidado, educación para la salud y creación artística: un espacio estudiantil nacido en La Salle Bajío donde el arte acompaña procesos humanos y de bienestar.
+          MUSA es un proyecto estudiantil nacido en La Salle Bajío que une arte, cuidado y educación para la salud; aquí te muestro su lenguaje visual y diseño web.
         </p>
         <a href="https://lasallebjx.somosmusa.com.mx" target="_blank" rel="noopener" class="btn-conoce-musa">
           Conoce MUSA
@@ -484,67 +468,5 @@
     <a href="aviso-privacidad.html">Aviso de Privacidad</a>
   </footer>
 
-  <script type="module">
-    import { db } from "./firebase-config.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    let slides = [];
-    let idx = 0;
-
-    function renderSlide() {
-      const imgEl = document.getElementById("era-slide-img");
-      const phEl = document.getElementById("era-slide-ph");
-      const dotsEl = document.getElementById("era-dots");
-
-      if (!slides.length) return;
-      phEl.style.display = "none";
-      imgEl.src = slides[idx];
-      imgEl.style.display = "block";
-
-      dotsEl.innerHTML = slides.length > 1
-        ? slides.map((_, i) => `<button type="button" class="hero-dot ${i === idx ? "is-active" : ""}" data-d="${i}" aria-label="Slide ${i + 1}"></button>`).join("")
-        : "";
-
-      dotsEl.querySelectorAll("[data-d]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          idx = Number(btn.dataset.d);
-          renderSlide();
-        });
-      });
-    }
-
-    async function loadMusaEraVisuals() {
-      try {
-        const [projSnap, contSnap] = await Promise.all([
-          getDoc(doc(db, "settings", "musa_era")),
-          getDoc(doc(db, "settings", "sobremi"))
-        ]);
-        if (projSnap.exists()) {
-          const d = projSnap.data();
-          if (Array.isArray(d.slides) && d.slides.length) {
-            slides = d.slides.filter(Boolean);
-            renderSlide();
-            if (slides.length > 1) {
-              setInterval(() => {
-                idx = (idx + 1) % slides.length;
-                renderSlide();
-              }, 8000);
-            }
-          }
-          if (d.eje1) document.getElementById("era-eje-1").innerHTML = `<img src="${d.eje1}" alt="" />`;
-          if (d.eje2) document.getElementById("era-eje-2").innerHTML = `<img src="${d.eje2}" alt="" />`;
-          if (d.eje3) document.getElementById("era-eje-3").innerHTML = `<img src="${d.eje3}" alt="" />`;
-        }
-        if (contSnap.exists() && !slides.length && contSnap.data().fotoProyectos) {
-          slides = [contSnap.data().fotoProyectos];
-          renderSlide();
-        }
-      } catch (e) {
-        console.warn("Usando estilo base de era MUSA:", e);
-      }
-    }
-
-    loadMusaEraVisuals();
-  </script>
 </body>
 </html>
