@@ -169,7 +169,6 @@ a {
   background-color: var(--olive-intro);
 }
 
-/* Capa 1: Fondo */
 .hero-bg-img {
   position: absolute;
   inset: 0;
@@ -187,7 +186,6 @@ a {
   background: radial-gradient(circle, rgba(14, 15, 13, 0.05) 0%, rgba(14, 15, 13, 0.52) 100%);
 }
 
-/* Capa 2: Letras detrás de ti */
 .hero-big-title {
   position: relative;
   z-index: 2;
@@ -208,7 +206,6 @@ a {
   display: inline;
 }
 
-/* Capa 3: Tu silueta PNG delante de las letras */
 .hero-cutout-img {
   position: absolute;
   bottom: 0;
@@ -238,21 +235,19 @@ a {
 
 /* =========================================
    4. NUBES PEGADAS ARRIBA DEL BLOQUE NEGRO
-   (Sin pared negra recta: primero sube la nube,
-   y debajo de la nube empieza el fondo negro)
 ========================================= */
 .content-sheet {
   position: relative;
   z-index: 10;
-  margin-top: 86vh; /* Las nubes asoman en el 14% inferior al cargar */
+  margin-top: 86vh;
   background: transparent;
 }
 
 .sheet-clouds-cap {
   position: relative;
   width: 100%;
-  height: 45vh;
-  margin-top: -18vh;
+  height: 55vh;
+  margin-top: -32vh;
   pointer-events: none;
   z-index: 20;
   line-height: 0;
@@ -262,29 +257,22 @@ a {
   width: 100vw;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center bottom;
   display: block;
-  filter: brightness(1.35) contrast(1.1);
+  filter: brightness(1.4) contrast(1.15);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 85%, transparent 100%);
 }
 
-.sheet-clouds-cap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 65%, var(--bg-main) 100%);
-}
-
-/* Degradado de respaldo si aún no hay nube subida */
 .sheet-fallback-fade {
   width: 100%;
   height: 18vh;
   background: linear-gradient(to bottom, transparent 0%, var(--bg-main) 100%);
 }
 
-/* El fondo negro empieza AQUÍ, ya fundido con las nubes */
 .sheet-dark-body {
   background-color: var(--bg-main);
-  margin-top: -2px; /* Evita cualquier micro-línea de subpíxel */
+  margin-top: -2px;
 }
 
 main {
@@ -503,7 +491,8 @@ main {
     margin-top: 88vh;
   }
   .sheet-clouds-cap {
-    height: 26vh;
+    height: 36vh;
+    margin-top: -22vh;
   }
   .blog-row {
     grid-template-columns: 1fr;
