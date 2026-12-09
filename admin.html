@@ -222,16 +222,23 @@
 
       <!-- 2. PROYECTOS -->
       <section class="card admin-pane" id="pane-proyectos">
-        <h2 id="proj-form-heading">2. Nuevo Proyecto (Franja Verde)</h2>
+        <h2 id="proj-form-heading">2. Nuevo Proyecto (Era)</h2>
         <label>Título del proyecto</label>
-        <input type="text" id="proj-title" placeholder="Ej. Portal de Enfermería" />
+        <input type="text" id="proj-title" placeholder="Ej. MUSA" />
         <label>Descripción corta</label>
         <input type="text" id="proj-desc" placeholder="Qué es este proyecto..." />
-        <label>Link del botón "CONOCER.MÁS"</label>
-        <input type="url" id="proj-url" placeholder="https://alexctexeira.com.mx/portal-enfermeria.html" />
-        <label>Imagen del proyecto (opcional)</label>
+        <label>Link externo (opcional)</label>
+        <input type="url" id="proj-url" placeholder="https://..." />
+        <label>Etiquetas (separadas por coma, ej. Enfermería, Web, Arteterapia)</label>
+        <input type="text" id="proj-tags" placeholder="Ej. Enfermería, Web, Arteterapia" />
+        <label>Página de era (opcional, ej. musa.html)</label>
+        <input type="text" id="proj-era-page" placeholder="Ej. musa.html" />
+        <label>Imagen del proyecto (se aplica filtro granulado verde automáticamente)</label>
         <input type="file" id="proj-img-file" accept="image/*" />
-        <img id="proj-img-preview" class="preview-img" alt="Vista previa" />
+        <img id="proj-img-preview" class="preview-img" alt="Vista previa con filtro verde" />
+        <div>
+          <button type="button" id="btn-clear-proj-img" class="btn-danger" style="display:none; margin-right:8px;">Quitar imagen</button>
+        </div>
         <div>
           <button id="btn-save-proj">Guardar proyecto</button>
           <button id="btn-cancel-proj" class="btn-cancel" style="display:none;">Cancelar edición</button>
@@ -310,7 +317,7 @@
         </div>
         <p id="hero-msg" class="msg"></p>
       </section>
-      
+
       <!-- 4. SOBRE MÍ (CV) -->
       <section class="card admin-pane" id="pane-sobremi">
         <h2>4. Editar Sobre Mí (CV)</h2>
@@ -564,6 +571,65 @@
             canvas.height = img.height * scale;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/webp", quality));
+          };
+          img.onerror = reject;
+        };
+        reader.onerror = reject;
+      });
+    }
+
+    function applyGreenGrainFilter(file, maxWidth = 700, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (e) => {
+          const img = new Image();
+          img.src = e.target.result;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+
+            // Mapa de tonos verdes: oscuro (#0E0F0D) -> oliva (#3F4A33) -> claro (#B8C7A3)
+            const cDark = [14, 15, 13];
+            const cMid = [63, 74, 51];
+            const cLight = [184, 199, 163];
+
+            for (let i = 0; i < data.length; i += 4) {
+              let lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+              lum = Math.min(1, Math.max(0, (lum - 0.5) * 1.18 + 0.5));
+
+              const grain = (Math.random() - 0.5) * 0.14;
+              const t = Math.min(1, Math.max(0, lum + grain));
+
+              let r, g, b;
+              if (t < 0.5) {
+                const k = t / 0.5;
+                r = cDark[0] + (cMid[0] - cDark[0]) * k;
+                g = cDark[1] + (cMid[1] - cDark[1]) * k;
+                b = cDark[2] + (cMid[2] - cDark[2]) * k;
+              } else {
+                const k = (t - 0.5) / 0.5;
+                r = cMid[0] + (cLight[0] - cMid[0]) * k;
+                g = cMid[1] + (cLight[1] - cMid[1]) * k;
+                b = cMid[2] + (cLight[2] - cMid[2]) * k;
+              }
+
+              data[i] = r;
+              data[i + 1] = g;
+              data[i + 2] = b;
+            }
+
+            ctx.putImageData(imgData, 0, 0);
             resolve(canvas.toDataURL("image/webp", quality));
           };
           img.onerror = reject;
@@ -1441,13 +1507,31 @@
       renderInlinePreviews();
     });
 
+    function syncProjImgPreview() {
+      const prev = document.getElementById("proj-img-preview");
+      const clearBtn = document.getElementById("btn-clear-proj-img");
+      if (projImageBase64) {
+        prev.src = projImageBase64;
+        prev.style.display = "block";
+        clearBtn.style.display = "inline-block";
+      } else {
+        prev.src = "";
+        prev.style.display = "none";
+        clearBtn.style.display = "none";
+      }
+    }
+
     document.getElementById("proj-img-file").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      projImageBase64 = await compressImage(file, 600, 0.78);
-      const prev = document.getElementById("proj-img-preview");
-      prev.src = projImageBase64;
-      prev.style.display = "block";
+      projImageBase64 = await applyGreenGrainFilter(file, 700, 0.78);
+      syncProjImgPreview();
+    });
+
+    document.getElementById("btn-clear-proj-img").addEventListener("click", () => {
+      projImageBase64 = "";
+      document.getElementById("proj-img-file").value = "";
+      syncProjImgPreview();
     });
 
     document.getElementById("sm-foto-perfil-file").addEventListener("change", async (e) => {
@@ -1518,14 +1602,16 @@
     function resetProjForm() {
       editingProjId = null;
       projImageBase64 = "";
-      document.getElementById("proj-form-heading").textContent = "2. Nuevo Proyecto (Franja Verde)";
+      document.getElementById("proj-form-heading").textContent = "2. Nuevo Proyecto (Era)";
       document.getElementById("btn-save-proj").textContent = "Guardar proyecto";
       document.getElementById("btn-cancel-proj").style.display = "none";
       document.getElementById("proj-title").value = "";
       document.getElementById("proj-desc").value = "";
       document.getElementById("proj-url").value = "";
+      document.getElementById("proj-tags").value = "";
+      document.getElementById("proj-era-page").value = "";
       document.getElementById("proj-img-file").value = "";
-      document.getElementById("proj-img-preview").style.display = "none";
+      syncProjImgPreview();
     }
 
     document.getElementById("btn-cancel-post").addEventListener("click", resetPostForm);
@@ -1560,14 +1646,17 @@
       const title = document.getElementById("proj-title").value.trim();
       const description = document.getElementById("proj-desc").value.trim();
       const url = document.getElementById("proj-url").value.trim();
+      const tags = document.getElementById("proj-tags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const eraPage = document.getElementById("proj-era-page").value.trim();
       const msg = document.getElementById("proj-msg");
       if (!title) return (msg.textContent = "Ponle título al proyecto.");
 
+      const payload = { title, description, url, tags, eraPage, image: projImageBase64 };
       if (editingProjId) {
-        await updateDoc(doc(db, "projects", editingProjId), { title, description, url, image: projImageBase64 });
+        await updateDoc(doc(db, "projects", editingProjId), payload);
         msg.textContent = "Proyecto actualizado.";
       } else {
-        await addDoc(collection(db, "projects"), { title, description, url, image: projImageBase64, createdAt: serverTimestamp() });
+        await addDoc(collection(db, "projects"), { ...payload, createdAt: serverTimestamp() });
         msg.textContent = "Proyecto guardado.";
       }
       resetProjForm();
@@ -1623,7 +1712,7 @@
         postsCache[d.id] = d.data();
         return `
           <div class="item-row">
-            <span><strong>${d.data().title}</strong></span>
+            <span><strong>${esc(d.data().title)}</strong></span>
             <div class="item-actions">
               <button class="btn-edit" data-edit-col="posts" data-id="${d.id}">Editar</button>
               <button class="btn-danger" data-del-col="posts" data-id="${d.id}">Borrar</button>
@@ -1637,7 +1726,7 @@
         projsCache[d.id] = d.data();
         return `
           <div class="item-row">
-            <span><strong>${d.data().title}</strong></span>
+            <span><strong>${esc(d.data().title)}</strong>${d.data().eraPage ? ` <small style="color:var(--olive-text);">(${esc(d.data().eraPage)})</small>` : ""}</span>
             <div class="item-actions">
               <button class="btn-edit" data-edit-col="projects" data-id="${d.id}">Editar</button>
               <button class="btn-danger" data-del-col="projects" data-id="${d.id}">Borrar</button>
@@ -1675,9 +1764,9 @@
             document.getElementById("proj-title").value = pr.title || "";
             document.getElementById("proj-desc").value = pr.description || "";
             document.getElementById("proj-url").value = pr.url || "";
-            const prev = document.getElementById("proj-img-preview");
-            if (projImageBase64) { prev.src = projImageBase64; prev.style.display = "block"; }
-            else { prev.style.display = "none"; }
+            document.getElementById("proj-tags").value = Array.isArray(pr.tags) ? pr.tags.join(", ") : (pr.tags || "");
+            document.getElementById("proj-era-page").value = pr.eraPage || "";
+            syncProjImgPreview();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
         });
@@ -1733,7 +1822,7 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
-// ===== PORTADA PRINCIPAL (DOCUMENTOS DIVIDIDOS + MEDIDOR KB) =====
+    // ===== PORTADA PRINCIPAL (DOCUMENTOS DIVIDIDOS + MEDIDOR KB) =====
     let loaderImages = ["", "", ""];
     let heroBgBase64 = "";
     let heroCutoutBase64 = "";
@@ -1817,12 +1906,10 @@
       msg.textContent = "Guardando en Firestore...";
 
       try {
-        // Documento 1: Solo las 3 fotos rápidas del preloader
         await setDoc(doc(db, "settings", "preloader"), {
           images: loaderImages
         });
 
-        // Documento 2: Solo las 3 capas visuales (Fondo, Silueta, Nubes)
         await setDoc(doc(db, "settings", "hero"), {
           bgUrl: heroBgBase64,
           imageUrl: heroBgBase64,
@@ -1840,7 +1927,6 @@
 
     async function loadHeroAdmin() {
       try {
-        // Cargar preloader (con respaldo por si aún estaba en settings/hero)
         const preSnap = await getDoc(doc(db, "settings", "preloader"));
         const heroSnap = await getDoc(doc(db, "settings", "hero"));
 
