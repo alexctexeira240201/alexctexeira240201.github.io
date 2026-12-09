@@ -162,6 +162,7 @@
             <button type="button" class="admin-nav-tab active" data-tab="blog" data-label="Principal / Blog">1. Blog</button>
             <button type="button" class="admin-nav-tab" data-tab="proyectos" data-label="Principal / Proyectos">2. Proyectos</button>
             <button type="button" class="admin-nav-tab" data-tab="manifiesto" data-label="Principal / Manifiesto">3. Manifiesto</button>
+            <button type="button" class="admin-nav-tab" data-tab="hero" data-label="Principal / Portada (Hero)">0. Portada (Hero)</button>
             <button type="button" class="admin-nav-tab" data-tab="sobremi" data-label="Principal / Sobre Mí (CV)">4. Sobre Mí (CV)</button>
           </div>
         </div>
@@ -245,6 +246,21 @@
         <input type="text" id="man-sign" placeholder="— Mantendo a chama acesa." />
         <button id="btn-save-man">Actualizar manifiesto</button>
         <p id="man-msg" class="msg"></p>
+      </section>
+
+      <!-- PORTADA (HERO SCROLL HUMBE) -->
+      <section class="card admin-pane" id="pane-hero">
+        <h2>Portada Principal (Scroll Humbe)</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 12px;">
+          Sube la foto que se abre en medio de ALEXC / TEXEIRA al scrollear. De preferencia horizontal y con buena luz.
+        </p>
+        <label>Seleccionar foto</label>
+        <input type="file" id="hero-img-file" accept="image/*" />
+        <img id="hero-img-preview" class="preview-img" style="max-height: 220px;" alt="Vista previa Hero" />
+        <div>
+          <button id="btn-save-hero">Guardar Foto de Portada</button>
+        </div>
+        <p id="hero-msg" class="msg"></p>
       </section>
 
       <!-- 4. SOBRE MÍ (CV) -->
@@ -1669,6 +1685,44 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
+    // ===== PORTADA PRINCIPAL (HERO) =====
+    let heroImageBase64 = "";
+
+    document.getElementById("hero-img-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      heroImageBase64 = await compressImage(file, 1400, 0.8);
+      const prev = document.getElementById("hero-img-preview");
+      prev.src = heroImageBase64;
+      prev.style.display = "block";
+    });
+
+    document.getElementById("btn-save-hero").addEventListener("click", async () => {
+      const msg = document.getElementById("hero-msg");
+      if (!heroImageBase64) return (msg.textContent = "Elige una foto primero, güey.");
+      try {
+        await setDoc(doc(db, "settings", "hero"), { imageUrl: heroImageBase64 }, { merge: true });
+        msg.textContent = "✅ Foto de portada actualizada al cien.";
+      } catch (err) {
+        msg.classList.add("err");
+        msg.textContent = "Error al guardar: " + err.message;
+      }
+    });
+
+    async function loadHeroAdmin() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "hero"));
+        if (snap.exists() && snap.data().imageUrl) {
+          heroImageBase64 = snap.data().imageUrl;
+          const prev = document.getElementById("hero-img-preview");
+          prev.src = heroImageBase64;
+          prev.style.display = "block";
+        }
+      } catch (err) {
+        console.error("Error cargando hero:", err);
+      }
+    }
+    
     function refreshAll() {
       loadLists();
       loadManifestoAdmin();
@@ -1676,6 +1730,7 @@
       loadVoldsoyAdmin();
       loadStaffAdmin();
       loadOrdersAdmin();
+      loadHeroAdmin();
     }
   </script>
 </body>
