@@ -38,7 +38,7 @@ a {
 }
 
 /* =========================================
-   1. NAVEGACIÓN FLOTANTE
+   1. NAVEGACIÓN FLOTANTE MINIMALISTA
 ========================================= */
 .top-nav {
   position: fixed;
@@ -49,12 +49,12 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.4rem clamp(1.2rem, 4vw, 3rem);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  padding: 1.4rem clamp(1.5rem, 5vw, 4rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0;
-  transition: opacity 0.8s ease;
+  transition: opacity 0.9s ease;
 }
 
 .top-nav.visible {
@@ -63,17 +63,17 @@ a {
 
 .nav-brand {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
 }
 
 .nav-links {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.8rem;
 }
 
 .nav-links a {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 .nav-links a:hover,
@@ -83,7 +83,7 @@ a {
 }
 
 /* =========================================
-   2. INTRO AL [IMÁGENES] EX + ESCENARIO 3 CAPAS
+   2. INTRO AL [IMÁGENES] EX -> ZOOM LIMPIO
 ========================================= */
 .humbe-stage {
   position: fixed;
@@ -103,17 +103,17 @@ a {
   width: 100%;
   height: 100%;
   gap: 0;
-  transition: gap 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: gap 0.7s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .humbe-word {
   flex: 1;
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, 12vw, 10rem);
+  font-size: clamp(3.6rem, 11vw, 9.2rem);
   letter-spacing: 0.02em;
   line-height: 0.9;
   color: var(--text-main);
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
   user-select: none;
   white-space: nowrap;
 }
@@ -124,10 +124,10 @@ a {
 .humbe-box {
   flex-shrink: 0;
   width: 0;
-  height: clamp(130px, 26vh, 230px);
+  height: clamp(115px, 21vh, 185px);
   overflow: hidden;
-  transition: width 0.85s cubic-bezier(0.77, 0, 0.175, 1),
-              height 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: width 0.75s cubic-bezier(0.77, 0, 0.175, 1),
+              height 0.75s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .humbe-box img {
@@ -137,20 +137,23 @@ a {
   display: block;
 }
 
-/* Fase 1: Abre el cuadro en medio de AL y EX */
-.humbe-stage.step-open .humbe-row { gap: 18px; }
-.humbe-stage.step-open .humbe-box { width: clamp(220px, 34vw, 440px); }
+/* Fase 1: Cuadro compacto proporcional a AL y EX */
+.humbe-stage.step-open .humbe-row { gap: 16px; }
+.humbe-stage.step-open .humbe-box { width: clamp(190px, 26vw, 340px); }
 
-/* Fase 2: La imagen de fondo llena toda la pantalla */
+/* Fase 2: Expansión directa a pantalla completa sin brinco */
 .humbe-stage.step-expand .humbe-row { gap: 0; }
-.humbe-stage.step-expand .humbe-word { opacity: 0; }
+.humbe-stage.step-expand .humbe-word {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
 .humbe-stage.step-expand .humbe-box {
   width: 100vw;
   height: 100vh;
 }
 
 /* =========================================
-   3. CAPAS DE PORTADA: FONDO (1) -> LETRAS (2) -> TÚ EN PNG (3)
+   3. CAPAS DE PORTADA: FONDO -> LETRAS HUMO -> SILUETA DIFUMINADA
 ========================================= */
 .hero-layers {
   position: fixed;
@@ -169,69 +172,81 @@ a {
   opacity: 1;
 }
 
-/* Viñeta sutil para que resalte el texto */
+/* Viñeta atmosférica + neblina inferior que funde todo con el negro */
 .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(circle, rgba(14,15,13,0.1) 0%, rgba(14,15,13,0.68) 100%);
+  background:
+    linear-gradient(to top, var(--bg-main) 2%, rgba(14, 15, 13, 0.65) 24%, transparent 55%),
+    radial-gradient(circle, rgba(14, 15, 13, 0.08) 0%, rgba(14, 15, 13, 0.55) 100%);
 }
 
-/* CAPA 2: Letras gigantes detrás de ti */
+/* CAPA 2: Letras gigantes con degradado translúcido estilo Humbe */
 .hero-big-title {
   position: relative;
   z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 13.5vw, 12.5rem);
+  font-size: clamp(3.4rem, 12.5vw, 11.5rem);
   line-height: 0.9;
-  letter-spacing: 0.03em;
-  color: var(--text-main);
+  letter-spacing: 0.04em;
   text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
+  margin-top: -8vh;
+  background: linear-gradient(180deg, rgba(232, 229, 220, 0.92) 15%, rgba(232, 229, 220, 0.14) 95%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* CAPA 3: Tu silueta PNG recortada delante de las letras (tapando la C) */
+/* CAPA 3: Silueta PNG con máscara degradada abajo para cero cortes rectos */
 .hero-cutout-img {
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
-  height: 88vh;
+  height: 86vh;
   max-width: 95vw;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.65));
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 22%);
+  mask-image: linear-gradient(to top, transparent 0%, black 22%);
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.55));
 }
 
 .scroll-hint {
   position: absolute;
-  bottom: 1.8rem;
-  right: clamp(1.2rem, 4vw, 3rem);
+  bottom: 3.2rem;
+  right: clamp(1.5rem, 5vw, 4rem);
   z-index: 4;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  color: var(--text-main);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
 }
 
 /* =========================================
-   4. CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR
+   4. CONTENIDO FLOTANTE QUE ASOMA ABAJO
 ========================================= */
 .content-sheet {
   position: relative;
   z-index: 10;
-  margin-top: 100vh;
-  background-color: var(--bg-main);
-  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.9);
+  margin-top: 86vh; /* Se asoma desde abajo al cargar la portada */
+  padding-top: 6vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 15, 13, 0) 0%,
+    rgba(14, 15, 13, 0.92) 10vh,
+    var(--bg-main) 18vh
+  );
 }
 
 main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 6rem 1.5rem 5rem;
+  padding: 3rem 1.5rem 5rem;
 }
 
 .section-block {
