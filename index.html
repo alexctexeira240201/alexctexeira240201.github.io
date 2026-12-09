@@ -30,15 +30,17 @@
     </div>
   </div>
 
-  <!-- CAPA 2 Y 3: LETRAS ATRÁS + TU SILUETA PNG ADELANTE -->
+  <!-- CAPAS 2, 3 Y 4: LETRAS ATRÁS -> SILUETA PNG -> NUBES PNG ADELANTE -->
   <div id="hero-layers" class="hero-layers">
     <div class="hero-vignette"></div>
-    <h1 class="hero-big-title">ALEX C TEXEIRA</h1>
+    <h1 id="hero-title" class="hero-big-title">ALEX C TEXEIRA</h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
-    <span class="scroll-hint">SCROLL ↓</span>
+    <img id="hero-clouds" class="hero-clouds-img" src="" alt="" style="display: none;" />
+    <div id="hero-bottom-fade" class="hero-bottom-fade"></div>
+    <span id="scroll-hint" class="scroll-hint">SCROLL ↓</span>
   </div>
 
-  <!-- CONTENIDO QUE SUBE POR ENCIMA AL SCROLLEAR -->
+  <!-- CONTENIDO QUE SUBE ENCIMA AL SCROLLEAR -->
   <div class="content-sheet">
     <main>
       <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
@@ -103,16 +105,20 @@ Fique à vontade para explorar. O leste é para cima.</div>
     import { db } from "./firebase-config.js";
     import { collection, getDocs, query, orderBy, limit, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================
-    // ANIMACIÓN AUTOMÁTICA DE 3 FOTOS + 3 CAPAS
-    // =========================================
     const stage = document.getElementById("humbe-stage");
     const layers = document.getElementById("hero-layers");
     const nav = document.getElementById("top-nav");
     const heroImg = document.getElementById("hero-photo");
+    const heroTitle = document.getElementById("hero-title");
     const cutoutImg = document.getElementById("hero-cutout");
+    const cloudsImg = document.getElementById("hero-clouds");
+    const bottomFade = document.getElementById("hero-bottom-fade");
+    const scrollHint = document.getElementById("scroll-hint");
 
-    function playHumbeIntro(photos, cutoutUrl) {
+    // =========================================
+    // 1. INTRO AUTOMÁTICA (3 FOTOS -> 4 CAPAS)
+    // =========================================
+    function playHumbeIntro(photos, cutoutUrl, cloudsUrl) {
       const list = photos.filter(Boolean);
       const p1 = list[0] || heroImg.src;
       const p2 = list[1] || p1;
@@ -125,28 +131,64 @@ Fique à vontade para explorar. O leste é para cima.</div>
         cutoutImg.style.display = "block";
       }
 
+      if (cloudsUrl) {
+        cloudsImg.src = cloudsUrl;
+        cloudsImg.style.display = "block";
+        bottomFade.style.display = "none";
+      }
+
       // 0.35s: Abre el cuadro en medio de AL y EX con Foto 1
       setTimeout(() => stage.classList.add("step-open"), 350);
 
       // 1.45s: Corte a Foto 2
       setTimeout(() => { heroImg.src = p2; }, 1450);
 
-      // 2.35s: Corte a Foto 3 (tu fondo de nubes / paisaje)
+      // 2.35s: Corte a Foto 3 (fondo)
       setTimeout(() => { heroImg.src = p3; }, 2350);
 
       // 3.15s: Expande el fondo a pantalla completa
       setTimeout(() => stage.classList.add("step-expand"), 3150);
 
-      // 3.95s: Aparecen "ALEX C TEXEIRA" + tu silueta PNG delante + menú
+      // 3.95s: Aparecen Letras + Silueta PNG + Nubes PNG + Menú
       setTimeout(() => {
         layers.classList.add("visible");
         nav.classList.add("visible");
       }, 3950);
     }
 
+    // =========================================
+    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR
+    // =========================================
+    function updateHeroParallax() {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      if (y > vh * 1.2) return; // Optimización: no calcula si ya bajaste de la portada
+
+      scrollHint.style.opacity = y > 30 ? "0" : "0.75";
+
+      // Capa 1 (Fondo): baja muy lento
+      heroImg.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.06)`;
+
+      // Capa 2 (Letras): se hunden hacia abajo detrás de ti y de las nubes
+      heroTitle.style.transform = `translate3d(0, ${y * 0.52}px, 0)`;
+      heroTitle.style.opacity = `${Math.max(1 - y / (vh * 0.75), 0)}`;
+
+      // Capa 3 (Tú PNG): baja a velocidad intermedia dando efecto 3D
+      cutoutImg.style.transform = `translate3d(-50%, ${y * 0.28}px, 0)`;
+
+      // Capa 4 (Nubes PNG): suben cubriendo tus piernas y las letras
+      cloudsImg.style.transform = `translate3d(0, ${-y * 0.35}px, 0)`;
+    }
+
+    window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
+
+    // =========================================
+    // 3. FIREBASE (Portada, Manifiesto, Blog, Proyectos)
+    // =========================================
     async function loadHeroData() {
       let photos = [];
       let cutoutUrl = "";
+      let cloudsUrl = "";
       try {
         const snap = await getDoc(doc(db, "settings", "hero"));
         if (snap.exists()) {
@@ -157,17 +199,15 @@ Fique à vontade para explorar. O leste é para cima.</div>
             photos = [data.imageUrl];
           }
           if (data.cutoutUrl) cutoutUrl = data.cutoutUrl;
+          if (data.cloudsUrl) cloudsUrl = data.cloudsUrl;
         }
       } catch (err) {
         console.error("Error cargando hero:", err);
       } finally {
-        playHumbeIntro(photos, cutoutUrl);
+        playHumbeIntro(photos, cutoutUrl, cloudsUrl);
       }
     }
 
-    // =========================================
-    // FIREBASE (Manifiesto, Blog y Proyectos)
-    // =========================================
     function formatDemaPath(title) {
       const slug = (title || "proyecto")
         .normalize("NFD")
