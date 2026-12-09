@@ -157,7 +157,28 @@
       cutoutImg.style.transform = `translate3d(-50%, ${y * 0.14}px, 0)`;
     }
 
-    window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
+   function updateHeroParallax() {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      if (y > vh * 1.5) return;
+
+      scrollHint.style.opacity = y > 40 ? "0" : "0.75";
+
+      heroBg.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(1.06)`;
+      heroTitle.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
+      heroTitle.style.opacity = `${Math.max(1 - y / (vh * 1.05), 0)}`;
+      cutoutImg.style.transform = `translate3d(-50%, ${y * 0.14}px, 0)`;
+    }
+
+    function updateNavScrollBg() {
+      nav.classList.toggle("scrolled", window.scrollY > 10);
+    }
+
+    window.addEventListener("scroll", () => {
+      updateNavScrollBg();
+      requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+    updateNavScrollBg();
 
     async function loadHeroData() {
       let photos = [];
