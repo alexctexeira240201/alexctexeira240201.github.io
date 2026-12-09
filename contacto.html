@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTACTO // ALEXCTEXEIRA</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .subpage-nav {
+      opacity: 1;
+      position: sticky;
+      top: 0;
+      background: rgba(14, 15, 13, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .subpage-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--olive-accent);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .page-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .contact-channel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #141712;
+      border: 1px solid var(--border-color);
+      padding: 1.1rem 1.3rem;
+      margin: 2rem 0 2.5rem;
+      font-size: 0.84rem;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--olive-accent);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-ghost:hover {
+      background: var(--olive-accent);
+      color: var(--bg-main);
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive-accent);
+      margin-bottom: 0.45rem;
+    }
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      background: #131611;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 0.8rem 0.95rem;
+      outline: none;
+    }
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: var(--olive-accent);
+    }
+    .field-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    .btn-submit {
+      align-self: flex-start;
+      background: var(--olive-intro);
+      border: 1px solid var(--olive-accent);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.8rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-submit:hover {
+      background: var(--olive-accent);
+      color: var(--bg-main);
+    }
+    .status-line {
+      font-size: 0.8rem;
+      min-height: 1.2rem;
+    }
+    @media (max-width: 700px) {
+      .subpage-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.9rem 1rem;
+      }
+      .subpage-nav .nav-links {
+        gap: 1.1rem;
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-main);">
+
+  <nav class="top-nav subpage-nav">
+    <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
+    <div class="nav-links">
+      <a href="index.html">INICIO</a>
+      <a href="https://blog.alexctexeira.com.mx">BLOG</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="contacto.html" class="active">CONTACTO</a>
+    </div>
+  </nav>
+
+  <div class="subpage-wrap">
+    <p class="page-kicker">CANAL DIRECTO // TRANSMISIÓN</p>
+    <h1 class="page-heading">CONTACTO</h1>
+    <p style="font-size: 0.85rem; color: var(--text-muted);">
+      Para colaboraciones, proyectos, consultas o mensajes directos.
+    </p>
+
+    <div class="contact-channel">
+      <span>CORREO: <strong>contacto@alexctexeira.com.mx</strong></span>
+      <button type="button" id="btn-copy-mail" class="btn-ghost">COPIAR CORREO</button>
+    </div>
+
+    <form id="contact-form" class="contact-form">
+      <div class="field-group">
+        <label for="c-name">Nombre</label>
+        <input type="text" id="c-name" required placeholder="Tu nombre" />
+      </div>
+      <div class="field-group">
+        <label for="c-email">Correo de respuesta</label>
+        <input type="email" id="c-email" required placeholder="tu@correo.com" />
+      </div>
+      <div class="field-group">
+        <label for="c-subject">Asunto</label>
+        <input type="text" id="c-subject" required placeholder="Colaboración / Proyecto / Mensaje" />
+      </div>
+      <div class="field-group">
+        <label for="c-message">Mensaje</label>
+        <textarea id="c-message" required placeholder="Escribe aquí tu mensaje..."></textarea>
+      </div>
+      <button type="submit" id="btn-send" class="btn-submit">ENVIAR MENSAJE</button>
+      <p id="contact-status" class="status-line"></p>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <span>© ALEX C. TEXEIRA</span>
+    <span>MÉXICO — contacto@alexctexeira.com.mx</span>
+  </footer>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const copyBtn = document.getElementById("btn-copy-mail");
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText("contacto@alexctexeira.com.mx").then(() => {
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "¡COPIADO!";
+        setTimeout(() => (copyBtn.textContent = prev), 1500);
+      });
+    });
+
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("contact-status");
+    const sendBtn = document.getElementById("btn-send");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.style.color = "var(--olive-accent)";
+      statusEl.textContent = "Enviando mensaje...";
+      sendBtn.disabled = true;
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          name: document.getElementById("c-name").value.trim(),
+          email: document.getElementById("c-email").value.trim(),
+          subject: document.getElementById("c-subject").value.trim(),
+          message: document.getElementById("c-message").value.trim(),
+          read: false,
+          createdAt: serverTimestamp()
+        });
+        statusEl.style.color = "#8be08b";
+        statusEl.textContent = "Mensaje enviado correctamente.";
+        form.reset();
+      } catch (err) {
+        console.error("Error enviando mensaje:", err);
+        statusEl.style.color = "#ff6b6b";
+        statusEl.textContent = "No se pudo enviar el mensaje. Intenta de nuevo.";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
