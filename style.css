@@ -476,7 +476,7 @@ main {
     font-size: clamp(4.8rem, 22vw, 7.2rem);
     line-height: 0.86;
     white-space: normal;
-    margin-top: -16vh;
+    margin-top: -28vh;
   }
   .hero-big-title span {
     display: block;
@@ -487,8 +487,8 @@ main {
     max-width: none;
   }
   .hero-clouds-img {
-    height: 52vh;
-    bottom: 0;
+    height: 68vh;
+    bottom: -20vh;
   }
   /* Más recorrido de scroll para que no desaparezca de golpe */
   .content-sheet {
