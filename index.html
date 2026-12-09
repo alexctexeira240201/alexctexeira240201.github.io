@@ -210,14 +210,17 @@
         .replace(/^-+|-+$/g, "") || "proyecto";
     }
 
-    function eraHref(proj) {
+   function eraHref(proj) {
+      if (proj.url && /^https?:\/\//i.test(proj.url.trim())) {
+        return proj.url.trim();
+      }
       if (proj.eraPage) return proj.eraPage;
-      if (proj.url && (proj.url.startsWith("http") || proj.url.endsWith(".html"))) {
+      if (proj.url && proj.url.endsWith(".html")) {
         return proj.url;
       }
       return `${eraSlug(proj.title)}.html`;
     }
-
+    
     // =========================================
     // PROYECTOS EN FILA (4 EN PC, 1 EN MÓVIL)
     // =========================================
