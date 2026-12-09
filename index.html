@@ -33,7 +33,7 @@
   <!-- CAPAS 2, 3 Y 4: LETRAS ATRÁS -> SILUETA PNG -> NUBES PNG ADELANTE -->
   <div id="hero-layers" class="hero-layers">
     <div class="hero-vignette"></div>
-    <h1 id="hero-title" class="hero-big-title">ALEX C TEXEIRA</h1>
+    <h1 id="hero-title" class="hero-big-title"><span>ALEX C</span> <span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
     <img id="hero-clouds" class="hero-clouds-img" src="" alt="" style="display: none;" />
     <div id="hero-bottom-fade" class="hero-bottom-fade"></div>
@@ -137,19 +137,11 @@ Fique à vontade para explorar. O leste é para cima.</div>
         bottomFade.style.display = "none";
       }
 
-      // 0.35s: Abre el cuadro en medio de AL y EX con Foto 1
       setTimeout(() => stage.classList.add("step-open"), 350);
-
-      // 1.45s: Corte a Foto 2
       setTimeout(() => { heroImg.src = p2; }, 1450);
-
-      // 2.35s: Corte a Foto 3 (fondo)
       setTimeout(() => { heroImg.src = p3; }, 2350);
-
-      // 3.15s: Expande el fondo a pantalla completa
       setTimeout(() => stage.classList.add("step-expand"), 3150);
 
-      // 3.95s: Aparecen Letras + Silueta PNG + Nubes PNG + Menú
       setTimeout(() => {
         layers.classList.add("visible");
         nav.classList.add("visible");
@@ -157,27 +149,27 @@ Fique à vontade para explorar. O leste é para cima.</div>
     }
 
     // =========================================
-    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR
+    // 2. PARALLAX DE 4 CAPAS AL SCROLLEAR (SUAVE)
     // =========================================
     function updateHeroParallax() {
       const y = window.scrollY;
       const vh = window.innerHeight;
-      if (y > vh * 1.2) return; // Optimización: no calcula si ya bajaste de la portada
+      if (y > vh * 1.5) return;
 
-      scrollHint.style.opacity = y > 30 ? "0" : "0.75";
+      scrollHint.style.opacity = y > 40 ? "0" : "0.75";
 
-      // Capa 1 (Fondo): baja muy lento
-      heroImg.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(1.06)`;
+      // Capa 1 (Fondo): casi quieto
+      heroImg.style.transform = `translate3d(0, ${y * 0.08}px, 0) scale(1.06)`;
 
-      // Capa 2 (Letras): se hunden hacia abajo detrás de ti y de las nubes
-      heroTitle.style.transform = `translate3d(0, ${y * 0.52}px, 0)`;
-      heroTitle.style.opacity = `${Math.max(1 - y / (vh * 0.75), 0)}`;
+      // Capa 2 (Letras): se hunden lento para que luzca el recorrido en cel
+      heroTitle.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
+      heroTitle.style.opacity = `${Math.max(1 - y / (vh * 1.05), 0)}`;
 
-      // Capa 3 (Tú PNG): baja a velocidad intermedia dando efecto 3D
-      cutoutImg.style.transform = `translate3d(-50%, ${y * 0.28}px, 0)`;
+      // Capa 3 (Tú PNG): baja suave dando profundidad
+      cutoutImg.style.transform = `translate3d(-50%, ${y * 0.14}px, 0)`;
 
-      // Capa 4 (Nubes PNG): suben cubriendo tus piernas y las letras
-      cloudsImg.style.transform = `translate3d(0, ${-y * 0.35}px, 0)`;
+      // Capa 4 (Nubes PNG): suben envolviendo la escena
+      cloudsImg.style.transform = `translate3d(0, ${-y * 0.22}px, 0)`;
     }
 
     window.addEventListener("scroll", () => requestAnimationFrame(updateHeroParallax), { passive: true });
