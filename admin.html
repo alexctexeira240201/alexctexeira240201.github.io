@@ -248,17 +248,43 @@
         <p id="man-msg" class="msg"></p>
       </section>
 
-      <!-- PORTADA (HERO SCROLL HUMBE) -->
+  <!-- PORTADA (HERO 3 FOTOS + SILUETA PNG) -->
       <section class="card admin-pane" id="pane-hero">
-        <h2>Portada Principal (Scroll Humbe)</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 12px;">
-          Sube la foto que se abre en medio de ALEXC / TEXEIRA al scrollear. De preferencia horizontal y con buena luz.
+        <h2>0. Portada Principal (AL [Fotos] EX + Silueta PNG)</h2>
+        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
+          Fotos 1 y 2 flashean en el cuadro central. La Foto 3 es el fondo (ej. nubes) y la Foto 4 es tu silueta sin fondo (PNG) que tapa la C.
         </p>
-        <label>Seleccionar foto</label>
-        <input type="file" id="hero-img-file" accept="image/*" />
-        <img id="hero-img-preview" class="preview-img" style="max-height: 220px;" alt="Vista previa Hero" />
+
+        <div class="v-grid-2">
+          <div class="v-subcard">
+            <span class="v-subcard-title">FOTO 1 // FLASH INICIAL</span>
+            <input type="file" id="hero-file-1" accept="image/*" />
+            <img id="hero-prev-1" class="preview-img" style="max-height: 130px;" alt="Preview 1" />
+          </div>
+
+          <div class="v-subcard">
+            <span class="v-subcard-title">FOTO 2 // FLASH MEDIO</span>
+            <input type="file" id="hero-file-2" accept="image/*" />
+            <img id="hero-prev-2" class="preview-img" style="max-height: 130px;" alt="Preview 2" />
+          </div>
+        </div>
+
+        <div class="v-grid-2">
+          <div class="v-subcard">
+            <span class="v-subcard-title">FOTO 3 // FONDO FINAL (NUBES / PAISAJE)</span>
+            <input type="file" id="hero-file-3" accept="image/*" />
+            <img id="hero-prev-3" class="preview-img" style="max-height: 160px;" alt="Preview 3" />
+          </div>
+
+          <div class="v-subcard">
+            <span class="v-subcard-title">FOTO 4 // TU SILUETA PNG (SIN FONDO)</span>
+            <input type="file" id="hero-file-cutout" accept="image/png,image/webp" />
+            <img id="hero-prev-cutout" class="preview-img" style="max-height: 160px; background: #222;" alt="Preview Silueta" />
+          </div>
+        </div>
+
         <div>
-          <button id="btn-save-hero">Guardar Foto de Portada</button>
+          <button id="btn-save-hero">Guardar Portada Completa</button>
         </div>
         <p id="hero-msg" class="msg"></p>
       </section>
@@ -1685,38 +1711,78 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
-    // ===== PORTADA PRINCIPAL (HERO) =====
-    let heroImageBase64 = "";
+// ===== PORTADA PRINCIPAL (3 FOTOS + SILUETA PNG) =====
+    let heroImages = ["", "", ""];
+    let heroCutoutBase64 = "";
 
-    document.getElementById("hero-img-file").addEventListener("change", async (e) => {
+    function setupHeroInput(inputId, prevId, index, maxW, quality) {
+      document.getElementById(inputId).addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        heroImages[index] = await compressImage(file, maxW, quality);
+        const prev = document.getElementById(prevId);
+        prev.src = heroImages[index];
+        prev.style.display = "block";
+      });
+    }
+
+    setupHeroInput("hero-file-1", "hero-prev-1", 0, 750, 0.65);
+    setupHeroInput("hero-file-2", "hero-prev-2", 1, 750, 0.65);
+    setupHeroInput("hero-file-3", "hero-prev-3", 2, 1280, 0.72);
+
+    // WebP conserva transparencia y pesa mucho menos que PNG crudo
+    document.getElementById("hero-file-cutout").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroImageBase64 = await compressImage(file, 1400, 0.8);
-      const prev = document.getElementById("hero-img-preview");
-      prev.src = heroImageBase64;
+      heroCutoutBase64 = await compressImage(file, 1000, 0.85);
+      const prev = document.getElementById("hero-prev-cutout");
+      prev.src = heroCutoutBase64;
       prev.style.display = "block";
     });
 
     document.getElementById("btn-save-hero").addEventListener("click", async () => {
       const msg = document.getElementById("hero-msg");
-      if (!heroImageBase64) return (msg.textContent = "Elige una foto primero, güey.");
+      msg.classList.remove("err");
+      msg.textContent = "Guardando portada...";
+
       try {
-        await setDoc(doc(db, "settings", "hero"), { imageUrl: heroImageBase64 }, { merge: true });
-        msg.textContent = "✅ Foto de portada actualizada al cien.";
+        await setDoc(doc(db, "settings", "hero"), {
+          images: heroImages,
+          imageUrl: heroImages[2] || heroImages.find(Boolean) || "",
+          cutoutUrl: heroCutoutBase64
+        }, { merge: true });
+        msg.textContent = "✅ ¡Portada guardada! Ya quedó el efecto Fondo → Letras → Tú.";
       } catch (err) {
         msg.classList.add("err");
-        msg.textContent = "Error al guardar: " + err.message;
+        msg.textContent = "Error al guardar (revisa peso de fotos): " + err.message;
       }
     });
 
     async function loadHeroAdmin() {
       try {
         const snap = await getDoc(doc(db, "settings", "hero"));
-        if (snap.exists() && snap.data().imageUrl) {
-          heroImageBase64 = snap.data().imageUrl;
-          const prev = document.getElementById("hero-img-preview");
-          prev.src = heroImageBase64;
-          prev.style.display = "block";
+        if (!snap.exists()) return;
+        const data = snap.data();
+
+        if (Array.isArray(data.images)) {
+          heroImages = [data.images[0] || "", data.images[1] || "", data.images[2] || ""];
+        } else if (data.imageUrl) {
+          heroImages = ["", "", data.imageUrl];
+        }
+
+        heroImages.forEach((src, i) => {
+          if (src) {
+            const prev = document.getElementById(`hero-prev-${i + 1}`);
+            prev.src = src;
+            prev.style.display = "block";
+          }
+        });
+
+        if (data.cutoutUrl) {
+          heroCutoutBase64 = data.cutoutUrl;
+          const prevC = document.getElementById("hero-prev-cutout");
+          prevC.src = heroCutoutBase64;
+          prevC.style.display = "block";
         }
       } catch (err) {
         console.error("Error cargando hero:", err);
