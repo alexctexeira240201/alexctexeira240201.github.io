@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROYECTOS // ALEXCTEXEIRA</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .subpage-nav {
+      opacity: 1;
+      position: sticky;
+      top: 0;
+      background: rgba(14, 15, 13, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .subpage-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 5rem;
+    }
+    .page-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--olive-accent);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .page-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .page-lead {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 3rem;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 2rem;
+    }
+    .project-card {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 1.8rem;
+      align-items: center;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: padding-left 0.25s ease;
+    }
+    .project-card:hover {
+      padding-left: 0.8rem;
+    }
+    .project-card-img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      background: #151713;
+    }
+    @media (max-width: 760px) {
+      .project-card {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+      .project-card-img {
+        height: 180px;
+      }
+      .subpage-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.9rem 1rem;
+      }
+      .subpage-nav .nav-links {
+        gap: 1.1rem;
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: var(--bg-main);">
+
+  <nav class="top-nav subpage-nav">
+    <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
+    <div class="nav-links">
+      <a href="index.html">INICIO</a>
+      <a href="https://blog.alexctexeira.com.mx">BLOG</a>
+      <a href="proyectos.html" class="active">PROYECTOS</a>
+      <a href="contacto.html">CONTACTO</a>
+    </div>
+  </nav>
+
+  <div class="subpage-wrap">
+    <p class="page-kicker">ARCHIVO // EXPEDIENTES</p>
+    <h1 class="page-heading">PROYECTOS</h1>
+    <p class="page-lead">
+      Registro de desarrollos, iniciativas clínicas, plataformas y espacios creativos activos.
+    </p>
+
+    <div id="projects-all" class="dema-list">
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando expedientes...</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>© ALEX C. TEXEIRA</span>
+    <span>MÉXICO — contacto@alexctexeira.com.mx</span>
+  </footer>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    function formatDemaPath(title) {
+      const slug = (title || "proyecto")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ".")
+        .replace(/^\.+|\.+$/g, "");
+      return `alexctexeira_documentos_proyectos_${slug || "archivo"}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadAllProjects() {
+      const container = document.getElementById("projects-all");
+      try {
+        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        const projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        if (!projects.length) {
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No hay proyectos registrados todavía.</p>`;
+          return;
+        }
+
+        container.innerHTML = projects.map(proj => `
+          <article class="project-card">
+            ${proj.image
+              ? `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" class="project-card-img" />`
+              : `<div class="project-card-img" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.7rem;">SIN IMAGEN</div>`}
+            <div>
+              <div class="dema-file-path">${formatDemaPath(proj.title)}</div>
+              <h2 class="dema-project-title">${escapeHtml(proj.title)}</h2>
+              <p class="dema-project-desc">${escapeHtml(proj.description || "")}</p>
+            </div>
+            <div>
+              <a href="${escapeHtml(proj.url || "#")}" target="_blank" rel="noopener" class="dema-btn-more">CONOCER.MÁS</a>
+            </div>
+          </article>
+        `).join("");
+      } catch (err) {
+        console.error("Error cargando proyectos:", err);
+        container.innerHTML = `<p style="color: #ff6b6b; font-size: 0.85rem;">Error al cargar los proyectos.</p>`;
+      }
+    }
+
+    loadAllProjects();
+  </script>
+</body>
+</html>
