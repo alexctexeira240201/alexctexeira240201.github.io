@@ -1733,20 +1733,38 @@
       document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
-// ===== PORTADA PRINCIPAL (3 PRELOADER + 3 CAPAS INDEPENDIENTES) =====
+// ===== PORTADA PRINCIPAL (DOCUMENTOS DIVIDIDOS + MEDIDOR KB) =====
     let loaderImages = ["", "", ""];
     let heroBgBase64 = "";
     let heroCutoutBase64 = "";
     let heroCloudsBase64 = "";
 
+    function getBase64KB(str) {
+      if (!str) return 0;
+      return Math.round((str.length * 3) / 4 / 1024);
+    }
+
+    function updateHeroWeightUI() {
+      const msg = document.getElementById("hero-msg");
+      const loaderKB = loaderImages.reduce((acc, img) => acc + getBase64KB(img), 0);
+      const layersKB = getBase64KB(heroBgBase64) + getBase64KB(heroCutoutBase64) + getBase64KB(heroCloudsBase64);
+      msg.classList.remove("err");
+      msg.textContent = `Peso actual — Preloader: ${loaderKB} KB / 900 KB | Capas Portada: ${layersKB} KB / 900 KB`;
+      if (loaderKB > 900 || layersKB > 900) {
+        msg.classList.add("err");
+        msg.textContent += " ⚠️ Excede el límite seguro, baja la resolución de alguna foto.";
+      }
+    }
+
     function setupLoaderInput(inputId, prevId, index) {
       document.getElementById(inputId).addEventListener("change", async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        loaderImages[index] = await compressImage(file, 520, 0.55);
+        loaderImages[index] = await compressImage(file, 480, 0.52);
         const prev = document.getElementById(prevId);
         prev.src = loaderImages[index];
         prev.style.display = "block";
+        updateHeroWeightUI();
       });
     }
 
@@ -1757,28 +1775,31 @@
     document.getElementById("hero-file-bg").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroBgBase64 = await compressImage(file, 1050, 0.62);
+      heroBgBase64 = await compressImage(file, 960, 0.58);
       const prev = document.getElementById("hero-prev-bg");
       prev.src = heroBgBase64;
       prev.style.display = "block";
+      updateHeroWeightUI();
     });
 
     document.getElementById("hero-file-cutout").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroCutoutBase64 = await compressImage(file, 780, 0.72);
+      heroCutoutBase64 = await compressImage(file, 720, 0.68);
       const prev = document.getElementById("hero-prev-cutout");
       prev.src = heroCutoutBase64;
       prev.style.display = "block";
+      updateHeroWeightUI();
     });
 
     document.getElementById("hero-file-clouds").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      heroCloudsBase64 = await compressImage(file, 1000, 0.68);
+      heroCloudsBase64 = await compressImage(file, 900, 0.62);
       const prev = document.getElementById("hero-prev-clouds");
       prev.src = heroCloudsBase64;
       prev.style.display = "block";
+      updateHeroWeightUI();
     });
 
     document.getElementById("btn-clear-clouds").addEventListener("click", () => {
@@ -1787,37 +1808,48 @@
       prev.src = "";
       prev.style.display = "none";
       document.getElementById("hero-file-clouds").value = "";
+      updateHeroWeightUI();
     });
 
     document.getElementById("btn-save-hero").addEventListener("click", async () => {
       const msg = document.getElementById("hero-msg");
       msg.classList.remove("err");
-      msg.textContent = "Guardando preloader y capas...";
+      msg.textContent = "Guardando en Firestore...";
 
       try {
+        // Documento 1: Solo las 3 fotos rápidas del preloader
+        await setDoc(doc(db, "settings", "preloader"), {
+          images: loaderImages
+        });
+
+        // Documento 2: Solo las 3 capas visuales (Fondo, Silueta, Nubes)
         await setDoc(doc(db, "settings", "hero"), {
-          images: loaderImages,
           bgUrl: heroBgBase64,
           imageUrl: heroBgBase64,
           cutoutUrl: heroCutoutBase64,
           cloudsUrl: heroCloudsBase64
-        }, { merge: true });
-        msg.textContent = "✅ ¡Guardado! Las 3 fotos de carga y las capas de portada ya son independientes.";
+        });
+
+        const layersKB = getBase64KB(heroBgBase64) + getBase64KB(heroCutoutBase64) + getBase64KB(heroCloudsBase64);
+        msg.textContent = `✅ Guardado al cien (${layersKB} KB en capas). Nubes listas.`;
       } catch (err) {
         msg.classList.add("err");
-        msg.textContent = "Error al guardar (si pesaron mucho, intenta con fotos más ligeras): " + err.message;
+        msg.textContent = "❌ Error de Firestore: " + err.message;
       }
     });
 
     async function loadHeroAdmin() {
       try {
-        const snap = await getDoc(doc(db, "settings", "hero"));
-        if (!snap.exists()) return;
-        const data = snap.data();
+        // Cargar preloader (con respaldo por si aún estaba en settings/hero)
+        const preSnap = await getDoc(doc(db, "settings", "preloader"));
+        const heroSnap = await getDoc(doc(db, "settings", "hero"));
 
-        if (Array.isArray(data.images)) {
-          loaderImages = [data.images[0] || "", data.images[1] || "", data.images[2] || ""];
+        if (preSnap.exists() && Array.isArray(preSnap.data().images)) {
+          loaderImages = [preSnap.data().images[0] || "", preSnap.data().images[1] || "", preSnap.data().images[2] || ""];
+        } else if (heroSnap.exists() && Array.isArray(heroSnap.data().images)) {
+          loaderImages = [heroSnap.data().images[0] || "", heroSnap.data().images[1] || "", heroSnap.data().images[2] || ""];
         }
+
         loaderImages.forEach((src, i) => {
           if (src) {
             const prev = document.getElementById(`loader-prev-${i + 1}`);
@@ -1826,27 +1858,29 @@
           }
         });
 
-        const bg = data.bgUrl || data.imageUrl || "";
-        if (bg) {
-          heroBgBase64 = bg;
-          const prevBg = document.getElementById("hero-prev-bg");
-          prevBg.src = bg;
-          prevBg.style.display = "block";
+        if (heroSnap.exists()) {
+          const data = heroSnap.data();
+          const bg = data.bgUrl || data.imageUrl || "";
+          if (bg) {
+            heroBgBase64 = bg;
+            const prevBg = document.getElementById("hero-prev-bg");
+            prevBg.src = bg;
+            prevBg.style.display = "block";
+          }
+          if (data.cutoutUrl) {
+            heroCutoutBase64 = data.cutoutUrl;
+            const prevC = document.getElementById("hero-prev-cutout");
+            prevC.src = heroCutoutBase64;
+            prevC.style.display = "block";
+          }
+          if (data.cloudsUrl) {
+            heroCloudsBase64 = data.cloudsUrl;
+            const prevCl = document.getElementById("hero-prev-clouds");
+            prevCl.src = heroCloudsBase64;
+            prevCl.style.display = "block";
+          }
         }
-
-        if (data.cutoutUrl) {
-          heroCutoutBase64 = data.cutoutUrl;
-          const prevC = document.getElementById("hero-prev-cutout");
-          prevC.src = heroCutoutBase64;
-          prevC.style.display = "block";
-        }
-
-        if (data.cloudsUrl) {
-          heroCloudsBase64 = data.cloudsUrl;
-          const prevCl = document.getElementById("hero-prev-clouds");
-          prevCl.src = heroCloudsBase64;
-          prevCl.style.display = "block";
-        }
+        updateHeroWeightUI();
       } catch (err) {
         console.error("Error cargando hero:", err);
       }
