@@ -9,7 +9,7 @@
 <body>
 
   <!-- NAVEGACIÓN FLOTANTE -->
-  <nav class="top-nav">
+<nav id="top-nav" class="top-nav">
     <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
     <div class="nav-links">
       <a href="index.html" class="active">INICIO</a>
@@ -19,21 +19,27 @@
     </div>
   </nav>
 
-  <!-- HERO SCROLL ESTILO HUMBE (VERDE OLIVO -> TU FOTO) -->
-  <section id="scroll-hero" class="scroll-hero">
-    <div class="scroll-sticky">
-      <div id="humbe-row" class="humbe-row">
-        <span id="word-left" class="humbe-word">ALEXC</span>
-        <div id="photo-wrap" class="humbe-photo-wrap">
-          <img id="hero-photo" src="img/mi-foto.jpg" alt="Alex C. Texeira" />
-        </div>
-        <span id="word-right" class="humbe-word">TEXEIRA</span>
+  <!-- ESCENARIO FIJO (INTRO + PORTADA) -->
+  <div id="humbe-stage" class="humbe-stage">
+    <div class="humbe-row">
+      <span class="humbe-word">ALEXC</span>
+      <div class="humbe-box">
+        <img id="hero-photo" src="img/mi-foto.jpg" alt="Alex C. Texeira" />
       </div>
-      <span id="scroll-hint" class="scroll-hint">DESLIZA ↓</span>
+      <span class="humbe-word">TEXEIRA</span>
     </div>
-  </section>
+  </div>
 
-  <main>
+  <!-- TÍTULO GIGANTE SOBRE LA PORTADA -->
+  <div id="hero-overlay" class="hero-overlay">
+    <h1 class="hero-big-title">ALEXCTEXEIRA</h1>
+    <span class="scroll-hint">SCROLL ↓</span>
+  </div>
+
+  <!-- CONTENIDO QUE SUBE POR ENCIMA AL SCROLLEAR -->
+  <div class="content-sheet">
+    <main>
+      
     <!-- 1. MANIFIESTO LIBRE ESTILO DMAORG -->
     <section class="manifesto-section">
       <div class="manifesto-container">
