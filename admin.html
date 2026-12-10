@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ADMIN // ALEXCTEXEIRA</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <style>
     :root {
       --olive-text: #8fa876;
@@ -12,14 +12,13 @@
       --olive-dark: #223514;
     }
     .admin-wrap { max-width: 960px; margin: 40px auto; padding: 0 20px 80px; }
-    .card { background: #111; border: 1px solid #2c3b1e; border-radius: 14px; padding: 24px; margin-bottom: 28px; }
-    .card h2 { font-size: 1.3rem; color: var(--olive-text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
-    .card h3 { font-size: 1rem; color: #fce300; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); border-bottom: 1px solid #262626; padding-bottom: 6px; }
-    label { display: block; font-family: var(--font-mono); font-size: 0.82rem; color: #bbb; margin: 12px 0 6px; }
-    input, textarea, select { width: 100%; background: #070707; border: 1px solid #333; color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--font-display); font-size: 0.95rem; box-sizing: border-box; }
-    textarea { min-height: 110px; resize: vertical; font-family: var(--font-mono); font-size: 0.86rem; }
-    select { font-family: var(--font-mono); font-size: 0.86rem; }
-    button { background: var(--olive-mid); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 14px; }
+    .card { background: #111; border: 2px solid #2c3b1e; border-radius: 14px; padding: 24px; margin-bottom: 28px; }
+    .card h2 { font-size: 1.3rem; color: var(--olive-text); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; }
+    .card h3 { font-size: 0.98rem; color: #fce300; margin: 22px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; font-family: var(--font-sans); font-weight: 800; border-bottom: 2px solid #262626; padding-bottom: 6px; }
+    label { display: block; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: #bbb; margin: 12px 0 6px; }
+    input, textarea, select { width: 100%; background: #070707; border: 2px solid #333; color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--font-sans); font-size: 0.92rem; box-sizing: border-box; }
+    textarea { min-height: 110px; resize: vertical; font-size: 0.88rem; }
+    button { background: var(--olive-mid); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-family: var(--font-sans); font-weight: 700; cursor: pointer; margin-top: 14px; }
     button:hover { background: #617d44; }
     .btn-edit { background: #2c4c7c; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; }
     .btn-edit:hover { background: #3b639e; }
@@ -29,99 +28,100 @@
     .btn-danger:hover { background: #a12c2c; }
     .btn-success { background: #1e6b35; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; color: #fff; }
     .btn-success:hover { background: #288c46; }
-    .btn-gold { background: #fce300; color: #0a0a0a; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; font-family: var(--font-mono); }
+    .btn-gold { background: #fce300; color: #0a0a0a; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; }
     .btn-gold:hover { background: #ffe94d; }
-    .btn-inline { background: #223514; border: 1px solid #4e6536; padding: 7px 14px; font-size: 0.8rem; margin: 6px 0 8px; font-family: var(--font-mono); }
+    .btn-inline { background: #223514; border: 2px solid #4e6536; padding: 7px 14px; font-size: 0.8rem; margin: 6px 0 8px; }
     .item-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
     .item-row { display: flex; justify-content: space-between; align-items: center; background: #191919; padding: 10px 14px; border-radius: 8px; gap: 12px; flex-wrap: wrap; }
     .item-row span { font-size: 0.9rem; }
     .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .thumbs-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .thumb-item { position: relative; width: 96px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid #444; }
+    .thumb-item { position: relative; width: 96px; height: 72px; border-radius: 8px; overflow: hidden; border: 2px solid #444; }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-del { position: absolute; top: 3px; right: 3px; background: rgba(180,20,20,0.9); color: #fff; border: none; width: 20px; height: 20px; border-radius: 50%; font-size: 0.72rem; cursor: pointer; margin: 0; padding: 0; line-height: 20px; }
-    .thumb-badge { position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.65rem; padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); }
+    .thumb-badge { position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.75); color: #fff; font-size: 0.65rem; padding: 1px 5px; border-radius: 4px; }
     .preview-img { max-height: 120px; border-radius: 8px; margin-top: 10px; display: none; }
     .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
     .admin-nav-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; align-items: center; }
     .admin-dropdown { position: relative; display: inline-block; }
-    .admin-dropdown-btn { background: #181818; border: 1px solid #333; color: #ddd; padding: 10px 16px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; margin-top: 0; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
+    .admin-dropdown-btn { background: #181818; border: 2px solid #333; color: #ddd; padding: 10px 16px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.4px; cursor: pointer; margin-top: 0; display: inline-flex; align-items: center; gap: 8px; text-transform: uppercase; }
     .admin-dropdown-btn:hover { border-color: #617d44; color: #fff; background: #202020; }
     .admin-dropdown.has-active .admin-dropdown-btn { background: var(--olive-dark); border-color: #fce300; color: #fce300; }
     .admin-dropdown-caret { font-size: 0.7rem; opacity: 0.8; transition: transform 0.18s ease; }
     .admin-dropdown.open .admin-dropdown-caret { transform: rotate(180deg); }
-    .admin-dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 225px; background: #121212; border: 1px solid #333; border-radius: 10px; padding: 6px; box-shadow: 0 14px 32px rgba(0,0,0,0.65); display: none; flex-direction: column; gap: 4px; z-index: 200; }
+    .admin-dropdown-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px; background: #121212; border: 2px solid #333; border-radius: 10px; padding: 6px; box-shadow: 0 14px 32px rgba(0,0,0,0.65); display: none; flex-direction: column; gap: 4px; z-index: 200; }
     .admin-dropdown.open .admin-dropdown-menu { display: flex; }
-    .admin-nav-tab { background: transparent; border: 1px solid transparent; color: #ccc; padding: 9px 12px; border-radius: 7px; font-family: var(--font-mono); font-size: 0.8rem; cursor: pointer; margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; }
+    .admin-nav-tab { background: transparent; border: 1px solid transparent; color: #ccc; padding: 9px 12px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; }
     .admin-nav-tab:hover { background: #1e1e1e; color: #fff; }
     .admin-nav-tab.active { background: #223514; border-color: #fce300; color: #fce300; }
-    .admin-active-indicator { font-family: var(--font-mono); font-size: 0.76rem; color: #888; margin-left: auto; }
+    .admin-active-indicator { font-size: 0.78rem; color: #888; margin-left: auto; }
     .admin-active-indicator strong { color: #fce300; }
     .tab-badge { background: #e1251b; color: #fff; font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; font-weight: 700; display: none; }
     .tab-badge.show { display: inline-block; }
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
-    .msg { font-family: var(--font-mono); font-size: 0.85rem; color: #8be08b; margin-top: 10px; }
+    .msg { font-size: 0.85rem; font-weight: 600; color: #8be08b; margin-top: 10px; }
     .err { color: #ff6b6b; }
+    .hint-box { background: #161b12; border: 2px solid #2e3d21; border-radius: 8px; padding: 10px 14px; font-size: 0.8rem; color: #b7c9a6; margin-bottom: 14px; line-height: 1.5; }
 
-    /* Estilos específicos del editor Vøldsøy */
+    /* Subcards reutilizables */
     .v-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .v-subcard { background: #171717; border: 1px solid #2e2e2e; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    .v-subcard { background: #171717; border: 2px solid #2e2e2e; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
     .v-subcard-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
-    .v-subcard-title { font-family: var(--font-mono); font-size: 0.85rem; color: #fce300; font-weight: 700; }
-    .v-btn-add { background: #1f2e12; border: 1px dashed #617d44; color: #d8f3b8; font-family: var(--font-mono); font-size: 0.8rem; padding: 8px 14px; margin-top: 4px; }
+    .v-subcard-title { font-size: 0.85rem; color: #fce300; font-weight: 800; }
+    .v-btn-add { background: #1f2e12; border: 2px dashed #617d44; color: #d8f3b8; font-size: 0.82rem; padding: 8px 14px; margin-top: 4px; }
     .v-btn-add:hover { background: #2d441b; }
-    .v-save-bar { position: sticky; bottom: 14px; background: rgba(12,12,12,0.95); border: 1px solid #fce300; border-radius: 12px; padding: 14px 18px; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; backdrop-filter: blur(8px); }
-    .v-save-bar button { margin-top: 0; background: #fce300; color: #0a0a0a; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.5px; }
+    .v-save-bar { position: sticky; bottom: 14px; background: rgba(12,12,12,0.95); border: 2px solid #fce300; border-radius: 12px; padding: 14px 18px; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; backdrop-filter: blur(8px); z-index: 50; }
+    .v-save-bar button { margin-top: 0; background: #fce300; color: #0a0a0a; text-transform: uppercase; letter-spacing: 0.4px; }
     .v-save-bar button:hover { background: #ffe94d; }
 
     /* Toggle Switch Pop-up */
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #141414; border: 1px solid #333; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; flex-wrap: wrap; }
-    .toggle-label { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; font-family: var(--font-mono); font-size: 0.88rem; color: #fff; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #141414; border: 2px solid #333; border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toggle-label { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; font-size: 0.88rem; color: #fff; }
     .toggle-label input[type="checkbox"] { width: 20px; height: 20px; accent-color: #fce300; cursor: pointer; }
     .preset-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
-    .btn-preset { background: #202020; border: 1px solid #3b3b3b; color: #ddd; font-family: var(--font-mono); font-size: 0.75rem; padding: 6px 10px; margin-top: 0; }
+    .btn-preset { background: #202020; border: 2px solid #3b3b3b; color: #ddd; font-size: 0.76rem; padding: 6px 10px; margin-top: 0; }
     .btn-preset:hover { border-color: #fce300; color: #fce300; background: #262626; }
 
     /* Paneles Staff y Rangos */
     .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; justify-content: space-between; }
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filter-btn { background: #181818; border: 1px solid #333; color: #bbb; font-family: var(--font-mono); font-size: 0.75rem; padding: 6px 12px; margin-top: 0; }
+    .filter-btn { background: #181818; border: 2px solid #333; color: #bbb; font-size: 0.76rem; padding: 6px 12px; margin-top: 0; }
     .filter-btn.active { background: #2c3b1e; border-color: #fce300; color: #fce300; }
 
-    .req-card { background: #161616; border: 1px solid #2c2c2c; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .req-card { background: #161616; border: 2px solid #2c2c2c; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
     .req-card.status-aceptado { border-color: #2c5e35; }
     .req-card.status-grace { border-color: #d97706; }
-    .req-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid #242424; padding-bottom: 10px; }
-    .req-title { font-size: 1.05rem; font-weight: 700; color: #fff; }
-    .req-sub { font-family: var(--font-mono); font-size: 0.76rem; color: #999; margin-top: 3px; }
-    .pill { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .req-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 2px solid #242424; padding-bottom: 10px; }
+    .req-title { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .req-sub { font-size: 0.78rem; color: #999; margin-top: 3px; }
+    .pill { display: inline-block; font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.4px; }
     .pill-pending { background: rgba(252, 227, 0, 0.15); color: #fce300; border: 1px solid rgba(252, 227, 0, 0.4); }
     .pill-active { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
     .pill-grace { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); }
     .pill-perm { background: rgba(125, 211, 252, 0.16); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.45); }
     .pill-platform { background: #252525; color: #ddd; border: 1px solid #3a3a3a; }
 
-    .req-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.8rem; }
+    .req-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; font-size: 0.82rem; }
     .req-meta-box { background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 8px 10px; }
     .req-meta-box small { display: block; color: #777; font-size: 0.68rem; text-transform: uppercase; margin-bottom: 2px; }
     .req-meta-box strong { color: #f0efe9; word-break: break-all; }
 
     .req-text-box { background: #0d0d0d; border: 1px solid #222; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; color: #ddd; white-space: pre-wrap; margin-bottom: 12px; line-height: 1.5; }
-    .receipt-thumb { max-width: 200px; max-height: 150px; border-radius: 8px; border: 1px solid #444; cursor: zoom-in; display: block; margin-top: 6px; object-fit: cover; }
+    .receipt-thumb { max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #444; cursor: zoom-in; display: block; margin-top: 6px; object-fit: cover; }
 
-    .cmd-box { background: #090d07; border: 1px solid #365314; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
-    .cmd-box-title { font-family: var(--font-mono); font-size: 0.74rem; color: #bef264; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 700; }
+    .cmd-box { background: #090d07; border: 2px solid #365314; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .cmd-box-title { font-size: 0.76rem; color: #bef264; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; font-weight: 800; }
     .cmd-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #050505; border: 1px solid #222; border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; flex-wrap: wrap; }
-    .cmd-row code { font-family: var(--font-mono); font-size: 0.8rem; color: #fce300; word-break: break-all; }
-    .btn-copy-cmd { background: #222; border: 1px solid #444; color: #fff; font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 9px; margin-top: 0; }
+    .cmd-row code { font-size: 0.82rem; color: #fce300; word-break: break-all; }
+    .btn-copy-cmd { background: #222; border: 1px solid #444; color: #fff; font-size: 0.72rem; padding: 4px 9px; margin-top: 0; }
     .btn-copy-cmd:hover { border-color: #fce300; color: #fce300; background: #2a2a2a; }
 
     /* Modal visor de captura */
     .img-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
     .img-modal-backdrop.open { display: flex; }
     .img-modal-backdrop img { max-width: 92vw; max-height: 88vh; border-radius: 10px; border: 2px solid #fce300; }
-    .img-modal-close { position: fixed; top: 18px; right: 24px; background: #e1251b; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-family: var(--font-mono); cursor: pointer; margin: 0; }
+    .img-modal-close { position: fixed; top: 18px; right: 24px; background: #e1251b; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin: 0; }
   </style>
 </head>
 <body>
@@ -135,7 +135,7 @@
   <div class="admin-wrap">
     <!-- LOGIN -->
     <div id="login-box" class="card">
-      <h2>Acceso Restringido // DMA</h2>
+      <h2>Acceso Restringido // ALEXCTEXEIRA</h2>
       <label>Correo autorizado</label>
       <input type="email" id="login-email" value="contacto@alexctexeira.com.mx" />
       <label>Contraseña</label>
@@ -147,11 +147,11 @@
     <!-- PANEL ADMIN -->
     <div id="admin-panel" style="display: none;">
       <div class="topbar">
-        <h1 style="font-size: 1.5rem;">PANEL // ALEXCTEXEIRA</h1>
+        <h1 style="font-size: 1.5rem; font-weight: 900;">PANEL // ALEXCTEXEIRA</h1>
         <div>
-          <a href="index.html" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-family: var(--font-mono);">Index ↗</a>
-          <a href="sobre-mi.html" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-family: var(--font-mono);">Sobre Mí ↗</a>
-          <a href="voldsoy_servidor_minecraft.html" target="_blank" style="margin-right: 16px; color: #fce300; font-family: var(--font-mono);">Vøldsøy ↗</a>
+          <a href="index.html" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-weight: 700;">Index ↗</a>
+          <a href="https://blog.alexctexeira.com.mx" target="_blank" style="margin-right: 12px; color: var(--olive-text); font-weight: 700;">Blog ↗</a>
+          <a href="voldsoy_servidor_minecraft.html" target="_blank" style="margin-right: 16px; color: #fce300; font-weight: 700;">Vøldsøy ↗</a>
           <button id="btn-logout" class="btn-danger">Salir</button>
         </div>
       </div>
@@ -160,15 +160,14 @@
       <div class="admin-nav-tabs">
         <div class="admin-dropdown has-active" data-group="principal">
           <button type="button" class="admin-dropdown-btn">
-            <span>Principal</span>
+            <span>Principal (Home &amp; Blog)</span>
             <span class="admin-dropdown-caret">▼</span>
           </button>
           <div class="admin-dropdown-menu">
-            <button type="button" class="admin-nav-tab active" data-tab="blog" data-label="Principal / Blog">1. Blog</button>
-            <button type="button" class="admin-nav-tab" data-tab="proyectos" data-label="Principal / Proyectos">2. Proyectos</button>
-            <button type="button" class="admin-nav-tab" data-tab="manifiesto" data-label="Principal / Manifiesto">3. Manifiesto</button>
-            <button type="button" class="admin-nav-tab" data-tab="hero" data-label="Principal / Portada (Hero)">0. Portada (Hero)</button>
-            <button type="button" class="admin-nav-tab" data-tab="sobremi" data-label="Principal / Sobre Mí (CV)">4. Sobre Mí (CV)</button>
+            <button type="button" class="admin-nav-tab active" data-tab="sobremi" data-label="Principal / Perfil & CV">1. Perfil &amp; CV (Home)</button>
+            <button type="button" class="admin-nav-tab" data-tab="proyectos" data-label="Principal / Proyectos">2. Proyectos (Máx. 4)</button>
+            <button type="button" class="admin-nav-tab" data-tab="blog" data-label="Principal / Blog">3. Publicaciones (Blog)</button>
+            <button type="button" class="admin-nav-tab" data-tab="hero" data-label="Principal / Portada (Hero)">4. Portada (Preloader + Hero)</button>
           </div>
         </div>
 
@@ -191,18 +190,97 @@
           </div>
         </div>
 
-        <span class="admin-active-indicator">Sección: <strong id="active-section-label">Principal / Blog</strong></span>
+        <span class="admin-active-indicator">Sección: <strong id="active-section-label">Principal / Perfil &amp; CV</strong></span>
       </div>
 
-      <!-- 1. BLOG -->
-      <section class="card admin-pane active" id="pane-blog">
-        <h2 id="blog-form-heading">1. Nueva Entrada de Blog</h2>
+      <!-- 1. PERFIL & CV INTERACTIVO (HOME) -->
+      <section class="card admin-pane active" id="pane-sobremi">
+        <h2>1. Perfil &amp; Trayectoria (CV en Home)</h2>
+        <div class="hint-box">
+          Todo lo que edites aquí aparece directo en la sección <strong>Perfil</strong> de tu página principal. En el Home se muestran <strong>máximo 2 tracks</strong> por categoría con paginación <code>&lt;&lt; - &gt;&gt;</code>. Si dejas vacío alguno de los enlaces de PDF, ese botón se oculta automáticamente.
+        </div>
+
+        <h3>A. Identidad y Enlaces de CV</h3>
+        <label>Titular Principal (en mayúsculas)</label>
+        <input type="text" id="sm-headline" placeholder="ENFERMERO EN FORMACIÓN. DISEÑADOR WEB. VOZ EN EL ESCENARIO." />
+
+        <label>Párrafo Introductorio (Bio corta debajo del titular)</label>
+        <textarea id="sm-bio" style="min-height: 95px;"></textarea>
+
+        <div class="v-grid-2">
+          <div>
+            <label>Enlace PDF — CV Clínico / Enfermería (Drive o URL)</label>
+            <input type="url" id="sm-cv-clinico" placeholder="https://drive.google.com/..." />
+          </div>
+          <div>
+            <label>Enlace PDF — CV / Portafolio Web Design (Drive o URL)</label>
+            <input type="url" id="sm-cv-web" placeholder="https://drive.google.com/..." />
+          </div>
+        </div>
+
+        <h3>B. Tracks de Trayectoria (CV Filtrable)</h3>
+        <p style="font-size: 0.8rem; color: #999; margin-bottom: 12px;">
+          Agrega tus rotaciones clínicas, proyectos como MUSA o PICNEAS, cursos y presentaciones musicales.
+        </p>
+        <div id="sm-tracks-container"></div>
+        <button type="button" id="btn-add-track" class="v-btn-add">+ Agregar Track al CV</button>
+
+        <div class="v-save-bar">
+          <span id="sm-msg" class="msg" style="margin-top: 0;">Listo para actualizar tu Perfil y CV.</span>
+          <div>
+            <button type="button" id="btn-reset-sm-defaults" class="btn-cancel" style="background:#333; color:#ddd; margin-right:8px;">Cargar Base</button>
+            <button type="button" id="btn-save-sm">Guardar Perfil &amp; CV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROYECTOS (MÁXIMO 4 EN HOME) -->
+      <section class="card admin-pane" id="pane-proyectos">
+        <h2 id="proj-form-heading">2. Proyectos en Portada (Máximo 4)</h2>
+        <div class="hint-box">
+          La cuadrícula muestra hasta <strong>4 proyectos</strong> con tamaño fijo (4 columnas en PC y 2x2 en teléfono).<br />
+          • <strong>Si pones Link Externo:</strong> El botón <code>conocer</code> abre ese sitio directamente.<br />
+          • <strong>Si dejas el Link Externo vacío:</strong> El botón <code>conocer</code> abre una ventana modal explicativa con la descripción detallada de abajo.
+        </div>
+
+        <label>Título del proyecto</label>
+        <input type="text" id="proj-title" placeholder="Ej. PICNEAS / MUSA" />
+
+        <label>Link externo directo (opcional — deja vacío si quieres que abra ficha explicativa)</label>
+        <input type="url" id="proj-url" placeholder="https://somosmusa.com.mx" />
+
+        <label>Etiquetas (separadas por coma, salen en el modal explicativo)</label>
+        <input type="text" id="proj-tags" placeholder="Ej. Enfermería, Arteterapia, Web Design" />
+
+        <label>Descripción breve (resumen de 1 línea)</label>
+        <input type="text" id="proj-desc" placeholder="Qué es este proyecto..." />
+
+        <label>Descripción extendida (sale en el modal explicativo si no tiene link externo)</label>
+        <textarea id="proj-long-desc" placeholder="Explica a detalle de qué trata el proyecto, tu rol, impacto o tecnologías usadas..."></textarea>
+
+        <label>Imagen del proyecto (se aplica filtro granulado verde automáticamente)</label>
+        <input type="file" id="proj-img-file" accept="image/*" />
+        <img id="proj-img-preview" class="preview-img" alt="Vista previa con filtro verde" />
+        <div>
+          <button type="button" id="btn-clear-proj-img" class="btn-danger" style="display:none; margin-right:8px;">Quitar imagen</button>
+        </div>
+        <div>
+          <button id="btn-save-proj">Guardar proyecto</button>
+          <button id="btn-cancel-proj" class="btn-cancel" style="display:none;">Cancelar edición</button>
+        </div>
+        <p id="proj-msg" class="msg"></p>
+        <div id="projs-list" class="item-list"></div>
+      </section>
+
+      <!-- 3. BLOG / PUBLICACIONES -->
+      <section class="card admin-pane" id="pane-blog">
+        <h2 id="blog-form-heading">3. Nueva Entrada de Blog</h2>
         <label>Título</label>
-        <input type="text" id="post-title" placeholder="Ej. Mi primer archivo fuera de los muros" />
-        <label>Descripción corta (sale en el carrusel)</label>
+        <input type="text" id="post-title" placeholder="Ej. Web Design Notes." />
+        <label>Descripción corta (sale en el resumen del Home)</label>
         <input type="text" id="post-desc" placeholder="Breve resumen..." />
 
-        <label>Imágenes de portada (puedes elegir varias; la #1 sale en el inicio)</label>
+        <label>Imágenes de portada (puedes elegir varias; la #1 sale en el blog)</label>
         <input type="file" id="post-img-file" accept="image/*" multiple />
         <div id="post-covers-preview" class="thumbs-strip"></div>
 
@@ -220,51 +298,11 @@
         <div id="posts-list" class="item-list"></div>
       </section>
 
-      <!-- 2. PROYECTOS -->
-      <section class="card admin-pane" id="pane-proyectos">
-        <h2 id="proj-form-heading">2. Nuevo Proyecto (Era)</h2>
-        <label>Título del proyecto</label>
-        <input type="text" id="proj-title" placeholder="Ej. MUSA" />
-        <label>Descripción corta</label>
-        <input type="text" id="proj-desc" placeholder="Qué es este proyecto..." />
-        <label>Link externo (opcional)</label>
-        <input type="url" id="proj-url" placeholder="https://..." />
-        <label>Etiquetas (separadas por coma, ej. Enfermería, Web, Arteterapia)</label>
-        <input type="text" id="proj-tags" placeholder="Ej. Enfermería, Web, Arteterapia" />
-        <label>Página de era (opcional, ej. musa.html)</label>
-        <input type="text" id="proj-era-page" placeholder="Ej. musa.html" />
-        <label>Imagen del proyecto (se aplica filtro granulado verde automáticamente)</label>
-        <input type="file" id="proj-img-file" accept="image/*" />
-        <img id="proj-img-preview" class="preview-img" alt="Vista previa con filtro verde" />
-        <div>
-          <button type="button" id="btn-clear-proj-img" class="btn-danger" style="display:none; margin-right:8px;">Quitar imagen</button>
-        </div>
-        <div>
-          <button id="btn-save-proj">Guardar proyecto</button>
-          <button id="btn-cancel-proj" class="btn-cancel" style="display:none;">Cancelar edición</button>
-        </div>
-        <p id="proj-msg" class="msg"></p>
-        <div id="projs-list" class="item-list"></div>
-      </section>
-
-      <!-- 3. MANIFIESTO -->
-      <section class="card admin-pane" id="pane-manifiesto">
-        <h2>3. Texto en Portugués (Manifiesto)</h2>
-        <label>Código / Fecha superior</label>
-        <input type="text" id="man-date" placeholder="026 11MOON 27" />
-        <label>Texto completo</label>
-        <textarea id="man-body" style="min-height: 240px;"></textarea>
-        <label>Firma inferior</label>
-        <input type="text" id="man-sign" placeholder="— Mantendo a chama acesa." />
-        <button id="btn-save-man">Actualizar manifiesto</button>
-        <p id="man-msg" class="msg"></p>
-      </section>
-
-      <!-- 0. PORTADA (PRELOADER 3 FOTOS + 3 CAPAS INDEPENDIENTES) -->
+      <!-- 4. PORTADA (PRELOADER 3 FOTOS + 3 CAPAS INDEPENDIENTES) -->
       <section class="card admin-pane" id="pane-hero">
-        <h2>0. Portada Principal (Preloader + Capas)</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 16px;">
-          Ahora están 100% separados: arriba subes las 3 fotos rápidas de la pantalla de carga AL [ ] EX, y abajo las 3 capas fijas de tu portada.
+        <h2>4. Portada Principal (Preloader + Capas)</h2>
+        <p style="font-size: 0.8rem; color: #999; margin-bottom: 16px;">
+          Arriba subes las 3 fotos rápidas de la pantalla de carga AL [ ] EX, y abajo las 3 capas fijas de tu portada.
         </p>
 
         <h3>A. Pantalla de Carga // AL [ 1 · 2 · 3 ] EX</h3>
@@ -318,50 +356,10 @@
         <p id="hero-msg" class="msg"></p>
       </section>
 
-      <!-- 4. SOBRE MÍ (CV) -->
-      <section class="card admin-pane" id="pane-sobremi">
-        <h2>4. Editar Sobre Mí (CV)</h2>
-        <label>Nombre completo</label>
-        <input type="text" id="sm-nombre" />
-        <label>Rol / Subtítulo</label>
-        <input type="text" id="sm-rol" />
-        <label>Enlace a CV en Google Drive</label>
-        <input type="url" id="sm-drive" />
-
-        <label>Foto de perfil</label>
-        <input type="file" id="sm-foto-perfil-file" accept="image/*" />
-        <img id="sm-foto-perfil-prev" class="preview-img" alt="Foto perfil" />
-
-        <label>Biografía (usa doble salto de línea para separar párrafos)</label>
-        <textarea id="sm-bio"></textarea>
-
-        <label>Foto de sección Liderazgo y Proyectos</label>
-        <input type="file" id="sm-foto-proy-file" accept="image/*" />
-        <img id="sm-foto-proy-prev" class="preview-img" alt="Foto proyectos" />
-
-        <label>Formación Académica (1 por línea: Etiqueta | Título | Institución | Detalle)</label>
-        <textarea id="sm-formacion"></textarea>
-
-        <label>Liderazgo y Proyectos (1 por línea: Título | Descripción)</label>
-        <textarea id="sm-liderazgo"></textarea>
-
-        <label>Experiencia (1 por línea: Puesto | Lugar | Detalle)</label>
-        <textarea id="sm-experiencia"></textarea>
-
-        <label>Certificaciones (1 por línea: Nombre | Emisor)</label>
-        <textarea id="sm-certificaciones"></textarea>
-
-        <label>Herramientas Flotantes (1 por línea: Palabra | Detalle)</label>
-        <textarea id="sm-herramientas"></textarea>
-
-        <button id="btn-save-sm">Guardar Sobre Mí</button>
-        <p id="sm-msg" class="msg"></p>
-      </section>
-
       <!-- 5. VØLDSØY (SERVIDOR MINECRAFT) -->
       <section class="card admin-pane" id="pane-voldsoy">
         <h2>5. Gestor Total // Vøldsøy (Minecraft)</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 12px;">
+        <p style="font-size: 0.8rem; color: #999; margin-bottom: 12px;">
           Edita aquí el pop-up de avisos, precios, links de Clip, facciones, zonas o reglas. Al guardar, la página de Vøldsøy se actualiza en vivo automáticamente.
         </p>
 
@@ -471,7 +469,7 @@
       <!-- 6. POSTULACIONES A STAFF VØLDSØY -->
       <section class="card admin-pane" id="pane-staff">
         <h2>6. Postulaciones a Staff // Vøldsøy</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
+        <p style="font-size: 0.8rem; color: #999; margin-bottom: 14px;">
           Revisa los perfiles interesados en ser parte del staff. Si aceptas, el perfil se queda guardado como directorio de consulta para contactarlos por Discord; si rechazas, se elimina.
         </p>
 
@@ -491,7 +489,7 @@
       <!-- 7. SOLICITUDES Y GESTIÓN DE RANGOS VIP -->
       <section class="card admin-pane" id="pane-rangos">
         <h2>7. Compras y Control de Rangos // Vøldsøy</h2>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: #999; margin-bottom: 14px;">
+        <p style="font-size: 0.8rem; color: #999; margin-bottom: 14px;">
           Revisa comprobantes de Clip, acepta pagos para ver los comandos listos de LuckPerms y economía. Los rangos mensuales tienen 30 días + 5 días de colchón; si vencen sin renovarse, se eliminan automáticamente al abrir este panel. Los permanentes nunca vencen.
         </p>
 
@@ -599,7 +597,6 @@
             const imgData = ctx.getImageData(0, 0, w, h);
             const data = imgData.data;
 
-            // Mapa de tonos verdes: oscuro (#0E0F0D) -> oliva (#3F4A33) -> claro (#B8C7A3)
             const cDark = [14, 15, 13];
             const cMid = [63, 74, 51];
             const cLight = [184, 199, 163];
@@ -641,8 +638,6 @@
     let postCoverImages = [];
     let postInlineImages = [];
     let projImageBase64 = "";
-    let smFotoPerfil = "";
-    let smFotoProyectos = "";
     let editingPostId = null;
     let editingProjId = null;
     let postsCache = {};
@@ -652,41 +647,47 @@
     let staffFilter = "all";
     let ordersFilter = "all";
 
-    const defaultSobreMi = {
-      nombre: "Alex Daniel Castillo Texeira",
-      rol: "Licenciatura en Enfermería (La Salle Bajío) · Promoción y Educación para la Salud (UnADM)",
-      enlaceDriveCV: "https://drive.google.com/drive/folders/1RASHVD3x22W-XzG0zxi3o2xOJTJOP6Ub?usp=drive_link",
-      fotoPerfil: "",
-      biografia: "Originario de Guerrero y radicado en León, Guanajuato, enfoco mi desarrollo profesional en la intersección entre el cuidado clínico de enfermería, la educación para la salud y la gestión académica.\n\nImpulso la Inteligencia Artesanal y la arteterapia como intervención de enfermería, diseñando herramientas clínicas digitales, manuales operativos y brigadas comunitarias con rigor científico y calidez humana.",
-      fotoProyectos: "",
-      formacion: [
-        { etiqueta: "En curso", titulo: "Licenciatura en Enfermería", institucion: "Universidad La Salle Bajío · Campus Campestre", detalle: "Formación clínica hospitalaria y comunitaria, gestión de servicios de enfermería, cuidado crítico y tutoría académica entre pares." },
-        { etiqueta: "Antecedente técnico", titulo: "Ingeniería Biomédica (6.º Semestre)", institucion: "Universidad La Salle Bajío", detalle: "Base analítica, instrumentación médica, fisiología cuantitativa y desarrollo de soluciones tecnológicas aplicadas al entorno clínico." }
-      ],
-      liderazgo: [
-        { titulo: "Fundador y Líder de Relaciones Públicas · MUSA", descripcion: "Grupo estudiantil de Promoción y Educación en Salud a través de la Arteterapia como Intervención de Enfermería en la Universidad La Salle Bajío." },
-        { titulo: "Secretario del Consejo Local Estudiantil", descripcion: "Escuela de Medicina del Bajío (2024–2025). Organización logística de la Jornada Académica de Salud e Innovación y el hackathon MEDITHON." },
-        { titulo: "Tutor Par", descripcion: "Tutor académico para estudiantes de nuevo ingreso en Enfermería (La Salle Bajío)." }
-      ],
-      experiencia: [
-        { puesto: "Gestión y Administración en Enseñanza Clínica", lugar: "Hospital de Especialidades Pediátrico León (HEPL)", detalle: "Elaboración del Manual de Integración Clínica y desarrollo de herramientas digitales de consulta rápida y dosificación pediátrica." },
-        { puesto: "Rotaciones Clínicas Hospitalarias y Comunitarias", lugar: "Hospital General de León y Clínica Municipal Efraín Huerta", detalle: "Práctica supervisada en Medicina Interna, Urgencias, Cirugía, Quirófano, Recuperación, Traumatología y Ortopedia, y Unidad de Quemados." },
-        { puesto: "Bilingual Customer & Provider Service Representative", lugar: "Teleperformance · Ambetter Health (2022–2024)", detalle: "Atención bilingüe (inglés-español) a asegurados y proveedores médicos en Estados Unidos." }
-      ],
-      certificaciones: [
-        { nombre: "Cambridge English B2", emisor: "CELEEX · UAGro (2018)" },
-        { nombre: "Primeros Auxilios Psicológicos", emisor: "DisasterReady" },
-        { nombre: "Primeros Auxilios", emisor: "Universidad La Salle Bajío (2023)" }
-      ],
-      herramientas: [
-        { palabra: "Google Workspace & Apps Script", detalle: "Automatización de flujos administrativos, registros de asistencia y hojas de cálculo clínicas." },
-        { palabra: "Canva Pro & Diseño Editorial", detalle: "Diseño de manuales hospitalarios, infografías clínicas y constancias institucionales." },
-        { palabra: "Adobe Photoshop", detalle: "Edición fotográfica, montaje gráfico y preparación de recursos visuales." },
-        { palabra: "Desarrollo Web (HTML/CSS/JS)", detalle: "Creación de micrositios institucionales, calculadoras clínicas interactivas y portafolios." },
-        { palabra: "Idioma Inglés (B2)", detalle: "Comunicación fluida oral y escrita, terminología médica en inglés y docencia básica." },
-        { palabra: "Idioma Portugués", detalle: "Nivel intermedio de comprensión y conversación." },
-        { palabra: "Arteterapia", detalle: "Diseño de talleres terapéuticos manuales aplicados a la educación para la salud." },
-        { palabra: "Microsoft Office", detalle: "Dominio de Word, Excel y PowerPoint para informes y presentaciones ejecutivas." }
+    const defaultProfile = {
+      headline: "ENFERMERO EN FORMACIÓN. DISEÑADOR WEB. VOZ EN EL ESCENARIO.",
+      biografia: "Estudiante de 6.º semestre de Enfermería con enfoque en promoción de la salud y arteterapia. Diseño portales digitales bajo PICNEAS, lidero intervenciones comunitarias con MUSA y formo parte del Coro Polifónico de la Universidad La Salle Bajío. Creo en la salud que se diseña, se comunica y se siente.",
+      cvClinicoUrl: "https://drive.google.com/drive/folders/1RASHVD3x22W-XzG0zxi3o2xOJTJOP6Ub?usp=drive_link",
+      cvWebUrl: "",
+      tracks: [
+        {
+          category: "salud",
+          period: "6.º Semestre · Actual",
+          title: "Licenciatura en Enfermería",
+          org: "Universidad La Salle Bajío",
+          detail: "Rotaciones clínicas completadas en Primer Nivel de Atención, Salud Comunitaria, Enfermería Quirúrgica y Gestión Hospitalaria. Enfoque en promoción y educación para la salud."
+        },
+        {
+          category: "salud",
+          period: "Iniciativa Estudiantil",
+          title: "Fundador & Coordinador — MUSA",
+          org: "Grupo Estudiantil de Arteterapia en Enfermería",
+          detail: "Diseño y ejecución de intervenciones de promoción y educación para la salud mediante arteterapia, incluyendo la jornada comunitaria El Jardín de MUSA en Casa Hogar Amigo Daniel."
+        },
+        {
+          category: "salud",
+          period: "Certificación",
+          title: "Primeros Auxilios Psicológicos",
+          org: "Formación en Contención Emocional",
+          detail: "Capacitación en intervención inicial, escucha activa y acompañamiento emocional en situaciones de crisis."
+        },
+        {
+          category: "web",
+          period: "Freelance · Activo",
+          title: "Fundador & Diseñador Web — PICNEAS",
+          org: "Arquitectura Digital & Desarrollo Web",
+          detail: "Diseño UI/UX y desarrollo de portales web funcionales para salud, educación y proyectos culturales, incluyendo el ecosistema digital de MUSA."
+        },
+        {
+          category: "musica",
+          period: "Agrupación Vocal",
+          title: "Integrante — Coro Polifónico",
+          org: "Universidad La Salle Bajío",
+          detail: "Participación activa en programas musicales dentro y fuera de la institución, representando a la universidad en dos ediciones del Festival Universitario de las Artes (FUA)."
+        }
       ]
     };
 
@@ -727,7 +728,7 @@
       serverIP: "minecraft.alexctexeira.com.mx",
       bedrockPort: "(por confirmar en Azure)",
       discordUrl: "",
-      shopNote: "Los pagos se procesan de forma segura a través de Clip. El rango Permanente aplica mientras el servidor Voldsoy permanezca activo. No afiliado a Mojang AB ni a Twenty One Pilots.",
+      shopNote: "Los pagos se procesan de forma segura a través de Clip. El rango Permanente aplica mientras el servidor Voldsoy permanca activo. No afiliado a Mojang AB ni a Twenty One Pilots.",
       factionsIntro: "Al llegar al spawn, elige tu bando en los carteles oficiales. Recibirás tu etiqueta de facción, un bono de bienvenida único de $500 (justo para tu primera protección 10x10 en Trench) y acceso a tu kit semanal.",
       shopIntro: "Tu apoyo mantiene VOLDSOY en línea 24/7 sin lag. Todos los rangos incluyen bono de bienvenida en dinero del juego, kit semanal y comandos exclusivos balanceados para no romper el PvP de Vøldsøy.",
       zones: [
@@ -887,6 +888,119 @@
       return new Date(ms).toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" });
     }
 
+    function parseLines(text, keys) {
+      return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+        const parts = line.split("|").map(p => p.trim());
+        const obj = {};
+        keys.forEach((k, i) => obj[k] = parts[i] || "");
+        return obj;
+      });
+    }
+
+    // ===== 1. PERFIL & CV INTERACTIVO =====
+    function addTrackCard(t = {}) {
+      const wrap = document.getElementById("sm-tracks-container");
+      const div = document.createElement("div");
+      div.className = "v-subcard sm-track-item";
+      const cat = t.category || "salud";
+      div.innerHTML = `
+        <div class="v-subcard-head">
+          <span class="v-subcard-title">TRACK DE TRAYECTORIA</span>
+          <button type="button" class="btn-danger" onclick="this.closest('.sm-track-item').remove()">Eliminar</button>
+        </div>
+        <div class="v-grid-2">
+          <div>
+            <label>Categoría (para el filtro del Home)</label>
+            <select class="st-cat">
+              <option value="salud" ${cat === "salud" ? "selected" : ""}>Salud &amp; Clínica</option>
+              <option value="web" ${cat === "web" ? "selected" : ""}>Web Design</option>
+              <option value="musica" ${cat === "musica" ? "selected" : ""}>Música &amp; Escena</option>
+            </select>
+          </div>
+          <div>
+            <label>Periodo / Etiqueta temporal</label>
+            <input type="text" class="st-period" value="${esc(t.period || "")}" placeholder="Ej. 6.º Semestre · Actual" />
+          </div>
+          <div>
+            <label>Título del puesto, carrera o logro</label>
+            <input type="text" class="st-title" value="${esc(t.title || "")}" placeholder="Ej. Licenciatura en Enfermería" />
+          </div>
+          <div>
+            <label>Institución o Proyecto</label>
+            <input type="text" class="st-org" value="${esc(t.org || "")}" placeholder="Ej. Universidad La Salle Bajío" />
+          </div>
+        </div>
+        <label>Descripción / Detalle</label>
+        <textarea class="st-detail" style="min-height: 68px;">${esc(t.detail || "")}</textarea>
+      `;
+      wrap.appendChild(div);
+    }
+
+    document.getElementById("btn-add-track").addEventListener("click", () => addTrackCard());
+
+    function populateProfileAdmin(data) {
+      const p = { ...defaultProfile, ...data };
+      document.getElementById("sm-headline").value = p.headline || "";
+      document.getElementById("sm-bio").value = p.biografia || "";
+      document.getElementById("sm-cv-clinico").value = p.cvClinicoUrl || p.enlaceDriveCV || "";
+      document.getElementById("sm-cv-web").value = p.cvWebUrl || "";
+
+      const container = document.getElementById("sm-tracks-container");
+      container.innerHTML = "";
+      const tracks = Array.isArray(p.tracks) && p.tracks.length ? p.tracks : defaultProfile.tracks;
+      tracks.forEach(addTrackCard);
+    }
+
+    async function loadProfileAdmin() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "sobremi"));
+        if (snap.exists()) populateProfileAdmin(snap.data());
+        else populateProfileAdmin(defaultProfile);
+      } catch (err) {
+        populateProfileAdmin(defaultProfile);
+      }
+    }
+
+    document.getElementById("btn-reset-sm-defaults").addEventListener("click", () => {
+      if (!confirm("¿Cargar los textos base de tu Perfil y CV en el formulario?")) return;
+      populateProfileAdmin(defaultProfile);
+      document.getElementById("sm-msg").textContent = "Base cargada. Pulsa Guardar Perfil & CV para aplicar.";
+    });
+
+    document.getElementById("btn-save-sm").addEventListener("click", async () => {
+      const msg = document.getElementById("sm-msg");
+      msg.classList.remove("err");
+      msg.textContent = "Guardando perfil...";
+
+      const tracks = Array.from(document.querySelectorAll(".sm-track-item")).map(el => ({
+        category: el.querySelector(".st-cat").value,
+        period: el.querySelector(".st-period").value.trim(),
+        title: el.querySelector(".st-title").value.trim(),
+        org: el.querySelector(".st-org").value.trim(),
+        detail: el.querySelector(".st-detail").value.trim()
+      })).filter(t => t.title);
+
+      const cvClinicoUrl = document.getElementById("sm-cv-clinico").value.trim();
+      const cvWebUrl = document.getElementById("sm-cv-web").value.trim();
+
+      try {
+        await setDoc(doc(db, "settings", "sobremi"), {
+          headline: document.getElementById("sm-headline").value.trim(),
+          biografia: document.getElementById("sm-bio").value.trim(),
+          cvClinicoUrl,
+          enlaceDriveCV: cvClinicoUrl,
+          cvWebUrl,
+          tracks,
+          updatedAt: serverTimestamp()
+        });
+        msg.textContent = "✅ Perfil y CV actualizados en vivo en el Home.";
+      } catch (err) {
+        msg.classList.add("err");
+        msg.textContent = "Error al guardar: " + err.message;
+      }
+    });
+
+    // ===== POP-UP VØLDSØY HELPERS =====
     function colorOptions(selected) {
       const opts = [
         ["bandito", "Amarillo Bandito"],
@@ -898,7 +1012,6 @@
       return opts.map(([v, l]) => `<option value="${v}" ${selected === v ? "selected" : ""}>${l}</option>`).join("");
     }
 
-    // ===== POP-UP HELPERS =====
     function syncPopupBadge() {
       const on = document.getElementById("v-popup-enabled").checked;
       const pill = document.getElementById("v-popup-status-pill");
@@ -1143,7 +1256,7 @@
       updateTabBadge("badge-staff-count", pendingCount);
 
       if (!filtered.length) {
-        container.innerHTML = `<p style="font-family:var(--font-mono);font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de staff en esta categoría.</p>`;
+        container.innerHTML = `<p style="font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de staff en esta categoría.</p>`;
         return;
       }
 
@@ -1279,7 +1392,7 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<p style="font-family:var(--font-mono);font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de rango en esta categoría.</p>`;
+        container.innerHTML = `<p style="font-size:0.85rem;color:#777;padding:16px 0;">No hay solicitudes de rango en esta categoría.</p>`;
         return;
       }
 
@@ -1335,10 +1448,10 @@
 
             ${o.receiptImage ? `
               <div style="margin-bottom:12px;">
-                <small style="font-family:var(--font-mono);color:#999;font-size:0.72rem;">COMPROBANTE DE PAGO (CLIC PARA AMPLIAR):</small>
+                <small style="color:#999;font-size:0.72rem;">COMPROBANTE DE PAGO (CLIC PARA AMPLIAR):</small>
                 <img src="${o.receiptImage}" class="receipt-thumb" alt="Comprobante" onclick="openImgModal('${o.receiptImage}')" />
               </div>
-            ` : `<p style="font-family:var(--font-mono);font-size:0.75rem;color:#ff8a8a;margin-bottom:10px;">Sin captura adjunta.</p>`}
+            ` : `<p style="font-size:0.75rem;color:#ff8a8a;margin-bottom:10px;">Sin captura adjunta.</p>`}
 
             ${isAccepted ? `
               <div class="cmd-box">
@@ -1534,24 +1647,6 @@
       syncProjImgPreview();
     });
 
-    document.getElementById("sm-foto-perfil-file").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      smFotoPerfil = await compressImage(file, 600, 0.75);
-      const prev = document.getElementById("sm-foto-perfil-prev");
-      prev.src = smFotoPerfil;
-      prev.style.display = "block";
-    });
-
-    document.getElementById("sm-foto-proy-file").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      smFotoProyectos = await compressImage(file, 600, 0.75);
-      const prev = document.getElementById("sm-foto-proy-prev");
-      prev.src = smFotoProyectos;
-      prev.style.display = "block";
-    });
-
     // AUTH
     document.getElementById("btn-login").addEventListener("click", async () => {
       const email = document.getElementById("login-email").value.trim();
@@ -1588,7 +1683,7 @@
       editingPostId = null;
       postCoverImages = [];
       postInlineImages = [];
-      document.getElementById("blog-form-heading").textContent = "1. Nueva Entrada de Blog";
+      document.getElementById("blog-form-heading").textContent = "3. Nueva Entrada de Blog";
       document.getElementById("btn-save-post").textContent = "Publicar entrada";
       document.getElementById("btn-cancel-post").style.display = "none";
       document.getElementById("post-title").value = "";
@@ -1602,14 +1697,14 @@
     function resetProjForm() {
       editingProjId = null;
       projImageBase64 = "";
-      document.getElementById("proj-form-heading").textContent = "2. Nuevo Proyecto (Era)";
+      document.getElementById("proj-form-heading").textContent = "2. Proyectos en Portada (Máximo 4)";
       document.getElementById("btn-save-proj").textContent = "Guardar proyecto";
       document.getElementById("btn-cancel-proj").style.display = "none";
       document.getElementById("proj-title").value = "";
       document.getElementById("proj-desc").value = "";
+      document.getElementById("proj-long-desc").value = "";
       document.getElementById("proj-url").value = "";
       document.getElementById("proj-tags").value = "";
-      document.getElementById("proj-era-page").value = "";
       document.getElementById("proj-img-file").value = "";
       syncProjImgPreview();
     }
@@ -1645,64 +1740,22 @@
     document.getElementById("btn-save-proj").addEventListener("click", async () => {
       const title = document.getElementById("proj-title").value.trim();
       const description = document.getElementById("proj-desc").value.trim();
+      const longDescription = document.getElementById("proj-long-desc").value.trim();
       const url = document.getElementById("proj-url").value.trim();
       const tags = document.getElementById("proj-tags").value.split(",").map(t => t.trim()).filter(Boolean);
-      const eraPage = document.getElementById("proj-era-page").value.trim();
       const msg = document.getElementById("proj-msg");
       if (!title) return (msg.textContent = "Ponle título al proyecto.");
 
-      const payload = { title, description, url, tags, eraPage, image: projImageBase64 };
+      const payload = { title, description, longDescription, url, tags, image: projImageBase64 };
       if (editingProjId) {
         await updateDoc(doc(db, "projects", editingProjId), payload);
-        msg.textContent = "Proyecto actualizado.";
+        msg.textContent = "✅ Proyecto actualizado.";
       } else {
         await addDoc(collection(db, "projects"), { ...payload, createdAt: serverTimestamp() });
-        msg.textContent = "Proyecto guardado.";
+        msg.textContent = "✅ Proyecto guardado.";
       }
       resetProjForm();
       loadLists();
-    });
-
-    // GUARDAR MANIFIESTO
-    document.getElementById("btn-save-man").addEventListener("click", async () => {
-      await setDoc(doc(db, "settings", "manifesto"), {
-        date: document.getElementById("man-date").value.trim(),
-        body: document.getElementById("man-body").value,
-        signature: document.getElementById("man-sign").value.trim()
-      });
-      document.getElementById("man-msg").textContent = "Manifiesto actualizado.";
-    });
-
-    // GUARDAR SOBRE MÍ
-    function parseLines(text, keys) {
-      return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
-        const parts = line.split("|").map(p => p.trim());
-        const obj = {};
-        keys.forEach((k, i) => obj[k] = parts[i] || "");
-        return obj;
-      });
-    }
-
-    document.getElementById("btn-save-sm").addEventListener("click", async () => {
-      const msg = document.getElementById("sm-msg");
-      try {
-        await setDoc(doc(db, "settings", "sobremi"), {
-          nombre: document.getElementById("sm-nombre").value.trim(),
-          rol: document.getElementById("sm-rol").value.trim(),
-          enlaceDriveCV: document.getElementById("sm-drive").value.trim(),
-          fotoPerfil: smFotoPerfil,
-          biografia: document.getElementById("sm-bio").value.trim(),
-          fotoProyectos: smFotoProyectos,
-          formacion: parseLines(document.getElementById("sm-formacion").value, ["etiqueta", "titulo", "institucion", "detalle"]),
-          liderazgo: parseLines(document.getElementById("sm-liderazgo").value, ["titulo", "descripcion"]),
-          experiencia: parseLines(document.getElementById("sm-experiencia").value, ["puesto", "lugar", "detalle"]),
-          certificaciones: parseLines(document.getElementById("sm-certificaciones").value, ["nombre", "emisor"]),
-          herramientas: parseLines(document.getElementById("sm-herramientas").value, ["palabra", "detalle"])
-        });
-        msg.textContent = "Sección Sobre Mí actualizada.";
-      } catch (err) {
-        msg.textContent = "Error al guardar: " + err.message;
-      }
     });
 
     async function loadLists() {
@@ -1722,11 +1775,14 @@
 
       const prSnap = await getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc")));
       projsCache = {};
-      document.getElementById("projs-list").innerHTML = prSnap.docs.map(d => {
-        projsCache[d.id] = d.data();
+      document.getElementById("projs-list").innerHTML = prSnap.docs.map((d, idx) => {
+        const data = d.data();
+        projsCache[d.id] = data;
+        const modeTag = data.url ? `↗ ${esc(data.url)}` : "Ficha modal explicativa";
+        const visibleBadge = idx < 4 ? `<span class="pill pill-active" style="margin-left:6px;">VISIBLE EN HOME</span>` : `<span class="pill pill-platform" style="margin-left:6px;">OCULTO (>4)</span>`;
         return `
           <div class="item-row">
-            <span><strong>${esc(d.data().title)}</strong>${d.data().eraPage ? ` <small style="color:var(--olive-text);">(${esc(d.data().eraPage)})</small>` : ""}</span>
+            <span><strong>${esc(data.title)}</strong> <small style="color:var(--olive-text);">(${modeTag})</small>${visibleBadge}</span>
             <div class="item-actions">
               <button class="btn-edit" data-edit-col="projects" data-id="${d.id}">Editar</button>
               <button class="btn-danger" data-del-col="projects" data-id="${d.id}">Borrar</button>
@@ -1744,7 +1800,7 @@
             editingPostId = id;
             postCoverImages = (Array.isArray(p.images) && p.images.length) ? [...p.images] : (p.image ? [p.image] : []);
             postInlineImages = Array.isArray(p.inlineImages) ? [...p.inlineImages] : [];
-            document.getElementById("blog-form-heading").textContent = "1. Editando Entrada de Blog";
+            document.getElementById("blog-form-heading").textContent = "3. Editando Entrada de Blog";
             document.getElementById("btn-save-post").textContent = "Actualizar entrada";
             document.getElementById("btn-cancel-post").style.display = "inline-block";
             document.getElementById("post-title").value = p.title || "";
@@ -1763,9 +1819,9 @@
             document.getElementById("btn-cancel-proj").style.display = "inline-block";
             document.getElementById("proj-title").value = pr.title || "";
             document.getElementById("proj-desc").value = pr.description || "";
+            document.getElementById("proj-long-desc").value = pr.longDescription || "";
             document.getElementById("proj-url").value = pr.url || "";
             document.getElementById("proj-tags").value = Array.isArray(pr.tags) ? pr.tags.join(", ") : (pr.tags || "");
-            document.getElementById("proj-era-page").value = pr.eraPage || "";
             syncProjImgPreview();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
@@ -1781,45 +1837,6 @@
           loadLists();
         });
       });
-    }
-
-    async function loadManifestoAdmin() {
-      const snap = await getDoc(doc(db, "settings", "manifesto"));
-      if (snap.exists()) {
-        const d = snap.data();
-        document.getElementById("man-date").value = d.date || "";
-        document.getElementById("man-body").value = d.body || "";
-        document.getElementById("man-sign").value = d.signature || "";
-      }
-    }
-
-    async function loadSobreMiAdmin() {
-      let sm = { ...defaultSobreMi };
-      const snap = await getDoc(doc(db, "settings", "sobremi"));
-      if (snap.exists()) sm = { ...defaultSobreMi, ...snap.data() };
-
-      document.getElementById("sm-nombre").value = sm.nombre || "";
-      document.getElementById("sm-rol").value = sm.rol || "";
-      document.getElementById("sm-drive").value = sm.enlaceDriveCV || "";
-      document.getElementById("sm-bio").value = sm.biografia || "";
-
-      smFotoPerfil = sm.fotoPerfil || "";
-      if (smFotoPerfil) {
-        const p = document.getElementById("sm-foto-perfil-prev");
-        p.src = smFotoPerfil; p.style.display = "block";
-      }
-
-      smFotoProyectos = sm.fotoProyectos || "";
-      if (smFotoProyectos) {
-        const p = document.getElementById("sm-foto-proy-prev");
-        p.src = smFotoProyectos; p.style.display = "block";
-      }
-
-      document.getElementById("sm-formacion").value = (sm.formacion || []).map(f => `${f.etiqueta || ""} | ${f.titulo || ""} | ${f.institucion || ""} | ${f.detalle || ""}`).join("\n");
-      document.getElementById("sm-liderazgo").value = (sm.liderazgo || []).map(l => `${l.titulo || ""} | ${l.descripcion || ""}`).join("\n");
-      document.getElementById("sm-experiencia").value = (sm.experiencia || []).map(e => `${e.puesto || ""} | ${e.lugar || ""} | ${e.detalle || ""}`).join("\n");
-      document.getElementById("sm-certificaciones").value = (sm.certificaciones || []).map(c => `${c.nombre || ""} | ${c.emisor || ""}`).join("\n");
-      document.getElementById("sm-herramientas").value = (sm.herramientas || []).map(h => `${h.palabra || ""} | ${h.detalle || ""}`).join("\n");
     }
 
     // ===== PORTADA PRINCIPAL (DOCUMENTOS DIVIDIDOS + MEDIDOR KB) =====
@@ -1973,9 +1990,8 @@
     }
 
     function refreshAll() {
+      loadProfileAdmin();
       loadLists();
-      loadManifestoAdmin();
-      loadSobreMiAdmin();
       loadVoldsoyAdmin();
       loadStaffAdmin();
       loadOrdersAdmin();
