@@ -63,9 +63,9 @@
     <div class="sheet-dark-body">
       <main>
 
-        <!-- 1. IDENTIDAD & TRAYECTORIA (CV INTERACTIVO) -->
+        <!-- 1. IDENTIDAD & TRAYECTORIA (CV COMPACTO, MÁXIMO 2 POR VISTA) -->
         <section id="perfil" class="section-block">
-          <h2 class="mockup-heading">[ 01 // Perfil &amp; Liner Notes ]</h2>
+          <h2 class="mockup-heading">Perfil</h2>
           <h2 id="bio-headline" class="bio-headline">
             ENFERMERO EN FORMACIÓN. DISEÑADOR WEB. VOZ EN EL ESCENARIO.
           </h2>
@@ -73,28 +73,9 @@
             Estudiante de 6.º semestre de Enfermería con enfoque en promoción de la salud y arteterapia. Diseño portales digitales bajo <strong>PICNEAS</strong>, lidero intervenciones comunitarias con <strong>MUSA</strong> y formo parte del Coro Polifónico de la Universidad La Salle Bajío. Creo en la salud que se diseña, se comunica y se siente.
           </p>
 
-          <div id="pillars-grid" class="pillars-grid">
-            <article class="pillar-card">
-              <span class="pillar-num">TRACK 01 // SALUD</span>
-              <h3 class="pillar-title">Enfermería &amp; Clínica</h3>
-              <p class="pillar-desc">Prácticas en primer nivel, comunitaria, quirúrgica y gestión. Promoción de la salud y arteterapia.</p>
-            </article>
-            <article class="pillar-card">
-              <span class="pillar-num">TRACK 02 // CÓDIGO</span>
-              <h3 class="pillar-title">Web Design (PICNEAS)</h3>
-              <p class="pillar-desc">Arquitectura digital y desarrollo de portales funcionales para salud, educación y proyectos creativos.</p>
-            </article>
-            <article class="pillar-card">
-              <span class="pillar-num">TRACK 03 // ESCENA</span>
-              <h3 class="pillar-title">Música &amp; Coro</h3>
-              <p class="pillar-desc">Integrante del Coro Polifónico La Salle Bajío con participación en dos ediciones del FUA.</p>
-            </article>
-          </div>
-
           <div class="cv-toolbar">
             <div class="cv-tabs" id="cv-tabs">
-              <button type="button" class="cv-tab active" data-filter="all">Todos</button>
-              <button type="button" class="cv-tab" data-filter="salud">Salud &amp; Clínica</button>
+              <button type="button" class="cv-tab active" data-filter="salud">Salud &amp; Clínica</button>
               <button type="button" class="cv-tab" data-filter="web">Web Design</button>
               <button type="button" class="cv-tab" data-filter="musica">Música &amp; Escena</button>
             </div>
@@ -105,21 +86,27 @@
           </div>
 
           <div id="cv-tracks-list" class="cv-tracks-list"></div>
+
+          <div id="cv-pager" class="section-pager" style="display: none;">
+            <button type="button" id="cv-prev">&lt;&lt;</button>
+            <span>-</span>
+            <button type="button" id="cv-next">&gt;&gt;</button>
+          </div>
         </section>
 
         <!-- 2. PROYECTOS EN GRID FIJO (MÁXIMO 4) -->
         <section id="proyectos" class="section-block">
-          <h2 class="mockup-heading">[ 02 // Proyectos ]</h2>
+          <h2 class="mockup-heading">Proyectos</h2>
           <div id="projects-row" class="era-row">
-            <p style="color: var(--text-muted); font-size: 0.8rem;">Cargando proyectos...</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando proyectos...</p>
           </div>
         </section>
 
         <!-- 3. PUBLICACIONES (ÚLTIMAS 4) -->
         <section id="publicaciones" class="section-block">
-          <h2 class="mockup-heading">[ 03 // Publicaciones ]</h2>
+          <h2 class="mockup-heading">Publicaciones</h2>
           <div id="blog-preview" class="pub-list">
-            <p style="color: var(--text-muted); font-size: 0.8rem;">Cargando publicaciones...</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando publicaciones...</p>
           </div>
           <div class="pub-footer-cta">
             <a href="https://blog.alexctexeira.com.mx" class="btn-ir-blog">ir a blog</a>
@@ -128,13 +115,13 @@
 
         <!-- 4. CONTACTO DIRECTO A CORREO -->
         <section id="contacto" class="section-block">
-          <h2 class="mockup-heading">[ 04 // Contacto ]</h2>
+          <h2 class="mockup-heading">Contacto</h2>
           <form id="direct-contact-form" class="contact-mockup-form">
             <input type="text" id="cf-name" class="m-input" placeholder="Nombre" required />
             <textarea id="cf-message" class="m-textarea" placeholder="Mensaje" required></textarea>
             <div class="contact-bottom-row">
               <input type="email" id="cf-email" class="m-input" placeholder="Correo" required />
-              <input type="text" id="cf-subject" class="m-input" placeholder="Asunto (Clínica / Web / Otro)" />
+              <input type="text" id="cf-subject" class="m-input" placeholder="Asunto" />
               <button type="submit" class="btn-enviar-mail">Enviar</button>
             </div>
             <p id="cf-status" class="contact-note">
@@ -264,7 +251,7 @@
     }
 
     // =========================================
-    // 1. PERFIL HÍBRIDO Y TRAYECTORIA (CV)
+    // 1. PERFIL & TRAYECTORIA (CV SIN "TODOS", MÁXIMO 2 POR PÁGINA)
     // =========================================
     const defaultTracks = [
       {
@@ -282,6 +269,13 @@
         detail: "Diseño y ejecución de intervenciones de promoción y educación para la salud mediante arteterapia, incluyendo la jornada comunitaria El Jardín de MUSA en Casa Hogar Amigo Daniel."
       },
       {
+        category: "salud",
+        period: "Certificación",
+        title: "Primeros Auxilios Psicológicos",
+        org: "Formación en Contención Emocional",
+        detail: "Capacitación en intervención inicial, escucha activa y acompañamiento emocional en situaciones de crisis."
+      },
+      {
         category: "web",
         period: "Freelance · Activo",
         title: "Fundador & Diseñador Web — PICNEAS",
@@ -294,17 +288,12 @@
         title: "Integrante — Coro Polifónico",
         org: "Universidad La Salle Bajío",
         detail: "Participación activa en programas musicales dentro y fuera de la institución, representando a la universidad en dos ediciones del Festival Universitario de las Artes (FUA)."
-      },
-      {
-        category: "salud",
-        period: "Certificación",
-        title: "Primeros Auxilios Psicológicos",
-        org: "Formación en Contención Emocional",
-        detail: "Capacitación en intervención inicial, escucha activa y acompañamiento emocional en situaciones de crisis."
       }
     ];
 
-    let activeCvFilter = "all";
+    let activeCvFilter = "salud";
+    let cvOffset = 0;
+    const CV_PAGE_SIZE = 2;
     let loadedTracks = [...defaultTracks];
 
     const categoryLabels = {
@@ -315,14 +304,23 @@
 
     function renderCvTracks() {
       const container = document.getElementById("cv-tracks-list");
-      const filtered = loadedTracks.filter(t => activeCvFilter === "all" || t.category === activeCvFilter);
+      const pager = document.getElementById("cv-pager");
+      const prevBtn = document.getElementById("cv-prev");
+      const nextBtn = document.getElementById("cv-next");
 
-      if (!filtered.length) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem; padding: 1rem 0;">Sin registros en esta categoría.</p>`;
+      const filtered = loadedTracks.filter(t => t.category === activeCvFilter);
+      const maxStart = Math.max(0, filtered.length - CV_PAGE_SIZE);
+      if (cvOffset > maxStart) cvOffset = maxStart;
+
+      const pageSlice = filtered.slice(cvOffset, cvOffset + CV_PAGE_SIZE);
+
+      if (!pageSlice.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Sin registros en esta categoría.</p>`;
+        pager.style.display = "none";
         return;
       }
 
-      container.innerHTML = filtered.map(t => `
+      container.innerHTML = pageSlice.map(t => `
         <article class="cv-track-item">
           <div class="cv-track-meta">
             <span class="cv-track-cat">${escapeHtml(categoryLabels[t.category] || t.category)}</span>
@@ -335,13 +333,34 @@
           </div>
         </article>
       `).join("");
+
+      if (filtered.length > CV_PAGE_SIZE) {
+        pager.style.display = "flex";
+        prevBtn.disabled = cvOffset <= 0;
+        nextBtn.disabled = cvOffset >= maxStart;
+      } else {
+        pager.style.display = "none";
+      }
     }
+
+    document.getElementById("cv-prev").addEventListener("click", () => {
+      cvOffset = Math.max(0, cvOffset - CV_PAGE_SIZE);
+      renderCvTracks();
+    });
+
+    document.getElementById("cv-next").addEventListener("click", () => {
+      const filtered = loadedTracks.filter(t => t.category === activeCvFilter);
+      const maxStart = Math.max(0, filtered.length - CV_PAGE_SIZE);
+      cvOffset = Math.min(maxStart, cvOffset + CV_PAGE_SIZE);
+      renderCvTracks();
+    });
 
     document.querySelectorAll("#cv-tabs .cv-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#cv-tabs .cv-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeCvFilter = btn.dataset.filter;
+        cvOffset = 0;
         renderCvTracks();
       });
     });
@@ -356,15 +375,6 @@
           }
           if (data.biografia) {
             document.getElementById("bio-lead").textContent = data.biografia;
-          }
-          if (Array.isArray(data.pillars) && data.pillars.length === 3) {
-            document.getElementById("pillars-grid").innerHTML = data.pillars.map((p, i) => `
-              <article class="pillar-card">
-                <span class="pillar-num">${escapeHtml(p.num || `TRACK 0${i + 1}`)}</span>
-                <h3 class="pillar-title">${escapeHtml(p.title)}</h3>
-                <p class="pillar-desc">${escapeHtml(p.desc)}</p>
-              </article>
-            `).join("");
           }
           if (Array.isArray(data.tracks) && data.tracks.length) {
             loadedTracks = data.tracks;
@@ -424,7 +434,7 @@
     function renderProjectsRow() {
       const container = document.getElementById("projects-row");
       if (!allProjects.length) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem; grid-column: 1 / -1;">Sin proyectos registrados todavía.</p>`;
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; grid-column: 1 / -1;">Sin proyectos registrados todavía.</p>`;
         return;
       }
 
@@ -476,7 +486,7 @@
         renderProjectsRow();
       } catch (err) {
         console.error("Error cargando proyectos:", err);
-        document.getElementById("projects-row").innerHTML = `<p style="color: #ff6b6b; font-size: 0.8rem; grid-column: 1 / -1;">Error al cargar proyectos.</p>`;
+        document.getElementById("projects-row").innerHTML = `<p style="color: #ff6b6b; font-size: 0.85rem; grid-column: 1 / -1;">Error al cargar proyectos.</p>`;
       }
     }
 
@@ -500,7 +510,7 @@
         const posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
         if (!posts.length) {
-          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem;">Aún no hay publicaciones.</p>`;
+          container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Aún no hay publicaciones.</p>`;
           return;
         }
 
@@ -516,12 +526,12 @@
         `).join("");
       } catch (err) {
         console.error("Error cargando publicaciones:", err);
-        container.innerHTML = `<p style="color: #ff6b6b; font-size: 0.8rem;">Error al cargar publicaciones.</p>`;
+        container.innerHTML = `<p style="color: #ff6b6b; font-size: 0.85rem;">Error al cargar publicaciones.</p>`;
       }
     }
 
     // =========================================
-    // 4. CONTACTO DIRECTO A contacto@alexctexeira.com.mx
+    // 4. CONTACTO DIRECTO A CORREO
     // =========================================
     document.getElementById("direct-contact-form").addEventListener("submit", (e) => {
       e.preventDefault();
