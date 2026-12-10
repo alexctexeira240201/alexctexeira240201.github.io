@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALEXCTEXEIRA</title>
-  <meta name="description" content="ALEXCTEXEIRA" />
+  <meta name="description" content="Alex C. Texeira — Enfermería, Web Design & Música." />
   <link rel="icon" type="image/png" href="./favicon-alex.png" />
   <link rel="apple-touch-icon" href="./favicon-alex.png" />
   <link rel="stylesheet" href="style.css" />
@@ -26,9 +26,10 @@
   <nav id="top-nav" class="top-nav">
     <a href="index.html" class="nav-brand">ALEXCTEXEIRA</a>
     <div class="nav-links">
-      <a href="index.html" class="active">INICIO</a>
+      <a href="#perfil">PERFIL</a>
+      <a href="#proyectos">PROYECTOS</a>
       <a href="https://blog.alexctexeira.com.mx">BLOG</a>
-      <a href="proyectos.html">PROYECTOS</a>
+      <a href="#contacto">CONTACTO</a>
     </div>
   </nav>
 
@@ -36,9 +37,20 @@
   <div id="hero-layers" class="hero-layers">
     <img id="hero-bg" class="hero-bg-img" src="" alt="Fondo" />
     <div class="hero-vignette"></div>
-    <h1 id="hero-title" class="hero-big-title"><span>ALEXC<span>TEXEIRA</span></h1>
+    <h1 id="hero-title" class="hero-big-title"><span>ALEXC</span><span>TEXEIRA</span></h1>
     <img id="hero-cutout" class="hero-cutout-img" src="" alt="" style="display: none;" />
     <span id="scroll-hint" class="scroll-hint">SCROLL ↓</span>
+  </div>
+
+  <!-- MODAL EXPLICATIVO PARA PROYECTOS SIN SITIO EXTERNO -->
+  <div id="proj-modal" class="proj-modal-backdrop" onclick="closeProjModal()">
+    <div class="proj-modal-card" onclick="event.stopPropagation()">
+      <button type="button" class="proj-modal-close" onclick="closeProjModal()">Cerrar ✕</button>
+      <img id="pm-img" class="proj-modal-img" src="" alt="" />
+      <h3 id="pm-title" class="proj-modal-title"></h3>
+      <div id="pm-tags" class="proj-modal-tags"></div>
+      <p id="pm-desc" class="proj-modal-desc"></p>
+    </div>
   </div>
 
   <!-- CONTENIDO QUE SUBE CON LAS NUBES PEGADAS ARRIBA -->
@@ -51,22 +63,61 @@
     <div class="sheet-dark-body">
       <main>
 
-        <!-- 1. PROYECTOS EN FILA (4 EN PC, 1 EN MÓVIL) -->
-        <section class="section-block">
-          <h2 class="mockup-heading">Proyectos</h2>
+        <!-- 1. IDENTIDAD & TRAYECTORIA (CV INTERACTIVO) -->
+        <section id="perfil" class="section-block">
+          <h2 class="mockup-heading">[ 01 // Perfil &amp; Liner Notes ]</h2>
+          <h2 id="bio-headline" class="bio-headline">
+            ENFERMERO EN FORMACIÓN. DISEÑADOR WEB. VOZ EN EL ESCENARIO.
+          </h2>
+          <p id="bio-lead" class="bio-lead">
+            Estudiante de 6.º semestre de Enfermería con enfoque en promoción de la salud y arteterapia. Diseño portales digitales bajo <strong>PICNEAS</strong>, lidero intervenciones comunitarias con <strong>MUSA</strong> y formo parte del Coro Polifónico de la Universidad La Salle Bajío. Creo en la salud que se diseña, se comunica y se siente.
+          </p>
+
+          <div id="pillars-grid" class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-num">TRACK 01 // SALUD</span>
+              <h3 class="pillar-title">Enfermería &amp; Clínica</h3>
+              <p class="pillar-desc">Prácticas en primer nivel, comunitaria, quirúrgica y gestión. Promoción de la salud y arteterapia.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num">TRACK 02 // CÓDIGO</span>
+              <h3 class="pillar-title">Web Design (PICNEAS)</h3>
+              <p class="pillar-desc">Arquitectura digital y desarrollo de portales funcionales para salud, educación y proyectos creativos.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num">TRACK 03 // ESCENA</span>
+              <h3 class="pillar-title">Música &amp; Coro</h3>
+              <p class="pillar-desc">Integrante del Coro Polifónico La Salle Bajío con participación en dos ediciones del FUA.</p>
+            </article>
+          </div>
+
+          <div class="cv-toolbar">
+            <div class="cv-tabs" id="cv-tabs">
+              <button type="button" class="cv-tab active" data-filter="all">Todos</button>
+              <button type="button" class="cv-tab" data-filter="salud">Salud &amp; Clínica</button>
+              <button type="button" class="cv-tab" data-filter="web">Web Design</button>
+              <button type="button" class="cv-tab" data-filter="musica">Música &amp; Escena</button>
+            </div>
+            <div class="cv-downloads">
+              <a id="btn-cv-clinico" href="#" target="_blank" rel="noopener" class="btn-cv-dl" style="display: none;">↓ CV Clínico</a>
+              <a id="btn-cv-web" href="#" target="_blank" rel="noopener" class="btn-cv-dl alt" style="display: none;">↓ CV Web Design</a>
+            </div>
+          </div>
+
+          <div id="cv-tracks-list" class="cv-tracks-list"></div>
+        </section>
+
+        <!-- 2. PROYECTOS EN GRID FIJO (MÁXIMO 4) -->
+        <section id="proyectos" class="section-block">
+          <h2 class="mockup-heading">[ 02 // Proyectos ]</h2>
           <div id="projects-row" class="era-row">
             <p style="color: var(--text-muted); font-size: 0.8rem;">Cargando proyectos...</p>
           </div>
-          <div id="projects-pager" class="era-pager" style="display: none;">
-            <button type="button" id="era-prev">&lt;&lt;</button>
-            <span>-</span>
-            <button type="button" id="era-next">&gt;&gt;</button>
-          </div>
         </section>
 
-        <!-- 2. PUBLICACIONES (ÚLTIMAS 4) -->
-        <section class="section-block">
-          <h2 class="mockup-heading">Publicaciones</h2>
+        <!-- 3. PUBLICACIONES (ÚLTIMAS 4) -->
+        <section id="publicaciones" class="section-block">
+          <h2 class="mockup-heading">[ 03 // Publicaciones ]</h2>
           <div id="blog-preview" class="pub-list">
             <p style="color: var(--text-muted); font-size: 0.8rem;">Cargando publicaciones...</p>
           </div>
@@ -75,16 +126,16 @@
           </div>
         </section>
 
-        <!-- 3. CONTACTO DIRECTO A CORREO -->
-        <section class="section-block">
-          <h2 class="mockup-heading">Contacto</h2>
+        <!-- 4. CONTACTO DIRECTO A CORREO -->
+        <section id="contacto" class="section-block">
+          <h2 class="mockup-heading">[ 04 // Contacto ]</h2>
           <form id="direct-contact-form" class="contact-mockup-form">
             <input type="text" id="cf-name" class="m-input" placeholder="Nombre" required />
             <textarea id="cf-message" class="m-textarea" placeholder="Mensaje" required></textarea>
             <div class="contact-bottom-row">
               <input type="email" id="cf-email" class="m-input" placeholder="Correo" required />
-              <input type="tel" id="cf-phone" class="m-input" placeholder="Número" />
-              <button type="submit" class="btn-enviar-mail">Envíar</button>
+              <input type="text" id="cf-subject" class="m-input" placeholder="Asunto (Clínica / Web / Otro)" />
+              <button type="submit" class="btn-enviar-mail">Enviar</button>
             </div>
             <p id="cf-status" class="contact-note">
               Envío directo a contacto@alexctexeira.com.mx
@@ -97,7 +148,7 @@
       <footer class="site-footer">
         <span>© ALEX C. TEXEIRA</span>
         <a href="aviso-privacidad.html">Aviso de Privacidad</a>
-        <span>Web Desing: @alexctexeira</span>
+        <span>Web Design: @alexctexeira</span>
       </footer>
     </div>
   </div>
@@ -144,7 +195,7 @@
       }, 3550);
     }
 
-   function updateHeroParallax() {
+    function updateHeroParallax() {
       const y = window.scrollY;
       const vh = window.innerHeight;
       if (y > vh * 1.5) return;
@@ -212,112 +263,225 @@
         .replace(/"/g, "&quot;");
     }
 
-    function eraSlug(title) {
-      return (title || "proyecto")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "proyecto";
+    // =========================================
+    // 1. PERFIL HÍBRIDO Y TRAYECTORIA (CV)
+    // =========================================
+    const defaultTracks = [
+      {
+        category: "salud",
+        period: "6.º Semestre · Actual",
+        title: "Licenciatura en Enfermería",
+        org: "Universidad La Salle Bajío",
+        detail: "Rotaciones clínicas completadas en Primer Nivel de Atención, Salud Comunitaria, Enfermería Quirúrgica y Gestión Hospitalaria. Enfoque en promoción y educación para la salud."
+      },
+      {
+        category: "salud",
+        period: "Iniciativa Estudiantil",
+        title: "Fundador & Coordinador — MUSA",
+        org: "Grupo Estudiantil de Arteterapia en Enfermería",
+        detail: "Diseño y ejecución de intervenciones de promoción y educación para la salud mediante arteterapia, incluyendo la jornada comunitaria El Jardín de MUSA en Casa Hogar Amigo Daniel."
+      },
+      {
+        category: "web",
+        period: "Freelance · Activo",
+        title: "Fundador & Diseñador Web — PICNEAS",
+        org: "Arquitectura Digital & Desarrollo Web",
+        detail: "Diseño UI/UX y desarrollo de portales web funcionales para salud, educación y proyectos culturales, incluyendo el ecosistema digital de MUSA."
+      },
+      {
+        category: "musica",
+        period: "Agrupación Vocal",
+        title: "Integrante — Coro Polifónico",
+        org: "Universidad La Salle Bajío",
+        detail: "Participación activa en programas musicales dentro y fuera de la institución, representando a la universidad en dos ediciones del Festival Universitario de las Artes (FUA)."
+      },
+      {
+        category: "salud",
+        period: "Certificación",
+        title: "Primeros Auxilios Psicológicos",
+        org: "Formación en Contención Emocional",
+        detail: "Capacitación en intervención inicial, escucha activa y acompañamiento emocional en situaciones de crisis."
+      }
+    ];
+
+    let activeCvFilter = "all";
+    let loadedTracks = [...defaultTracks];
+
+    const categoryLabels = {
+      salud: "SALUD & CLÍNICA",
+      web: "WEB DESIGN",
+      musica: "MÚSICA & ESCENA"
+    };
+
+    function renderCvTracks() {
+      const container = document.getElementById("cv-tracks-list");
+      const filtered = loadedTracks.filter(t => activeCvFilter === "all" || t.category === activeCvFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem; padding: 1rem 0;">Sin registros en esta categoría.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <article class="cv-track-item">
+          <div class="cv-track-meta">
+            <span class="cv-track-cat">${escapeHtml(categoryLabels[t.category] || t.category)}</span>
+            <span class="cv-track-date">${escapeHtml(t.period)}</span>
+          </div>
+          <div>
+            <h3 class="cv-track-title">${escapeHtml(t.title)}</h3>
+            <div class="cv-track-org">${escapeHtml(t.org)}</div>
+            <p class="cv-track-desc">${escapeHtml(t.detail)}</p>
+          </div>
+        </article>
+      `).join("");
     }
 
-   function eraHref(proj) {
-      if (proj.url && /^https?:\/\//i.test(proj.url.trim())) {
-        return proj.url.trim();
+    document.querySelectorAll("#cv-tabs .cv-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cv-tabs .cv-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCvFilter = btn.dataset.filter;
+        renderCvTracks();
+      });
+    });
+
+    async function loadProfileData() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "sobremi"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.headline) {
+            document.getElementById("bio-headline").textContent = data.headline;
+          }
+          if (data.biografia) {
+            document.getElementById("bio-lead").textContent = data.biografia;
+          }
+          if (Array.isArray(data.pillars) && data.pillars.length === 3) {
+            document.getElementById("pillars-grid").innerHTML = data.pillars.map((p, i) => `
+              <article class="pillar-card">
+                <span class="pillar-num">${escapeHtml(p.num || `TRACK 0${i + 1}`)}</span>
+                <h3 class="pillar-title">${escapeHtml(p.title)}</h3>
+                <p class="pillar-desc">${escapeHtml(p.desc)}</p>
+              </article>
+            `).join("");
+          }
+          if (Array.isArray(data.tracks) && data.tracks.length) {
+            loadedTracks = data.tracks;
+          }
+          const cvClinico = data.cvClinicoUrl || data.enlaceDriveCV || "";
+          const cvWeb = data.cvWebUrl || "";
+          if (cvClinico) {
+            const btnC = document.getElementById("btn-cv-clinico");
+            btnC.href = cvClinico;
+            btnC.style.display = "inline-flex";
+          }
+          if (cvWeb) {
+            const btnW = document.getElementById("btn-cv-web");
+            btnW.href = cvWeb;
+            btnW.style.display = "inline-flex";
+          }
+        }
+      } catch (err) {
+        console.error("Error cargando perfil:", err);
+      } finally {
+        renderCvTracks();
       }
-      if (proj.eraPage) return proj.eraPage;
-      if (proj.url && proj.url.endsWith(".html")) {
-        return proj.url;
-      }
-      return `${eraSlug(proj.title)}.html`;
     }
-    
+
     // =========================================
-    // PROYECTOS EN FILA (4 EN PC, 1 EN MÓVIL)
+    // 2. PROYECTOS EN GRID FIJO (MÁXIMO 4 + MODAL)
     // =========================================
     let allProjects = [];
-    let eraOffset = 0;
 
-    function isMobileView() {
-      return window.matchMedia("(max-width: 700px)").matches;
+    window.openProjModal = function(index) {
+      const proj = allProjects[index];
+      if (!proj) return;
+      const imgEl = document.getElementById("pm-img");
+      if (proj.image) {
+        imgEl.src = proj.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.style.display = "none";
+      }
+      document.getElementById("pm-title").textContent = proj.title || "";
+      const tags = Array.isArray(proj.tags) ? proj.tags : [];
+      document.getElementById("pm-tags").innerHTML = tags.map(t => `<span class="proj-modal-tag">${escapeHtml(t)}</span>`).join("");
+      document.getElementById("pm-desc").textContent = proj.longDescription || proj.description || "Sin descripción adicional.";
+      document.getElementById("proj-modal").classList.add("open");
+    };
+
+    window.closeProjModal = function() {
+      document.getElementById("proj-modal").classList.remove("open");
+    };
+
+    function getExternalUrl(proj) {
+      const raw = (proj.url || "").trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return "";
     }
 
     function renderProjectsRow() {
       const container = document.getElementById("projects-row");
-      const pager = document.getElementById("projects-pager");
-      const prevBtn = document.getElementById("era-prev");
-      const nextBtn = document.getElementById("era-next");
-
       if (!allProjects.length) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem;">Sin proyectos registrados todavía.</p>`;
-        pager.style.display = "none";
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.8rem; grid-column: 1 / -1;">Sin proyectos registrados todavía.</p>`;
         return;
       }
 
-      const step = isMobileView() ? 1 : 4;
-      const maxStart = Math.max(0, allProjects.length - step);
-      if (eraOffset > maxStart) eraOffset = maxStart;
-
-      const visibleSlice = allProjects.slice(eraOffset, eraOffset + step);
+      const visibleSlice = allProjects.slice(0, 4);
 
       container.innerHTML = visibleSlice.map((proj, idx) => {
-        const isFirstMobile = isMobileView() && idx === 0;
-        const href = eraHref(proj);
-        return `
-          <article class="era-card ${isFirstMobile ? "mobile-active" : ""}">
-            <a href="${escapeHtml(href)}" class="era-frame-wrap" style="display:block;">
-              <div class="era-cover-box">
-                ${proj.image
-                  ? `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" />`
-                  : `<div class="era-cover-placeholder">IMAGEN</div>`}
+        const externalUrl = getExternalUrl(proj);
+        const coverInner = `
+          <div class="era-cover-box">
+            ${proj.image
+              ? `<img src="${proj.image}" alt="${escapeHtml(proj.title)}" />`
+              : `<div class="era-cover-placeholder">IMAGEN</div>`}
+          </div>
+        `;
+
+        if (externalUrl) {
+          return `
+            <article class="era-card">
+              <a href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener" class="era-frame-wrap" style="display:block;">
+                ${coverInner}
+              </a>
+              <div class="era-meta-row">
+                <span class="era-name">${escapeHtml(proj.title)}</span>
+                <a href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener" class="btn-conocer">conocer</a>
               </div>
-            </a>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="era-card">
+            <div class="era-frame-wrap" onclick="openProjModal(${idx})">
+              ${coverInner}
+            </div>
             <div class="era-meta-row">
               <span class="era-name">${escapeHtml(proj.title)}</span>
-              <a href="${escapeHtml(href)}" class="btn-conocer">conocer</a>
+              <button type="button" class="btn-conocer" onclick="openProjModal(${idx})">conocer</button>
             </div>
           </article>
         `;
       }).join("");
-
-      if (allProjects.length > step) {
-        pager.style.display = "flex";
-        prevBtn.disabled = eraOffset <= 0;
-        nextBtn.disabled = eraOffset >= maxStart;
-      } else {
-        pager.style.display = "none";
-      }
     }
-
-    document.getElementById("era-prev").addEventListener("click", () => {
-      const step = isMobileView() ? 1 : 4;
-      eraOffset = Math.max(0, eraOffset - step);
-      renderProjectsRow();
-    });
-
-    document.getElementById("era-next").addEventListener("click", () => {
-      const step = isMobileView() ? 1 : 4;
-      const maxStart = Math.max(0, allProjects.length - step);
-      eraOffset = Math.min(maxStart, eraOffset + step);
-      renderProjectsRow();
-    });
-
-    window.addEventListener("resize", renderProjectsRow);
 
     async function loadProjects() {
       try {
-        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+        const q = query(collection(db, "projects"), orderBy("createdAt", "desc"), limit(4));
         const snap = await getDocs(q);
         allProjects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderProjectsRow();
       } catch (err) {
         console.error("Error cargando proyectos:", err);
-        document.getElementById("projects-row").innerHTML = `<p style="color: #ff6b6b; font-size: 0.8rem;">Error al cargar proyectos.</p>`;
+        document.getElementById("projects-row").innerHTML = `<p style="color: #ff6b6b; font-size: 0.8rem; grid-column: 1 / -1;">Error al cargar proyectos.</p>`;
       }
     }
 
     // =========================================
-    // PUBLICACIONES (SOLO LAS 4 ÚLTIMAS)
+    // 3. PUBLICACIONES (ÚLTIMAS 4)
     // =========================================
     function formatMockupDate(ts) {
       if (!ts) return "DD - MM - 20AA";
@@ -357,21 +521,21 @@
     }
 
     // =========================================
-    // CONTACTO DIRECTO A contacto@alexctexeira.com.mx
+    // 4. CONTACTO DIRECTO A contacto@alexctexeira.com.mx
     // =========================================
     document.getElementById("direct-contact-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("cf-name").value.trim();
       const message = document.getElementById("cf-message").value.trim();
       const email = document.getElementById("cf-email").value.trim();
-      const phone = document.getElementById("cf-phone").value.trim();
+      const subjectTag = document.getElementById("cf-subject").value.trim();
       const statusEl = document.getElementById("cf-status");
 
-      const subject = encodeURIComponent(`Contacto desde web — ${name}`);
+      const subject = encodeURIComponent(`Contacto desde web${subjectTag ? ` [${subjectTag}]` : ""} — ${name}`);
       const bodyLines = [
         `Nombre: ${name}`,
         `Correo: ${email}`,
-        phone ? `Número: ${phone}` : "",
+        subjectTag ? `Asunto: ${subjectTag}` : "",
         "",
         "Mensaje:",
         message
@@ -383,6 +547,7 @@
     });
 
     loadHeroData();
+    loadProfileData();
     loadProjects();
     loadLatestPosts();
   </script>
